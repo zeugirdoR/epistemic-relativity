@@ -2,7 +2,7 @@
 
 **General Relativity Beyond Physical Spacetime: $(1+n)$D Droplet–Einstein Inference, High-Dimensional $\mathrm{Sym}^+_p$ Cosmic Censorship, Wall-Clock Synchronization, Regular Black-Hole Remnants, and Living *E. coli* DNA Synthesis**
 
-**Authors:** Carlos C. Rodríguez (`carlos@math.albany.edu` / `crod569@gmail.com`, [omega0.xyz](https://omega0.xyz), University at Albany, SUNY) & Antigravity (Google DeepMind)  
+**Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz), University at Albany, SUNY) & Antigravity (Google DeepMind)  
 **Companion Repositories:** [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) ([`arXiv:2603.13613`](https://arxiv.org/abs/2603.13613)) · [`zeugirdoR/spacetime-from-ignorance`](https://github.com/zeugirdoR/spacetime-from-ignorance) · [`zeugirdoR/droplet-lightcone`](https://github.com/zeugirdoR/droplet-lightcone) · [`zeugirdoR/simplification`](https://github.com/zeugirdoR/simplification)  
 **Full Certified Technical Ledger:** [`RESULTS.md`](RESULTS.md) · **One-Command Audit:** `./verify_all.sh`
 
