@@ -1,0 +1,94 @@
+{
+  "binary_fission": {
+    "isotropic_fission_thresholds_by_p": {
+      "1": {
+        "Delta_crit_isotropic": 4.7414,
+        "bridge_sigma_at_crit": 4.753,
+        "cluster_affinity_at_crit": 0.7071
+      },
+      "2": {
+        "Delta_crit_isotropic": 2.9874,
+        "bridge_sigma_at_crit": 2.193,
+        "cluster_affinity_at_crit": 0.7109
+      },
+      "3": {
+        "Delta_crit_isotropic": 2.5781,
+        "bridge_sigma_at_crit": 1.648,
+        "cluster_affinity_at_crit": 0.7188
+      },
+      "10": {
+        "Delta_crit_isotropic": 2.1409,
+        "bridge_sigma_at_crit": 1.1415,
+        "cluster_affinity_at_crit": 0.7396
+      },
+      "50": {
+        "Delta_crit_isotropic": 2.0265,
+        "bridge_sigma_at_crit": 1.0263,
+        "cluster_affinity_at_crit": 0.7482
+      }
+    },
+    "anisotropic_cigar_universal_Delta_crit": 4.7414,
+    "four_phase_demo_Delta7": {
+      "sigma_L1": 7.00146,
+      "beta_fission": 2.41384,
+      "beta_extinct": 3.41421,
+      "exact_two_plus_sqrt2": 3.41421
+    }
+  },
+  "ambient_sym_plus_p": {
+    "sym_plus_p_invariants": [
+      {
+        "p": 1,
+        "n": 1,
+        "R_Hel": "0",
+        "norm_HS2_sq": "3/2",
+        "norm_II_L2_sq": "7/4"
+      },
+      {
+        "p": 2,
+        "n": 3,
+        "R_Hel": "-2",
+        "norm_HS2_sq": "4",
+        "norm_II_L2_sq": "33/4"
+      },
+      {
+        "p": 3,
+        "n": 6,
+        "R_Hel": "-15/2",
+        "norm_HS2_sq": "15/2",
+        "norm_II_L2_sq": "24"
+      },
+      {
+        "p": 4,
+        "n": 10,
+        "R_Hel": "-18",
+        "norm_HS2_sq": "12",
+        "norm_II_L2_sq": "55"
+      }
+    ],
+    "sym_plus_2_cone_weyl_sq": "4/(3*t^4)"
+  },
+  "highdim_p_gt_N_censorship": {
+    "p": 6,
+    "N": 3,
+    "mle_eigenvalues": [
+      -0.0,
+      0.0,
+      0.0,
+      0.24891,
+      1.07668,
+      3.21924
+    ],
+    "droplet_eigenvalues": [
+      0.56,
+      0.575,
+      0.6,
+      0.75,
+      1.44,
+      3.35
+    ],
+    "droplet_condition_number": 5.9821,
+    "I_half_droplet": 0.3644,
+    "I_half_singular_wall": 2.0
+  }
+}

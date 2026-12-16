@@ -1,0 +1,940 @@
+{
+  "domain_a_cello_dna": [
+    {
+      "id": "cello_0xF601_4in",
+      "description": "4-input Cello regulatory benchmark 0xF601",
+      "ecoli_viable_orig": false,
+      "ecoli_viable_greedy_strash": false,
+      "ecoli_viable_greedy": false,
+      "ecoli_viable_sim": true,
+      "rissanen_bits": {
+        "L_D": 33.0,
+        "L_F_given_D": 84.0,
+        "L_two_part": 117.0,
+        "L_single_part": 99.0
+      },
+      "sim_stats": {
+        "accepted": 755,
+        "uphill": 213,
+        "swaps": 57
+      },
+      "orig": {
+        "name": "cello_0xF601_4in",
+        "num_inputs": 4,
+        "inputs": [
+          "in_a",
+          "in_b",
+          "in_c",
+          "in_d"
+        ],
+        "outputs": [
+          {
+            "name": "yfp_f601",
+            "driver": "g50",
+            "tt_hex": "0xF601"
+          }
+        ],
+        "metrics": {
+          "total_gates": 51,
+          "binary_gates": 27,
+          "two_input_equiv_gates": 27,
+          "not_count": 24,
+          "nor_count": 27,
+          "and_count": 0,
+          "or_count": 0,
+          "xor_count": 0,
+          "mux_count": 0,
+          "depth": 10,
+          "shared_wires": 4,
+          "max_internal_fanout": 6,
+          "formula_leaves": 28,
+          "formula_binary_gates": 27,
+          "formula_total_ops": 63
+        },
+        "gates": [
+          {
+            "wire": "g0",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g1",
+            "op": "NOT",
+            "args": [
+              "g0"
+            ]
+          },
+          {
+            "wire": "g2",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g3",
+            "op": "NOT",
+            "args": [
+              "g2"
+            ]
+          },
+          {
+            "wire": "g4",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g3"
+            ]
+          },
+          {
+            "wire": "g5",
+            "op": "NOT",
+            "args": [
+              "in_a"
+            ]
+          },
+          {
+            "wire": "g6",
+            "op": "NOR2",
+            "args": [
+              "g5",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g7",
+            "op": "NOT",
+            "args": [
+              "g6"
+            ]
+          },
+          {
+            "wire": "g8",
+            "op": "NOT",
+            "args": [
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g9",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g10",
+            "op": "NOT",
+            "args": [
+              "g9"
+            ]
+          },
+          {
+            "wire": "g11",
+            "op": "NOR2",
+            "args": [
+              "g7",
+              "g10"
+            ]
+          },
+          {
+            "wire": "g12",
+            "op": "NOR2",
+            "args": [
+              "g4",
+              "g11"
+            ]
+          },
+          {
+            "wire": "g13",
+            "op": "NOT",
+            "args": [
+              "g12"
+            ]
+          },
+          {
+            "wire": "g14",
+            "op": "NOT",
+            "args": [
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g15",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g14"
+            ]
+          },
+          {
+            "wire": "g16",
+            "op": "NOT",
+            "args": [
+              "g15"
+            ]
+          },
+          {
+            "wire": "g17",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g18",
+            "op": "NOT",
+            "args": [
+              "g17"
+            ]
+          },
+          {
+            "wire": "g19",
+            "op": "NOR2",
+            "args": [
+              "g16",
+              "g18"
+            ]
+          },
+          {
+            "wire": "g20",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g21",
+            "op": "NOT",
+            "args": [
+              "g20"
+            ]
+          },
+          {
+            "wire": "g22",
+            "op": "NOT",
+            "args": [
+              "in_c"
+            ]
+          },
+          {
+            "wire": "g23",
+            "op": "NOR2",
+            "args": [
+              "g22",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g24",
+            "op": "NOT",
+            "args": [
+              "g23"
+            ]
+          },
+          {
+            "wire": "g25",
+            "op": "NOR2",
+            "args": [
+              "g21",
+              "g24"
+            ]
+          },
+          {
+            "wire": "g26",
+            "op": "NOR2",
+            "args": [
+              "g19",
+              "g25"
+            ]
+          },
+          {
+            "wire": "g27",
+            "op": "NOT",
+            "args": [
+              "g26"
+            ]
+          },
+          {
+            "wire": "g28",
+            "op": "NOR2",
+            "args": [
+              "g13",
+              "g27"
+            ]
+          },
+          {
+            "wire": "g29",
+            "op": "NOT",
+            "args": [
+              "g28"
+            ]
+          },
+          {
+            "wire": "g30",
+            "op": "NOR2",
+            "args": [
+              "g5",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g31",
+            "op": "NOT",
+            "args": [
+              "g30"
+            ]
+          },
+          {
+            "wire": "g32",
+            "op": "NOR2",
+            "args": [
+              "g22",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g33",
+            "op": "NOT",
+            "args": [
+              "g32"
+            ]
+          },
+          {
+            "wire": "g34",
+            "op": "NOR2",
+            "args": [
+              "g31",
+              "g33"
+            ]
+          },
+          {
+            "wire": "g35",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g14"
+            ]
+          },
+          {
+            "wire": "g36",
+            "op": "NOT",
+            "args": [
+              "g35"
+            ]
+          },
+          {
+            "wire": "g37",
+            "op": "NOR2",
+            "args": [
+              "g22",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g38",
+            "op": "NOT",
+            "args": [
+              "g37"
+            ]
+          },
+          {
+            "wire": "g39",
+            "op": "NOR2",
+            "args": [
+              "g36",
+              "g38"
+            ]
+          },
+          {
+            "wire": "g40",
+            "op": "NOR2",
+            "args": [
+              "g34",
+              "g39"
+            ]
+          },
+          {
+            "wire": "g41",
+            "op": "NOT",
+            "args": [
+              "g40"
+            ]
+          },
+          {
+            "wire": "g42",
+            "op": "NOR2",
+            "args": [
+              "g5",
+              "g14"
+            ]
+          },
+          {
+            "wire": "g43",
+            "op": "NOT",
+            "args": [
+              "g42"
+            ]
+          },
+          {
+            "wire": "g44",
+            "op": "NOR2",
+            "args": [
+              "g22",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g45",
+            "op": "NOT",
+            "args": [
+              "g44"
+            ]
+          },
+          {
+            "wire": "g46",
+            "op": "NOR2",
+            "args": [
+              "g43",
+              "g45"
+            ]
+          },
+          {
+            "wire": "g47",
+            "op": "NOR2",
+            "args": [
+              "g41",
+              "g46"
+            ]
+          },
+          {
+            "wire": "g48",
+            "op": "NOT",
+            "args": [
+              "g47"
+            ]
+          },
+          {
+            "wire": "g49",
+            "op": "NOR2",
+            "args": [
+              "g29",
+              "g48"
+            ]
+          },
+          {
+            "wire": "g50",
+            "op": "NOT",
+            "args": [
+              "g49"
+            ]
+          }
+        ]
+      },
+      "greedy_strash": {
+        "name": "cello_0xF601_4in",
+        "num_inputs": 4,
+        "inputs": [
+          "in_a",
+          "in_b",
+          "in_c",
+          "in_d"
+        ],
+        "outputs": [
+          {
+            "name": "yfp_f601",
+            "driver": "g23",
+            "tt_hex": "0xF601"
+          }
+        ],
+        "metrics": {
+          "total_gates": 24,
+          "binary_gates": 17,
+          "two_input_equiv_gates": 17,
+          "not_count": 7,
+          "nor_count": 17,
+          "and_count": 0,
+          "or_count": 0,
+          "xor_count": 0,
+          "mux_count": 0,
+          "depth": 10,
+          "shared_wires": 7,
+          "max_internal_fanout": 5,
+          "formula_leaves": 34,
+          "formula_binary_gates": 33,
+          "formula_total_ops": 52
+        },
+        "gates": [
+          {
+            "wire": "g0",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g1",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g2",
+            "op": "NOR2",
+            "args": [
+              "in_b",
+              "g1"
+            ]
+          },
+          {
+            "wire": "g3",
+            "op": "NOT",
+            "args": [
+              "g2"
+            ]
+          },
+          {
+            "wire": "g4",
+            "op": "NOT",
+            "args": [
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g5",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "g4"
+            ]
+          },
+          {
+            "wire": "g6",
+            "op": "NOT",
+            "args": [
+              "g5"
+            ]
+          },
+          {
+            "wire": "g7",
+            "op": "NOR2",
+            "args": [
+              "g3",
+              "g6"
+            ]
+          },
+          {
+            "wire": "g8",
+            "op": "NOR2",
+            "args": [
+              "g0",
+              "g7"
+            ]
+          },
+          {
+            "wire": "g9",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g7"
+            ]
+          },
+          {
+            "wire": "g10",
+            "op": "NOR2",
+            "args": [
+              "g8",
+              "g9"
+            ]
+          },
+          {
+            "wire": "g11",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g1"
+            ]
+          },
+          {
+            "wire": "g12",
+            "op": "NOT",
+            "args": [
+              "g11"
+            ]
+          },
+          {
+            "wire": "g13",
+            "op": "NOR2",
+            "args": [
+              "g6",
+              "g12"
+            ]
+          },
+          {
+            "wire": "g14",
+            "op": "NOR2",
+            "args": [
+              "g4",
+              "g5"
+            ]
+          },
+          {
+            "wire": "g15",
+            "op": "NOR2",
+            "args": [
+              "g13",
+              "g14"
+            ]
+          },
+          {
+            "wire": "g16",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g13"
+            ]
+          },
+          {
+            "wire": "g17",
+            "op": "NOR2",
+            "args": [
+              "g15",
+              "g16"
+            ]
+          },
+          {
+            "wire": "g18",
+            "op": "NOR2",
+            "args": [
+              "g10",
+              "g17"
+            ]
+          },
+          {
+            "wire": "g19",
+            "op": "NOT",
+            "args": [
+              "g18"
+            ]
+          },
+          {
+            "wire": "g20",
+            "op": "NOT",
+            "args": [
+              "g14"
+            ]
+          },
+          {
+            "wire": "g21",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g20"
+            ]
+          },
+          {
+            "wire": "g22",
+            "op": "NOR2",
+            "args": [
+              "g19",
+              "g21"
+            ]
+          },
+          {
+            "wire": "g23",
+            "op": "NOT",
+            "args": [
+              "g22"
+            ]
+          }
+        ]
+      },
+      "greedy": {
+        "name": "cello_0xF601_4in",
+        "num_inputs": 4,
+        "inputs": [
+          "in_a",
+          "in_b",
+          "in_c",
+          "in_d"
+        ],
+        "outputs": [
+          {
+            "name": "yfp_f601",
+            "driver": "g14",
+            "tt_hex": "0xF601"
+          }
+        ],
+        "metrics": {
+          "total_gates": 15,
+          "binary_gates": 13,
+          "two_input_equiv_gates": 13,
+          "not_count": 2,
+          "nor_count": 13,
+          "and_count": 0,
+          "or_count": 0,
+          "xor_count": 0,
+          "mux_count": 0,
+          "depth": 7,
+          "shared_wires": 3,
+          "max_internal_fanout": 3,
+          "formula_leaves": 17,
+          "formula_binary_gates": 16,
+          "formula_total_ops": 20
+        },
+        "gates": [
+          {
+            "wire": "g0",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "in_b"
+            ]
+          },
+          {
+            "wire": "g1",
+            "op": "NOT",
+            "args": [
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g2",
+            "op": "NOR2",
+            "args": [
+              "in_b",
+              "in_c"
+            ]
+          },
+          {
+            "wire": "g3",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g2"
+            ]
+          },
+          {
+            "wire": "g4",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g3"
+            ]
+          },
+          {
+            "wire": "g5",
+            "op": "NOR2",
+            "args": [
+              "g0",
+              "g4"
+            ]
+          },
+          {
+            "wire": "g6",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g7",
+            "op": "NOR2",
+            "args": [
+              "g0",
+              "g6"
+            ]
+          },
+          {
+            "wire": "g8",
+            "op": "NOR2",
+            "args": [
+              "g6",
+              "g7"
+            ]
+          },
+          {
+            "wire": "g9",
+            "op": "NOR2",
+            "args": [
+              "g5",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g10",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g0"
+            ]
+          },
+          {
+            "wire": "g11",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "g10"
+            ]
+          },
+          {
+            "wire": "g12",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g11"
+            ]
+          },
+          {
+            "wire": "g13",
+            "op": "NOR2",
+            "args": [
+              "g9",
+              "g12"
+            ]
+          },
+          {
+            "wire": "g14",
+            "op": "NOT",
+            "args": [
+              "g13"
+            ]
+          }
+        ]
+      },
+      "sim": {
+        "name": "cello_0xF601_4in",
+        "num_inputs": 4,
+        "inputs": [
+          "in_a",
+          "in_b",
+          "in_c",
+          "in_d"
+        ],
+        "outputs": [
+          {
+            "name": "yfp_f601",
+            "driver": "g10",
+            "tt_hex": "0xF601"
+          }
+        ],
+        "metrics": {
+          "total_gates": 11,
+          "binary_gates": 9,
+          "two_input_equiv_gates": 9,
+          "not_count": 2,
+          "nor_count": 9,
+          "and_count": 0,
+          "or_count": 0,
+          "xor_count": 0,
+          "mux_count": 0,
+          "depth": 7,
+          "shared_wires": 3,
+          "max_internal_fanout": 2,
+          "formula_leaves": 16,
+          "formula_binary_gates": 15,
+          "formula_total_ops": 17
+        },
+        "gates": [
+          {
+            "wire": "g0",
+            "op": "NOR2",
+            "args": [
+              "in_b",
+              "in_c"
+            ]
+          },
+          {
+            "wire": "g1",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g0"
+            ]
+          },
+          {
+            "wire": "g2",
+            "op": "NOR2",
+            "args": [
+              "in_a",
+              "g1"
+            ]
+          },
+          {
+            "wire": "g3",
+            "op": "NOR2",
+            "args": [
+              "in_d",
+              "g2"
+            ]
+          },
+          {
+            "wire": "g4",
+            "op": "NOR2",
+            "args": [
+              "in_c",
+              "g0"
+            ]
+          },
+          {
+            "wire": "g5",
+            "op": "NOT",
+            "args": [
+              "g4"
+            ]
+          },
+          {
+            "wire": "g6",
+            "op": "NOR2",
+            "args": [
+              "g1",
+              "g5"
+            ]
+          },
+          {
+            "wire": "g7",
+            "op": "NOR2",
+            "args": [
+              "g2",
+              "g6"
+            ]
+          },
+          {
+            "wire": "g8",
+            "op": "NOT",
+            "args": [
+              "in_d"
+            ]
+          },
+          {
+            "wire": "g9",
+            "op": "NOR2",
+            "args": [
+              "g7",
+              "g8"
+            ]
+          },
+          {
+            "wire": "g10",
+            "op": "NOR2",
+            "args": [
+              "g3",
+              "g9"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

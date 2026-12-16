@@ -1,0 +1,282 @@
+{
+  "truth_table_hex": "0xF601",
+  "fraig_baseline_gates": 15,
+  "fraig_eco1c1g1t1_assignable": false,
+  "simmy_droplet_gates": 11,
+  "simmy_depth": 7,
+  "simmy_max_fanout": 2,
+  "simmy_eco1c1g1t1_assignable": true,
+  "spare_repressor": "PsrA_R1",
+  "worst_case_on_off_fold_change_cello_score": 221.717,
+  "tandem_roadblocking_sensitivity_cello_score": {
+    "alpha_1.00": 221.717,
+    "alpha_0.75": 241.966,
+    "alpha_0.60": 240.232,
+    "alpha_0.50": 224.97
+  },
+  "min_on_yfp_rpu": 1.99392,
+  "max_off_yfp_rpu": 0.00899,
+  "optimal_repressor_assignment": [
+    {
+      "wire": "g0",
+      "op": "NOR2",
+      "args": [
+        "in_b",
+        "in_c"
+      ],
+      "repressor": "BetI_E1",
+      "hill_params": {
+        "ymax": 3.8,
+        "ymin": 0.07,
+        "K": 0.41,
+        "n": 2.4
+      }
+    },
+    {
+      "wire": "g1",
+      "op": "NOR2",
+      "args": [
+        "in_a",
+        "g0"
+      ],
+      "repressor": "AmtR_A1",
+      "hill_params": {
+        "ymax": 3.8,
+        "ymin": 0.06,
+        "K": 0.07,
+        "n": 1.6
+      }
+    },
+    {
+      "wire": "g2",
+      "op": "NOR2",
+      "args": [
+        "in_a",
+        "g1"
+      ],
+      "repressor": "BM3R1_B3",
+      "hill_params": {
+        "ymax": 0.8,
+        "ymin": 0.005,
+        "K": 0.26,
+        "n": 3.4
+      }
+    },
+    {
+      "wire": "g3",
+      "op": "NOR2",
+      "args": [
+        "in_d",
+        "g2"
+      ],
+      "repressor": "QacR_Q1",
+      "hill_params": {
+        "ymax": 2.4,
+        "ymin": 0.01,
+        "K": 0.05,
+        "n": 2.7
+      }
+    },
+    {
+      "wire": "g4",
+      "op": "NOR2",
+      "args": [
+        "in_c",
+        "g0"
+      ],
+      "repressor": "IcaRA_I1",
+      "hill_params": {
+        "ymax": 2.2,
+        "ymin": 0.08,
+        "K": 0.1,
+        "n": 1.4
+      }
+    },
+    {
+      "wire": "g5",
+      "op": "NOT",
+      "args": [
+        "g4"
+      ],
+      "repressor": "LitR_L1",
+      "hill_params": {
+        "ymax": 4.3,
+        "ymin": 0.07,
+        "K": 0.05,
+        "n": 1.7
+      }
+    },
+    {
+      "wire": "g6",
+      "op": "NOR2",
+      "args": [
+        "g1",
+        "g5"
+      ],
+      "repressor": "AmeR_F1",
+      "hill_params": {
+        "ymax": 3.8,
+        "ymin": 0.2,
+        "K": 0.09,
+        "n": 1.4
+      }
+    },
+    {
+      "wire": "g7",
+      "op": "NOR2",
+      "args": [
+        "g2",
+        "g6"
+      ],
+      "repressor": "HlyIIR_H1",
+      "hill_params": {
+        "ymax": 2.5,
+        "ymin": 0.07,
+        "K": 0.19,
+        "n": 2.6
+      }
+    },
+    {
+      "wire": "g8",
+      "op": "NOT",
+      "args": [
+        "in_d"
+      ],
+      "repressor": "Orf2_O1",
+      "hill_params": {
+        "ymax": 5.0,
+        "ymin": 0.04,
+        "K": 0.36,
+        "n": 2.4
+      }
+    },
+    {
+      "wire": "g9",
+      "op": "NOR2",
+      "args": [
+        "g7",
+        "g8"
+      ],
+      "repressor": "PhlF_P2",
+      "hill_params": {
+        "ymax": 4.1,
+        "ymin": 0.02,
+        "K": 0.13,
+        "n": 3.9
+      }
+    },
+    {
+      "wire": "g10",
+      "op": "NOR2",
+      "args": [
+        "g3",
+        "g9"
+      ],
+      "repressor": "SrpR_S4",
+      "hill_params": {
+        "ymax": 2.1,
+        "ymin": 0.007,
+        "K": 0.1,
+        "n": 2.8
+      }
+    }
+  ],
+  "sixteen_state_cytometry_table": [
+    {
+      "vec": 0,
+      "abcd": "0000",
+      "expected": 1,
+      "yfp_rpu": 2.02157
+    },
+    {
+      "vec": 1,
+      "abcd": "0001",
+      "expected": 0,
+      "yfp_rpu": 0.00728
+    },
+    {
+      "vec": 2,
+      "abcd": "0010",
+      "expected": 0,
+      "yfp_rpu": 0.00729
+    },
+    {
+      "vec": 3,
+      "abcd": "0011",
+      "expected": 0,
+      "yfp_rpu": 0.00728
+    },
+    {
+      "vec": 4,
+      "abcd": "0100",
+      "expected": 0,
+      "yfp_rpu": 0.00729
+    },
+    {
+      "vec": 5,
+      "abcd": "0101",
+      "expected": 0,
+      "yfp_rpu": 0.00728
+    },
+    {
+      "vec": 6,
+      "abcd": "0110",
+      "expected": 0,
+      "yfp_rpu": 0.00729
+    },
+    {
+      "vec": 7,
+      "abcd": "0111",
+      "expected": 0,
+      "yfp_rpu": 0.00728
+    },
+    {
+      "vec": 8,
+      "abcd": "1000",
+      "expected": 0,
+      "yfp_rpu": 0.00899
+    },
+    {
+      "vec": 9,
+      "abcd": "1001",
+      "expected": 1,
+      "yfp_rpu": 1.99392
+    },
+    {
+      "vec": 10,
+      "abcd": "1010",
+      "expected": 1,
+      "yfp_rpu": 2.01338
+    },
+    {
+      "vec": 11,
+      "abcd": "1011",
+      "expected": 0,
+      "yfp_rpu": 0.00821
+    },
+    {
+      "vec": 12,
+      "abcd": "1100",
+      "expected": 1,
+      "yfp_rpu": 2.0221
+    },
+    {
+      "vec": 13,
+      "abcd": "1101",
+      "expected": 1,
+      "yfp_rpu": 1.9994
+    },
+    {
+      "vec": 14,
+      "abcd": "1110",
+      "expected": 1,
+      "yfp_rpu": 2.02248
+    },
+    {
+      "vec": 15,
+      "abcd": "1111",
+      "expected": 1,
+      "yfp_rpu": 1.99938
+    }
+  ]
+}

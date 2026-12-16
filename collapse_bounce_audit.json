@@ -1,0 +1,31 @@
+{
+  "regime_A_spatial_droplet_only": {
+    "bounces": false,
+    "saturated_curv_over_6": 9.0,
+    "adot_sq_at_1e_minus_4": 99939.37
+  },
+  "regime_B_perturbative_4d_R2": {
+    "tachyonic_euclidean_sign_c2_plus": {
+      "c2": 0.05,
+      "bounced": false,
+      "crashed": true,
+      "min_a": 0.0
+    },
+    "healthy_starobinsky_sign_c2_minus": {
+      "c2": -0.05,
+      "bounced": false,
+      "crashed": true,
+      "min_a": 0.0
+    }
+  },
+  "regime_C_covariant_matter_droplet": {
+    "satisfies_WEC_NEC_DEC_everywhere": true,
+    "closed_k_plus_1_bounces": true,
+    "closed_a_min": 0.31623,
+    "flat_k_0_bounces": false
+  },
+  "regime_D_extrinsic_holonomy_bound": {
+    "universal_bounce_a_min": 0.7937,
+    "requires_extrinsic_kinetic_postulate": true
+  }
+}

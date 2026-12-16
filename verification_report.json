@@ -1,0 +1,81 @@
+{
+  "study0_bivariate_gaussian_schwarzschild": {
+    "K_info_metric": 0,
+    "cone_G_tt": "1/t^2",
+    "clean_oracle_mle": {
+      "sigma": 1.0545,
+      "r": 0.08499
+    },
+    "mle_contaminated": {
+      "sigma": 5.0108,
+      "r": 0.96103,
+      "I_half": 0.9044
+    },
+    "droplet_center": {
+      "sigma": 1.2,
+      "r": 0.09,
+      "I_half": 0.0892
+    },
+    "causal_horizon_interval_r": [
+      -0.92,
+      0.925
+    ],
+    "mle_amputated_margin": -0.447
+  },
+  "sandbox1_1plus1_jt_9coin": {
+    "regimes": [
+      {
+        "beta": 8.0,
+        "q_edge": 0.0,
+        "alive_coins_of_9": 9,
+        "droplet_mass_t": 1.0715,
+        "peak_dilaton_Phi": 0.67312,
+        "peak_concavity_minus_Phi_pp": 0.99997
+      },
+      {
+        "beta": 40.0,
+        "q_edge": 0.0,
+        "alive_coins_of_9": 5,
+        "droplet_mass_t": 0.47745,
+        "peak_dilaton_Phi": 0.34159,
+        "peak_concavity_minus_Phi_pp": 0.99985
+      },
+      {
+        "beta": 8.0,
+        "q_edge": 0.1,
+        "alive_coins_of_9": 7,
+        "droplet_mass_t": 0.29298,
+        "peak_dilaton_Phi": 0.19388,
+        "peak_concavity_minus_Phi_pp": 0.34745
+      },
+      {
+        "beta": 22.0,
+        "q_edge": 0.1,
+        "alive_coins_of_9": 0,
+        "droplet_mass_t": 0.0,
+        "peak_dilaton_Phi": 0.0,
+        "peak_concavity_minus_Phi_pp": 0.0
+      }
+    ]
+  },
+  "sandbox2_1plus2_location_scale_binary_star": {
+    "bimodal_I_half_cluster": 0.58579,
+    "bimodal_I_half_bloated_mle": 0.90293,
+    "disjoint_star_grid_counts": [
+      79,
+      79
+    ],
+    "K_at_cluster_center": -0.3175,
+    "K_at_midpoint_valley": -1.0,
+    "c11_star_horizon_rH": 1.21828,
+    "exterior_conical_h": 0.72352,
+    "exterior_reciprocity_prod": 1.0,
+    "interior_center_reciprocity_prod": 0.89025
+  },
+  "sandbox3_general_variational_cauchy": {
+    "weak_energy_condition_sum_of_squares": true,
+    "noether_bianchi_conservation_verified": true,
+    "cauchy_inside_metric_peak": 0.018009,
+    "cauchy_outside_lightcone_leakage": 0.0
+  }
+}

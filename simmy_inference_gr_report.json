@@ -1,0 +1,1299 @@
+{
+  "lean_version": "Lean 4.36.0 (bare Init kernel, 0 external imports, 0 sorryAx)",
+  "lean_compile_seconds": 0.794,
+  "axiom_audit": [
+    "'InferenceGR.theorem1_general_1_plus_n_cone_einstein_and_milne_vacuum' depends on axioms: [propext, Quot.sound]",
+    "'InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness' depends on axioms: [propext,",
+    "Quot.sound]",
+    "'InferenceGR.theorem3_1_plus_1_gauss_bonnet_vs_perelman_jt_dilaton_concavity' depends on axioms: [propext, Quot.sound]",
+    "'InferenceGR.theorem4_weak_energy_condition_and_exterior_horizon_reciprocity' depends on axioms: [propext,",
+    "Classical.choice,",
+    "Quot.sound]",
+    "'InferenceGR.theorem5_noether_bianchi_diffeomorphism_conservation_and_nogo' depends on axioms: [propext, Quot.sound]",
+    "'InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction' depends on axioms: [propext,",
+    "Classical.choice,",
+    "Quot.sound]",
+    "'InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws' depends on axioms: [propext, Quot.sound]",
+    "'InferenceGR.theorem8_epistemic_ricci_flow_milne_attractor_and_data_equilibrium' depends on axioms: [propext,",
+    "Classical.choice,",
+    "Quot.sound]",
+    "'InferenceGR.theorem9_uv_finite_droplet_hawking_unruh_spectrum' depends on axioms: [propext, Quot.sound]",
+    "'InferenceGR.theorem10_regular_droplet_black_hole_core_and_q21_extremal_shutoff' does not depend on any axioms",
+    "'ClockSynchronization.theoremS1_sta_polar_clock_decoupling_and_dark_room_persistence' depends on axioms: [propext,",
+    "Quot.sound]",
+    "'ClockSynchronization.theoremS2_two_observer_radar_synchronization_invariance' depends on axioms: [propext, Quot.sound]",
+    "'ClockSynchronization.theoremS3_epistemic_twin_paradox_solvency_dilation' depends on axioms: [propext, Quot.sound]",
+    "'ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound' depends on axioms: [propext, Quot.sound]"
+  ],
+  "simmy_symbolic_mdl": {
+    "total_before": 283.0,
+    "total_after": 125.0,
+    "compression_ratio": 2.264,
+    "expressions": [
+      {
+        "id": "thm1_cone_wavemap_ratio",
+        "name": "(1+n) Cone Einstein vs. Information-Metric Wave-Map Cross-Ratio Identity",
+        "raw": "n * (-(n - 1)*(n - 2)*K - (n - 1)*(n - 2)) + (n - 2) * (n*(n - 1)*K + n*(n - 1))",
+        "vars": [
+          "n",
+          "K"
+        ],
+        "plain": "0",
+        "latex": "0",
+        "mdl_before": 55.0,
+        "mdl_after": 1.0,
+        "where": [],
+        "compression_ratio": 55.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm2_bivariate_kruskal_g_rr",
+        "name": "Bivariate Gaussian (sigma, r) Principal Log-Scale Pullback g_rr Entry",
+        "raw": "((1 - r)^2 + (-(1 + r))^2) / (2 * (1 - r^2)^2)",
+        "vars": [
+          "r"
+        ],
+        "plain": "(-1 + r^2)^(-2)*(1 + r^2)",
+        "latex": "\\frac{1 + r^{2}}{\\left(r^{2} - 1\\right)^{2}}",
+        "mdl_before": 32.0,
+        "mdl_after": 18.0,
+        "where": [],
+        "compression_ratio": 1.778,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm2_bivariate_kruskal_g_sr",
+        "name": "Bivariate Gaussian (sigma, r) Principal Log-Scale Off-Diagonal Cancellation",
+        "raw": "(2*(1 - r^2)*(1 - r) + 2*(1 - r^2)*(-(1 + r))) / (2*sigma*(1 - r^2)^2)",
+        "vars": [
+          "sigma",
+          "r"
+        ],
+        "plain": "2*r/(sigma*(-1 + r^2))",
+        "latex": "\\frac{2 r}{\\sigma \\left(r^{2} - 1\\right)}",
+        "mdl_before": 45.0,
+        "mdl_after": 12.0,
+        "where": [],
+        "compression_ratio": 3.75,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm4_exterior_reciprocity_cancellation",
+        "name": "(1+n) Static Droplet Star Potential Cancellation in G^0_0 - G^r_r",
+        "raw": "((alpha/2)*h*dphi^2 + V) - (-(alpha/2)*h*dphi^2 + V)",
+        "vars": [
+          "alpha",
+          "h",
+          "dphi",
+          "V"
+        ],
+        "plain": "alpha*h*dphi^2",
+        "latex": "\\alpha h dphi^{2}",
+        "mdl_before": 5.0,
+        "mdl_after": 5.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm6_binary_fission_L1_saddle",
+        "name": "Binary-Star Topological Fission L1 Mountain-Pass Polynomial",
+        "raw": "(1 + s)^2 - 2*s*(1 + s) + D2*s",
+        "vars": [
+          "s",
+          "D2"
+        ],
+        "plain": "1 + s*D2 - s^2",
+        "latex": "1 + s D_{2} - s^{2}",
+        "mdl_before": 19.0,
+        "mdl_after": 9.0,
+        "where": [],
+        "compression_ratio": 2.111,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm7_sym_plus_p_gauss_egregium",
+        "name": "Sym^+_p Covariance Space Gauss Theorema Egregium Second Fundamental Form Residual",
+        "raw": "(p*(p + 1))^2 + 8*(p*(p + 2)) - 4*(-p*(p - 1)*(p + 2)) - (p^2*(p + 1)^2 + 4*p*(p + 1)*(p + 2))",
+        "vars": [
+          "p"
+        ],
+        "plain": "0",
+        "latex": "0",
+        "mdl_before": 35.0,
+        "mdl_after": 1.0,
+        "where": [],
+        "compression_ratio": 35.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm7_sym_plus_p_ambient_deficit",
+        "name": "Sym^+_p Intrinsic Curvature + Ambient S_2 Extrinsic Mean-Curvature Combination",
+        "raw": "(-p*(p - 1)*(p + 2))/4 - (1/2)*(p*(p + 2)/2)",
+        "vars": [
+          "p"
+        ],
+        "plain": "(2 + p)*(-1/4)*p^2",
+        "latex": "-\\frac{\\left(2 + p\\right) p^{2}}{4}",
+        "mdl_before": 23.0,
+        "mdl_after": 10.0,
+        "where": [],
+        "compression_ratio": 2.3,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm8_epistemic_ricci_milne_linearization",
+        "name": "Epistemic Ricci Flow Linearization Around K = -1 Milne Vacuum",
+        "raw": "2*(n - 1)*(-1 + eps)*((-1 + eps) + 1)",
+        "vars": [
+          "n",
+          "eps"
+        ],
+        "plain": "eps*(-2 + 2*n)*(-1 + eps)",
+        "latex": "eps \\left(2 n - 2\\right) \\left(eps - 1\\right)",
+        "mdl_before": 14.0,
+        "mdl_after": 14.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm9_droplet_hawking_4d_ratio",
+        "name": "4D Self-Dual Droplet (nu=1/2) to Gibbs Hawking Luminosity Ratio",
+        "raw": "((2^(3 + 2)) / ((3 + 1)*(3 + 2)*(3 + 3))) / 6",
+        "vars": [],
+        "plain": "2/45",
+        "latex": "\\frac{2}{45}",
+        "mdl_before": 4.0,
+        "mdl_after": 4.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thm10_regular_bh_horizon_junction",
+        "name": "Regular-Core (1+3)D Droplet Black Hole C^1 Schwarzschild Horizon Matching Residual at x = 1",
+        "raw": "((1 - (mu/8)*(35 - 42 + 15)) - (1 - mu))^2 + ((-(mu/8)*(70 - 168 + 90)) - mu)^2",
+        "vars": [
+          "mu"
+        ],
+        "plain": "0",
+        "latex": "0",
+        "mdl_before": 1.0,
+        "mdl_after": 1.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thmS1_sta_polar_clock_orthogonality",
+        "name": "Hestenes STA+ Polar Rotor Clock Grade-0/Grade-4 Kinetic Decoupling Identity",
+        "raw": "(a*rc - b*rs)*(d*rc - e*rs) + (a*rs + b*rc)*(d*rs + e*rc) - (rc^2 + rs^2)*(a*d + b*e)",
+        "vars": [
+          "a",
+          "b",
+          "d",
+          "e",
+          "rc",
+          "rs"
+        ],
+        "plain": "(a*rs + rc*b)*(rs*d + rc*e) + (a*rc - b*rs)*(rc*d - rs*e) - (rc^2 + rs^2)*(a*d + b*e)",
+        "latex": "\\left(a rs + rc b\\right) \\left(rs d + rc e\\right) + \\left(a rc - b rs\\right) \\left(rc d - rs e\\right) - \\left(rc^{2} + rs^{2}\\right) \\left(a d + b e\\right)",
+        "mdl_before": 49.0,
+        "mdl_after": 49.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      },
+      {
+        "id": "thmS2_radar_redshift_cancel",
+        "name": "Two-Observer Einstein Radar Synchronization Private-Precision Cancellation",
+        "raw": "((w0*L1*dtau)*L2 - (w0*L2*dtau)*L1) + ((Lam*dt)*t - dt*(Lam*t))",
+        "vars": [
+          "w0",
+          "L1",
+          "L2",
+          "dtau",
+          "Lam",
+          "dt",
+          "t"
+        ],
+        "plain": "0",
+        "latex": "0",
+        "mdl_before": 1.0,
+        "mdl_after": 1.0,
+        "where": [],
+        "compression_ratio": 1.0,
+        "sympy_zero_residual": true
+      }
+    ]
+  },
+  "simmy_cpp_kernel_proof_dag": {
+    "theorems": 117,
+    "orig_tree": 3555418,
+    "simmy_let_tree": 279556,
+    "per_thm_dag": 46896,
+    "simmy_per_thm_dag": 56870,
+    "cross_thm_global_dag": 34642,
+    "lets_invented": 2226,
+    "pi_saved": 41642,
+    "let_tree_compression_ratio": 12.72,
+    "global_shared_dag_compression_ratio": 102.63,
+    "per_declaration": [
+      {
+        "name": "InferenceGR.int_sq_sub",
+        "orig_tree": 6299,
+        "simmy_tree": 537,
+        "orig_dag": 223,
+        "simmy_dag": 252,
+        "lets": 16,
+        "pi_saved": 2354
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction._proof_1_4",
+        "orig_tree": 31889,
+        "simmy_tree": 2125,
+        "orig_dag": 620,
+        "simmy_dag": 737,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_pos_mul_eq_zero._proof_1_1",
+        "orig_tree": 1875,
+        "simmy_tree": 515,
+        "orig_dag": 236,
+        "simmy_dag": 279,
+        "lets": 12,
+        "pi_saved": 108
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ21Int.decEq._proof_3",
+        "orig_tree": 67,
+        "simmy_tree": 67,
+        "orig_dag": 42,
+        "simmy_dag": 42,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_6",
+        "orig_tree": 23797,
+        "simmy_tree": 1337,
+        "orig_dag": 370,
+        "simmy_dag": 446,
+        "lets": 22,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_sq_add._proof_1_1",
+        "orig_tree": 31633,
+        "simmy_tree": 3950,
+        "orig_dag": 562,
+        "simmy_dag": 758,
+        "lets": 31,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_3",
+        "orig_tree": 7987,
+        "simmy_tree": 1171,
+        "orig_dag": 421,
+        "simmy_dag": 534,
+        "lets": 30,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q21Int.mk.injEq",
+        "orig_tree": 157,
+        "simmy_tree": 123,
+        "orig_dag": 70,
+        "simmy_dag": 77,
+        "lets": 4,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS3_epistemic_twin_paradox_solvency_dilation._proof_1_2",
+        "orig_tree": 9937,
+        "simmy_tree": 1183,
+        "orig_dag": 366,
+        "simmy_dag": 458,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ2Int.decEq._proof_2",
+        "orig_tree": 65,
+        "simmy_tree": 65,
+        "orig_dag": 40,
+        "simmy_dag": 40,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_1",
+        "orig_tree": 5019,
+        "simmy_tree": 999,
+        "orig_dag": 368,
+        "simmy_dag": 465,
+        "lets": 26,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem4_weak_energy_condition_and_exterior_horizon_reciprocity",
+        "orig_tree": 12229,
+        "simmy_tree": 1647,
+        "orig_dag": 707,
+        "simmy_dag": 732,
+        "lets": 32,
+        "pi_saved": 1776
+      },
+      {
+        "name": "InferenceGR.coneEinstein00_factor",
+        "orig_tree": 2875,
+        "simmy_tree": 242,
+        "orig_dag": 120,
+        "simmy_dag": 119,
+        "lets": 7,
+        "pi_saved": 956
+      },
+      {
+        "name": "InferenceGR.Vec.cons.inj",
+        "orig_tree": 275,
+        "simmy_tree": 235,
+        "orig_dag": 135,
+        "simmy_dag": 134,
+        "lets": 4,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_5",
+        "orig_tree": 17845,
+        "simmy_tree": 1106,
+        "orig_dag": 320,
+        "simmy_dag": 376,
+        "lets": 19,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_sq_pos",
+        "orig_tree": 1142,
+        "simmy_tree": 265,
+        "orig_dag": 152,
+        "simmy_dag": 146,
+        "lets": 7,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_7",
+        "orig_tree": 42623,
+        "simmy_tree": 3246,
+        "orig_dag": 489,
+        "simmy_dag": 697,
+        "lets": 31,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul",
+        "orig_tree": 1504,
+        "simmy_tree": 496,
+        "orig_dag": 249,
+        "simmy_dag": 262,
+        "lets": 14,
+        "pi_saved": 98
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_1",
+        "orig_tree": 53603,
+        "simmy_tree": 5101,
+        "orig_dag": 555,
+        "simmy_dag": 738,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction",
+        "orig_tree": 11420,
+        "simmy_tree": 1232,
+        "orig_dag": 474,
+        "simmy_dag": 569,
+        "lets": 32,
+        "pi_saved": 1708
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness._proof_1_3",
+        "orig_tree": 55119,
+        "simmy_tree": 4077,
+        "orig_dag": 506,
+        "simmy_dag": 677,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q2Int.mk.inj",
+        "orig_tree": 91,
+        "simmy_tree": 65,
+        "orig_dag": 50,
+        "simmy_dag": 43,
+        "lets": 2,
+        "pi_saved": 20
+      },
+      {
+        "name": "ClockSynchronization.int_sq_nonneg._proof_1_1",
+        "orig_tree": 3087,
+        "simmy_tree": 829,
+        "orig_dag": 325,
+        "simmy_dag": 401,
+        "lets": 24,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_pos_mul_lt._proof_1_2",
+        "orig_tree": 7379,
+        "simmy_tree": 984,
+        "orig_dag": 362,
+        "simmy_dag": 449,
+        "lets": 27,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_2",
+        "orig_tree": 8071,
+        "simmy_tree": 994,
+        "orig_dag": 372,
+        "simmy_dag": 456,
+        "lets": 27,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_2",
+        "orig_tree": 90583,
+        "simmy_tree": 5592,
+        "orig_dag": 577,
+        "simmy_dag": 786,
+        "lets": 31,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem3_1_plus_1_gauss_bonnet_vs_perelman_jt_dilaton_concavity",
+        "orig_tree": 5171,
+        "simmy_tree": 735,
+        "orig_dag": 365,
+        "simmy_dag": 364,
+        "lets": 20,
+        "pi_saved": 1816
+      },
+      {
+        "name": "ClockSynchronization.STAPolar.mk.injEq",
+        "orig_tree": 157,
+        "simmy_tree": 123,
+        "orig_dag": 70,
+        "simmy_dag": 75,
+        "lets": 4,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness._proof_1_2",
+        "orig_tree": 12887,
+        "simmy_tree": 3797,
+        "orig_dag": 454,
+        "simmy_dag": 640,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.instDecidableEqSTAPolar.decEq._proof_3",
+        "orig_tree": 67,
+        "simmy_tree": 67,
+        "orig_dag": 42,
+        "simmy_dag": 42,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Vec.nil.sizeOf_spec",
+        "orig_tree": 19,
+        "simmy_tree": 19,
+        "orig_dag": 17,
+        "simmy_dag": 17,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_8",
+        "orig_tree": 60459,
+        "simmy_tree": 2263,
+        "orig_dag": 616,
+        "simmy_dag": 739,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem1_general_1_plus_n_cone_einstein_and_milne_vacuum._proof_1_3",
+        "orig_tree": 17059,
+        "simmy_tree": 1775,
+        "orig_dag": 411,
+        "simmy_dag": 538,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_10",
+        "orig_tree": 47759,
+        "simmy_tree": 1895,
+        "orig_dag": 494,
+        "simmy_dag": 590,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_sq_pos",
+        "orig_tree": 1142,
+        "simmy_tree": 265,
+        "orig_dag": 152,
+        "simmy_dag": 146,
+        "lets": 7,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_7",
+        "orig_tree": 42939,
+        "simmy_tree": 1820,
+        "orig_dag": 484,
+        "simmy_dag": 588,
+        "lets": 29,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_14",
+        "orig_tree": 199491,
+        "simmy_tree": 6327,
+        "orig_dag": 867,
+        "simmy_dag": 1108,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_2",
+        "orig_tree": 68237,
+        "simmy_tree": 3417,
+        "orig_dag": 606,
+        "simmy_dag": 775,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness._proof_1_4",
+        "orig_tree": 13139,
+        "simmy_tree": 4228,
+        "orig_dag": 548,
+        "simmy_dag": 676,
+        "lets": 29,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem8_epistemic_ricci_flow_milne_attractor_and_data_equilibrium._proof_1_3",
+        "orig_tree": 19183,
+        "simmy_tree": 1307,
+        "orig_dag": 385,
+        "simmy_dag": 475,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Vec.brecOn.eq",
+        "orig_tree": 1204,
+        "simmy_tree": 712,
+        "orig_dag": 323,
+        "simmy_dag": 329,
+        "lets": 6,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.normSqInt.eq_2",
+        "orig_tree": 29,
+        "simmy_tree": 29,
+        "orig_dag": 25,
+        "simmy_dag": 25,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS3_epistemic_twin_paradox_solvency_dilation",
+        "orig_tree": 2444,
+        "simmy_tree": 407,
+        "orig_dag": 193,
+        "simmy_dag": 195,
+        "lets": 9,
+        "pi_saved": 424
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness",
+        "orig_tree": 41382,
+        "simmy_tree": 2452,
+        "orig_dag": 959,
+        "simmy_dag": 943,
+        "lets": 32,
+        "pi_saved": 11114
+      },
+      {
+        "name": "ClockSynchronization.theoremS2_two_observer_radar_synchronization_invariance._proof_1_3",
+        "orig_tree": 5663,
+        "simmy_tree": 1401,
+        "orig_dag": 475,
+        "simmy_dag": 599,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_6",
+        "orig_tree": 38603,
+        "simmy_tree": 1669,
+        "orig_dag": 473,
+        "simmy_dag": 576,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_sq_add",
+        "orig_tree": 6299,
+        "simmy_tree": 489,
+        "orig_dag": 213,
+        "simmy_dag": 239,
+        "lets": 14,
+        "pi_saved": 2354
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound",
+        "orig_tree": 35819,
+        "simmy_tree": 4739,
+        "orig_dag": 1547,
+        "simmy_dag": 1532,
+        "lets": 32,
+        "pi_saved": 272
+      },
+      {
+        "name": "ClockSynchronization.int_sq_pos._proof_1_1",
+        "orig_tree": 7357,
+        "simmy_tree": 2043,
+        "orig_dag": 426,
+        "simmy_dag": 551,
+        "lets": 26,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_12",
+        "orig_tree": 76423,
+        "simmy_tree": 2567,
+        "orig_dag": 624,
+        "simmy_dag": 749,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q21Int.mk.sizeOf_spec",
+        "orig_tree": 61,
+        "simmy_tree": 56,
+        "orig_dag": 35,
+        "simmy_dag": 39,
+        "lets": 1,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_5",
+        "orig_tree": 30019,
+        "simmy_tree": 2859,
+        "orig_dag": 439,
+        "simmy_dag": 559,
+        "lets": 18,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.STAPolar.mk.inj",
+        "orig_tree": 91,
+        "simmy_tree": 65,
+        "orig_dag": 50,
+        "simmy_dag": 43,
+        "lets": 2,
+        "pi_saved": 20
+      },
+      {
+        "name": "ClockSynchronization.theoremS2_two_observer_radar_synchronization_invariance",
+        "orig_tree": 4315,
+        "simmy_tree": 919,
+        "orig_dag": 339,
+        "simmy_dag": 410,
+        "lets": 22,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.instDecidableEqSTAPolar.decEq._proof_1",
+        "orig_tree": 13,
+        "simmy_tree": 13,
+        "orig_dag": 12,
+        "simmy_dag": 12,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Vec.cons.sizeOf_spec",
+        "orig_tree": 105,
+        "simmy_tree": 88,
+        "orig_dag": 60,
+        "simmy_dag": 64,
+        "lets": 1,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_pos_mul_lt._proof_1_1",
+        "orig_tree": 4977,
+        "simmy_tree": 955,
+        "orig_dag": 365,
+        "simmy_dag": 451,
+        "lets": 26,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_3",
+        "orig_tree": 145963,
+        "simmy_tree": 10450,
+        "orig_dag": 758,
+        "simmy_dag": 1010,
+        "lets": 31,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_5",
+        "orig_tree": 8981,
+        "simmy_tree": 1126,
+        "orig_dag": 381,
+        "simmy_dag": 490,
+        "lets": 27,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_6",
+        "orig_tree": 12491,
+        "simmy_tree": 1407,
+        "orig_dag": 478,
+        "simmy_dag": 598,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS3_epistemic_twin_paradox_solvency_dilation._proof_1_1",
+        "orig_tree": 5261,
+        "simmy_tree": 969,
+        "orig_dag": 371,
+        "simmy_dag": 465,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_1",
+        "orig_tree": 21363,
+        "simmy_tree": 2263,
+        "orig_dag": 448,
+        "simmy_dag": 574,
+        "lets": 20,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction._proof_1_3",
+        "orig_tree": 44455,
+        "simmy_tree": 4013,
+        "orig_dag": 663,
+        "simmy_dag": 865,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.STAPolar.mk.sizeOf_spec",
+        "orig_tree": 61,
+        "simmy_tree": 56,
+        "orig_dag": 35,
+        "simmy_dag": 39,
+        "lets": 1,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_pos_mul_lt",
+        "orig_tree": 629,
+        "simmy_tree": 244,
+        "orig_dag": 126,
+        "simmy_dag": 130,
+        "lets": 5,
+        "pi_saved": 38
+      },
+      {
+        "name": "InferenceGR.instDecidableEqVec.decEq._proof_1",
+        "orig_tree": 21,
+        "simmy_tree": 21,
+        "orig_dag": 19,
+        "simmy_dag": 19,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness._proof_1_5",
+        "orig_tree": 38773,
+        "simmy_tree": 5907,
+        "orig_dag": 977,
+        "simmy_dag": 1225,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ21Int.decEq._proof_1",
+        "orig_tree": 13,
+        "simmy_tree": 13,
+        "orig_dag": 12,
+        "simmy_dag": 12,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem8_epistemic_ricci_flow_milne_attractor_and_data_equilibrium._proof_1_1",
+        "orig_tree": 31139,
+        "simmy_tree": 2373,
+        "orig_dag": 420,
+        "simmy_dag": 572,
+        "lets": 28,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_sq_nonneg",
+        "orig_tree": 803,
+        "simmy_tree": 254,
+        "orig_dag": 136,
+        "simmy_dag": 158,
+        "lets": 11,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_sq_nonneg",
+        "orig_tree": 803,
+        "simmy_tree": 254,
+        "orig_dag": 136,
+        "simmy_dag": 158,
+        "lets": 11,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem10_regular_droplet_black_hole_core_and_q21_extremal_shutoff",
+        "orig_tree": 3957,
+        "simmy_tree": 1324,
+        "orig_dag": 309,
+        "simmy_dag": 438,
+        "lets": 17,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.normSqInt.eq_1",
+        "orig_tree": 19,
+        "simmy_tree": 19,
+        "orig_dag": 17,
+        "simmy_dag": 17,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS1_sta_polar_clock_decoupling_and_dark_room_persistence",
+        "orig_tree": 96530,
+        "simmy_tree": 24668,
+        "orig_dag": 2425,
+        "simmy_dag": 2761,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ2Int.decEq._proof_3",
+        "orig_tree": 67,
+        "simmy_tree": 67,
+        "orig_dag": 42,
+        "simmy_dag": 42,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws._proof_1_4",
+        "orig_tree": 764305,
+        "simmy_tree": 37561,
+        "orig_dag": 1454,
+        "simmy_dag": 2190,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction._proof_1_2",
+        "orig_tree": 89131,
+        "simmy_tree": 6029,
+        "orig_dag": 743,
+        "simmy_dag": 1065,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ2Int.decEq._proof_1",
+        "orig_tree": 13,
+        "simmy_tree": 13,
+        "orig_dag": 12,
+        "simmy_dag": 12,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem9_uv_finite_droplet_hawking_unruh_spectrum._proof_1_1",
+        "orig_tree": 6023,
+        "simmy_tree": 2038,
+        "orig_dag": 411,
+        "simmy_dag": 504,
+        "lets": 25,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.int_pos_mul_lt_mul._proof_1_4",
+        "orig_tree": 8091,
+        "simmy_tree": 1301,
+        "orig_dag": 368,
+        "simmy_dag": 455,
+        "lets": 18,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem4_weak_energy_condition_and_exterior_horizon_reciprocity._proof_1_3",
+        "orig_tree": 20619,
+        "simmy_tree": 1714,
+        "orig_dag": 425,
+        "simmy_dag": 530,
+        "lets": 23,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q2Int.mk.injEq",
+        "orig_tree": 157,
+        "simmy_tree": 123,
+        "orig_dag": 70,
+        "simmy_dag": 77,
+        "lets": 4,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.int_sq_sub._proof_1_1",
+        "orig_tree": 32041,
+        "simmy_tree": 4672,
+        "orig_dag": 576,
+        "simmy_dag": 768,
+        "lets": 31,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_15",
+        "orig_tree": 102397,
+        "simmy_tree": 3419,
+        "orig_dag": 780,
+        "simmy_dag": 933,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_11",
+        "orig_tree": 54023,
+        "simmy_tree": 2104,
+        "orig_dag": 497,
+        "simmy_dag": 604,
+        "lets": 29,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqVec.decEq._proof_4",
+        "orig_tree": 231,
+        "simmy_tree": 210,
+        "orig_dag": 117,
+        "simmy_dag": 119,
+        "lets": 1,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction._proof_1_1",
+        "orig_tree": 65917,
+        "simmy_tree": 11175,
+        "orig_dag": 803,
+        "simmy_dag": 972,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q2Int.mk.sizeOf_spec",
+        "orig_tree": 61,
+        "simmy_tree": 56,
+        "orig_dag": 35,
+        "simmy_dag": 39,
+        "lets": 1,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Q21Int.mk.inj",
+        "orig_tree": 91,
+        "simmy_tree": 65,
+        "orig_dag": 50,
+        "simmy_dag": 43,
+        "lets": 2,
+        "pi_saved": 20
+      },
+      {
+        "name": "InferenceGR.instDecidableEqQ21Int.decEq._proof_2",
+        "orig_tree": 65,
+        "simmy_tree": 65,
+        "orig_dag": 40,
+        "simmy_dag": 40,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS1_sta_polar_clock_decoupling_and_dark_room_persistence._proof_1_3",
+        "orig_tree": 254705,
+        "simmy_tree": 14161,
+        "orig_dag": 961,
+        "simmy_dag": 1317,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem1_general_1_plus_n_cone_einstein_and_milne_vacuum._proof_1_1",
+        "orig_tree": 4579,
+        "simmy_tree": 818,
+        "orig_dag": 291,
+        "simmy_dag": 356,
+        "lets": 15,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.Vec.cons.injEq",
+        "orig_tree": 369,
+        "simmy_tree": 202,
+        "orig_dag": 125,
+        "simmy_dag": 127,
+        "lets": 5,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem1_general_1_plus_n_cone_einstein_and_milne_vacuum._proof_1_2",
+        "orig_tree": 6245,
+        "simmy_tree": 914,
+        "orig_dag": 326,
+        "simmy_dag": 408,
+        "lets": 23,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem6_binary_star_fission_saddle_and_two_plus_sqrt2_extinction._proof_1_5",
+        "orig_tree": 34427,
+        "simmy_tree": 2477,
+        "orig_dag": 596,
+        "simmy_dag": 769,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_9",
+        "orig_tree": 47367,
+        "simmy_tree": 3000,
+        "orig_dag": 488,
+        "simmy_dag": 594,
+        "lets": 19,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_4",
+        "orig_tree": 26111,
+        "simmy_tree": 1555,
+        "orig_dag": 436,
+        "simmy_dag": 508,
+        "lets": 24,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqVec.decEq._proof_2",
+        "orig_tree": 53,
+        "simmy_tree": 53,
+        "orig_dag": 41,
+        "simmy_dag": 41,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.normSqInt_nonneg",
+        "orig_tree": 47,
+        "simmy_tree": 47,
+        "orig_dag": 34,
+        "simmy_dag": 34,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem8_epistemic_ricci_flow_milne_attractor_and_data_equilibrium",
+        "orig_tree": 20123,
+        "simmy_tree": 1259,
+        "orig_dag": 570,
+        "simmy_dag": 573,
+        "lets": 32,
+        "pi_saved": 4028
+      },
+      {
+        "name": "InferenceGR.int_pos_mul_eq_zero",
+        "orig_tree": 829,
+        "simmy_tree": 243,
+        "orig_dag": 119,
+        "simmy_dag": 120,
+        "lets": 6,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.coneEinsteinSpatial_factor",
+        "orig_tree": 8589,
+        "simmy_tree": 554,
+        "orig_dag": 213,
+        "simmy_dag": 228,
+        "lets": 15,
+        "pi_saved": 3128
+      },
+      {
+        "name": "ClockSynchronization.instDecidableEqSTAPolar.decEq._proof_2",
+        "orig_tree": 65,
+        "simmy_tree": 65,
+        "orig_dag": 40,
+        "simmy_dag": 40,
+        "lets": 0,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem9_uv_finite_droplet_hawking_unruh_spectrum",
+        "orig_tree": 22709,
+        "simmy_tree": 2413,
+        "orig_dag": 696,
+        "simmy_dag": 768,
+        "lets": 32,
+        "pi_saved": 1930
+      },
+      {
+        "name": "InferenceGR.int_sq_pos._proof_1_1",
+        "orig_tree": 7357,
+        "simmy_tree": 2043,
+        "orig_dag": 426,
+        "simmy_dag": 551,
+        "lets": 26,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem9_uv_finite_droplet_hawking_unruh_spectrum._proof_1_2",
+        "orig_tree": 6405,
+        "simmy_tree": 1488,
+        "orig_dag": 452,
+        "simmy_dag": 555,
+        "lets": 29,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem5_noether_bianchi_diffeomorphism_conservation_and_nogo",
+        "orig_tree": 1447,
+        "simmy_tree": 448,
+        "orig_dag": 207,
+        "simmy_dag": 204,
+        "lets": 11,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem1_general_1_plus_n_cone_einstein_and_milne_vacuum",
+        "orig_tree": 20050,
+        "simmy_tree": 1704,
+        "orig_dag": 705,
+        "simmy_dag": 726,
+        "lets": 32,
+        "pi_saved": 2210
+      },
+      {
+        "name": "InferenceGR.int_sq_nonneg._proof_1_1",
+        "orig_tree": 3087,
+        "simmy_tree": 829,
+        "orig_dag": 325,
+        "simmy_dag": 401,
+        "lets": 24,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem5_noether_bianchi_diffeomorphism_conservation_and_nogo._proof_1_1",
+        "orig_tree": 15887,
+        "simmy_tree": 6777,
+        "orig_dag": 580,
+        "simmy_dag": 717,
+        "lets": 26,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_13",
+        "orig_tree": 59751,
+        "simmy_tree": 2545,
+        "orig_dag": 508,
+        "simmy_dag": 607,
+        "lets": 22,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem2_1_plus_2_cone_collapse_and_bivariate_correlation_flatness._proof_1_1",
+        "orig_tree": 11385,
+        "simmy_tree": 4183,
+        "orig_dag": 512,
+        "simmy_dag": 612,
+        "lets": 24,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.coneEinsteinSpatial_factor._proof_1_1",
+        "orig_tree": 38685,
+        "simmy_tree": 2815,
+        "orig_dag": 482,
+        "simmy_dag": 656,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.instDecidableEqVec.decEq._proof_3",
+        "orig_tree": 237,
+        "simmy_tree": 211,
+        "orig_dag": 117,
+        "simmy_dag": 117,
+        "lets": 2,
+        "pi_saved": 0
+      },
+      {
+        "name": "ClockSynchronization.theoremS4_salecker_wigner_droplet_clock_horizon_bound._proof_1_3",
+        "orig_tree": 28297,
+        "simmy_tree": 1517,
+        "orig_dag": 485,
+        "simmy_dag": 575,
+        "lets": 30,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem8_epistemic_ricci_flow_milne_attractor_and_data_equilibrium._proof_1_2",
+        "orig_tree": 153009,
+        "simmy_tree": 8277,
+        "orig_dag": 787,
+        "simmy_dag": 1077,
+        "lets": 32,
+        "pi_saved": 0
+      },
+      {
+        "name": "InferenceGR.theorem7_sym_plus_p_ambient_hellinger_polynomial_laws",
+        "orig_tree": 60025,
+        "simmy_tree": 5301,
+        "orig_dag": 1460,
+        "simmy_dag": 1503,
+        "lets": 32,
+        "pi_saved": 7268
+      }
+    ]
+  },
+  "elapsed_seconds": 22.43
+}

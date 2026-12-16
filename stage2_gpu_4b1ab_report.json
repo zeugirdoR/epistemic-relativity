@@ -1,0 +1,525 @@
+{
+  "gpu_synthetic_4b1a_and_4b1b": {
+    "4B_1a_clean_gaussian": {
+      "p64_N32": {
+        "p": 64,
+        "N": 32,
+        "sym_plus_manifold_dim_n": 2080,
+        "n_trials": 72,
+        "gpu_wall_sec": 1.119,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.7387,
+            "median_oracle_gmvp_ratio": 1.3782,
+            "mean_hellinger_div_true": 1.82213
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.757,
+            "median_oracle_gmvp_ratio": 1.3788,
+            "mean_hellinger_div_true": 1.80267
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.7537,
+            "median_oracle_gmvp_ratio": 1.3705,
+            "mean_hellinger_div_true": 1.81598
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8178,
+            "median_oracle_gmvp_ratio": 1.4105,
+            "mean_hellinger_div_true": 1.83786
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.703,
+            "median_oracle_gmvp_ratio": 1.3637,
+            "mean_hellinger_div_true": 1.83137
+          }
+        },
+        "droplet_wins_vs_LW04": "45/72",
+        "droplet_wins_vs_NL_LW20": "42/72"
+      },
+      "p128_N64": {
+        "p": 128,
+        "N": 64,
+        "sym_plus_manifold_dim_n": 8256,
+        "n_trials": 72,
+        "gpu_wall_sec": 1.788,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.783,
+            "median_oracle_gmvp_ratio": 1.4817,
+            "mean_hellinger_div_true": 1.97503
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.7582,
+            "median_oracle_gmvp_ratio": 1.4393,
+            "mean_hellinger_div_true": 1.96072
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.8061,
+            "median_oracle_gmvp_ratio": 1.4821,
+            "mean_hellinger_div_true": 1.97441
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8212,
+            "median_oracle_gmvp_ratio": 1.4819,
+            "mean_hellinger_div_true": 1.97281
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.7508,
+            "median_oracle_gmvp_ratio": 1.4509,
+            "mean_hellinger_div_true": 1.96869
+          }
+        },
+        "droplet_wins_vs_LW04": "53/72",
+        "droplet_wins_vs_NL_LW20": "38/72"
+      },
+      "p256_N128": {
+        "p": 256,
+        "N": 128,
+        "sym_plus_manifold_dim_n": 32896,
+        "n_trials": 54,
+        "gpu_wall_sec": 2.795,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.8713,
+            "median_oracle_gmvp_ratio": 1.4909,
+            "mean_hellinger_div_true": 1.99976
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.7409,
+            "median_oracle_gmvp_ratio": 1.3751,
+            "mean_hellinger_div_true": 1.99796
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.8898,
+            "median_oracle_gmvp_ratio": 1.4973,
+            "mean_hellinger_div_true": 1.99977
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.7922,
+            "median_oracle_gmvp_ratio": 1.4339,
+            "mean_hellinger_div_true": 1.99911
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.6803,
+            "median_oracle_gmvp_ratio": 1.3945,
+            "mean_hellinger_div_true": 1.99875
+          }
+        },
+        "droplet_wins_vs_LW04": "54/54",
+        "droplet_wins_vs_NL_LW20": "35/54"
+      },
+      "p512_N128": {
+        "p": 512,
+        "N": 128,
+        "sym_plus_manifold_dim_n": 131328,
+        "n_trials": 36,
+        "gpu_wall_sec": 4.356,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.9582,
+            "median_oracle_gmvp_ratio": 1.6147,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.862,
+            "median_oracle_gmvp_ratio": 1.5605,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.9741,
+            "median_oracle_gmvp_ratio": 1.6184,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8969,
+            "median_oracle_gmvp_ratio": 1.6014,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.8191,
+            "median_oracle_gmvp_ratio": 1.5817,
+            "mean_hellinger_div_true": 2.0
+          }
+        },
+        "droplet_wins_vs_LW04": "36/36",
+        "droplet_wins_vs_NL_LW20": "23/36"
+      },
+      "p1024_N256": {
+        "p": 1024,
+        "N": 256,
+        "sym_plus_manifold_dim_n": 524800,
+        "n_trials": 18,
+        "gpu_wall_sec": 6.55,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.9672,
+            "median_oracle_gmvp_ratio": 1.5521,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.8114,
+            "median_oracle_gmvp_ratio": 1.449,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.9739,
+            "median_oracle_gmvp_ratio": 1.5553,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8426,
+            "median_oracle_gmvp_ratio": 1.4867,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.7777,
+            "median_oracle_gmvp_ratio": 1.465,
+            "mean_hellinger_div_true": 2.0
+          }
+        },
+        "droplet_wins_vs_LW04": "18/18",
+        "droplet_wins_vs_NL_LW20": "11/18"
+      }
+    },
+    "4B_1b_flash_crash_outliers": {
+      "p64_N32": {
+        "p": 64,
+        "N": 32,
+        "sym_plus_manifold_dim_n": 2080,
+        "n_trials": 72,
+        "gpu_wall_sec": 0.876,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.9702,
+            "median_oracle_gmvp_ratio": 1.3246,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.8358,
+            "median_oracle_gmvp_ratio": 1.401,
+            "mean_hellinger_div_true": 1.94736
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.92,
+            "median_oracle_gmvp_ratio": 1.4558,
+            "mean_hellinger_div_true": 1.92907
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.9263,
+            "median_oracle_gmvp_ratio": 1.3441,
+            "mean_hellinger_div_true": 1.88051
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.7584,
+            "median_oracle_gmvp_ratio": 1.3292,
+            "mean_hellinger_div_true": 1.83638
+          }
+        },
+        "droplet_wins_vs_LW04": "34/72",
+        "droplet_wins_vs_NL_LW20": "52/72"
+      },
+      "p128_N64": {
+        "p": 128,
+        "N": 64,
+        "sym_plus_manifold_dim_n": 8256,
+        "n_trials": 72,
+        "gpu_wall_sec": 1.792,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.7188,
+            "median_oracle_gmvp_ratio": 1.3382,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.7241,
+            "median_oracle_gmvp_ratio": 1.3752,
+            "mean_hellinger_div_true": 1.99089
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 1.8689,
+            "median_oracle_gmvp_ratio": 1.576,
+            "mean_hellinger_div_true": 1.99805
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.7527,
+            "median_oracle_gmvp_ratio": 1.3465,
+            "mean_hellinger_div_true": 1.98675
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.6655,
+            "median_oracle_gmvp_ratio": 1.3637,
+            "mean_hellinger_div_true": 1.97033
+          }
+        },
+        "droplet_wins_vs_LW04": "28/72",
+        "droplet_wins_vs_NL_LW20": "41/72"
+      },
+      "p256_N128": {
+        "p": 256,
+        "N": 128,
+        "sym_plus_manifold_dim_n": 32896,
+        "n_trials": 54,
+        "gpu_wall_sec": 2.788,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.6967,
+            "median_oracle_gmvp_ratio": 1.3783,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.6856,
+            "median_oracle_gmvp_ratio": 1.3485,
+            "mean_hellinger_div_true": 1.99962
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 2.0275,
+            "median_oracle_gmvp_ratio": 1.7832,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.7157,
+            "median_oracle_gmvp_ratio": 1.3471,
+            "mean_hellinger_div_true": 1.99989
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.6703,
+            "median_oracle_gmvp_ratio": 1.3565,
+            "mean_hellinger_div_true": 1.99894
+          }
+        },
+        "droplet_wins_vs_LW04": "41/54",
+        "droplet_wins_vs_NL_LW20": "24/54"
+      },
+      "p512_N128": {
+        "p": 512,
+        "N": 128,
+        "sym_plus_manifold_dim_n": 131328,
+        "n_trials": 36,
+        "gpu_wall_sec": 4.347,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.8656,
+            "median_oracle_gmvp_ratio": 1.5297,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.828,
+            "median_oracle_gmvp_ratio": 1.47,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 2.0758,
+            "median_oracle_gmvp_ratio": 1.7119,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8382,
+            "median_oracle_gmvp_ratio": 1.5086,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.7847,
+            "median_oracle_gmvp_ratio": 1.5077,
+            "mean_hellinger_div_true": 2.0
+          }
+        },
+        "droplet_wins_vs_LW04": "31/36",
+        "droplet_wins_vs_NL_LW20": "24/36"
+      },
+      "p1024_N256": {
+        "p": 1024,
+        "N": 256,
+        "sym_plus_manifold_dim_n": 524800,
+        "n_trials": 18,
+        "gpu_wall_sec": 6.529,
+        "methods": {
+          "Linear-LW-04": {
+            "mean_oracle_gmvp_ratio": 1.9381,
+            "median_oracle_gmvp_ratio": 1.6143,
+            "mean_hellinger_div_true": 2.0
+          },
+          "NL-Shrink-LW-20": {
+            "mean_oracle_gmvp_ratio": 1.8308,
+            "median_oracle_gmvp_ratio": 1.5331,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Huber-LW": {
+            "mean_oracle_gmvp_ratio": 2.1173,
+            "median_oracle_gmvp_ratio": 1.7433,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Tyler-Reg-11": {
+            "mean_oracle_gmvp_ratio": 1.8341,
+            "median_oracle_gmvp_ratio": 1.5724,
+            "mean_hellinger_div_true": 2.0
+          },
+          "Droplet-Riccati": {
+            "mean_oracle_gmvp_ratio": 1.8062,
+            "median_oracle_gmvp_ratio": 1.557,
+            "mean_hellinger_div_true": 2.0
+          }
+        },
+        "droplet_wins_vs_LW04": "18/18",
+        "droplet_wins_vs_NL_LW20": "10/18"
+      }
+    },
+    "hardware_audit": {
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "dtype": "float64",
+      "max_manifold_dim_n": 524800,
+      "peak_vram_mb": 106.26,
+      "total_gpu_suite_sec": 32.94
+    }
+  },
+  "real_p144_nyiso_ercot_grid": {
+    "n_days": 1789,
+    "p": 144,
+    "N_train": 45,
+    "n_windows": 115,
+    "methods": {
+      "Equal-1/p": {
+        "mean_oos_var": 0.09741,
+        "median_oos_var": 0.06552,
+        "p90_oos_var": 0.21713,
+        "mean_oos_max_abs": 0.7112
+      },
+      "Linear-LW-04": {
+        "mean_oos_var": 0.06379,
+        "median_oos_var": 0.03602,
+        "p90_oos_var": 0.14393,
+        "mean_oos_max_abs": 0.57714
+      },
+      "NL-Shrink-LW-20": {
+        "mean_oos_var": 0.0727,
+        "median_oos_var": 0.04636,
+        "p90_oos_var": 0.1614,
+        "mean_oos_max_abs": 0.62548
+      },
+      "Huber-LW": {
+        "mean_oos_var": 0.07265,
+        "median_oos_var": 0.04529,
+        "p90_oos_var": 0.15932,
+        "mean_oos_max_abs": 0.61662
+      },
+      "Tyler-Reg-11": {
+        "mean_oos_var": 0.06161,
+        "median_oos_var": 0.0361,
+        "p90_oos_var": 0.14891,
+        "mean_oos_max_abs": 0.56797
+      },
+      "Droplet-Riccati": {
+        "mean_oos_var": 0.06393,
+        "median_oos_var": 0.03529,
+        "p90_oos_var": 0.13938,
+        "mean_oos_max_abs": 0.58162
+      }
+    },
+    "droplet_vs_Linear-LW-04": {
+      "wins": "88/115",
+      "wilcoxon_p": 1.3721e-07
+    },
+    "droplet_vs_NL-Shrink-LW-20": {
+      "wins": "98/115",
+      "wilcoxon_p": 2.7481e-13
+    },
+    "droplet_vs_Huber-LW": {
+      "wins": "98/115",
+      "wilcoxon_p": 2.8645e-13
+    },
+    "droplet_vs_Tyler-Reg-11": {
+      "wins": "70/115",
+      "wilcoxon_p": 0.025575
+    }
+  },
+  "real_p17_us_equities_riccati": {
+    "N_8": {
+      "n_windows": 111,
+      "methods": {
+        "Linear-LW-04": {
+          "mean_oos_var": 0.12295,
+          "median_oos_var": 0.06232,
+          "p90_oos_var": 0.26808,
+          "max_oos_var": 1.39051,
+          "mean_max_bar": 0.74312
+        },
+        "NL-Shrink-LW-20": {
+          "mean_oos_var": 0.08143,
+          "median_oos_var": 0.03648,
+          "p90_oos_var": 0.18262,
+          "max_oos_var": 0.94382,
+          "mean_max_bar": 0.58845
+        },
+        "Huber-LW": {
+          "mean_oos_var": 0.11728,
+          "median_oos_var": 0.0625,
+          "p90_oos_var": 0.24954,
+          "max_oos_var": 1.26424,
+          "mean_max_bar": 0.7352
+        },
+        "Tyler-Reg-11": {
+          "mean_oos_var": 0.11056,
+          "median_oos_var": 0.04863,
+          "p90_oos_var": 0.22685,
+          "max_oos_var": 1.18292,
+          "mean_max_bar": 0.70152
+        },
+        "Droplet-Riccati": {
+          "mean_oos_var": 0.09514,
+          "median_oos_var": 0.05724,
+          "p90_oos_var": 0.26691,
+          "max_oos_var": 0.61791,
+          "mean_max_bar": 0.67555
+        }
+      },
+      "droplet_vs_LW04": {
+        "wins": "68/111",
+        "wilcoxon_p": 0.032913
+      }
+    },
+    "N_12": {
+      "n_windows": 110,
+      "methods": {
+        "Linear-LW-04": {
+          "mean_oos_var": 0.10659,
+          "median_oos_var": 0.04604,
+          "p90_oos_var": 0.20094,
+          "max_oos_var": 1.63876,
+          "mean_max_bar": 0.67193
+        },
+        "NL-Shrink-LW-20": {
+          "mean_oos_var": 0.04571,
+          "median_oos_var": 0.02318,
+          "p90_oos_var": 0.10872,
+          "max_oos_var": 0.39267,
+          "mean_max_bar": 0.4385
+        },
+        "Huber-LW": {
+          "mean_oos_var": 0.09418,
+          "median_oos_var": 0.03836,
+          "p90_oos_var": 0.21145,
+          "max_oos_var": 1.59154,
+          "mean_max_bar": 0.62045
+        },
+        "Tyler-Reg-11": {
+          "mean_oos_var": 0.08851,
+          "median_oos_var": 0.03677,
+          "p90_oos_var": 0.18091,
+          "max_oos_var": 1.13127,
+          "mean_max_bar": 0.61916
+        },
+        "Droplet-Riccati": {
+          "mean_oos_var": 0.07563,
+          "median_oos_var": 0.03728,
+          "p90_oos_var": 0.11908,
+          "max_oos_var": 1.92871,
+          "mean_max_bar": 0.55507
+        }
+      },
+      "droplet_vs_LW04": {
+        "wins": "79/110",
+        "wilcoxon_p": 9.0677e-05
+      }
+    }
+  }
+}
