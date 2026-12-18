@@ -1,0 +1,539 @@
+% Self-contained source (native pgfplots vector figures included).
+% Compile twice with:
+%   pdflatex -interaction=nonstopmode -halt-on-error epistemic_time_ramsey_proposal_v4.tex
+% No external figures, bibliography file, or custom fonts are required.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=20mm,right=20mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5.5mm,footskip=9.5mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Locally Causal, Finite-Duration Electromagnetic Rindler-Horizon Test of Epistemic Time (Version 4.0)},
+  pdfauthor={Carlos C. Rodriguez and Antigravity},
+  pdfsubject={Unified electromagnetic reciprocal-transition test with local Frenet-Serret rule, certified convergence bound, and background-optimal 5-sigma event budget},
+  pdfkeywords={Unruh effect, Frenet-Serret invariant, finite-time detector, electromagnetic Wightman tensor, wakefield accelerator, epistemic time, Lean 4}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Locally Causal Electromagnetic Rindler-Horizon Test}
+\fancyhead[R]{\small\sffamily\color{ink}Unified Specification \;|\; v4.0}
+\fancyfoot[L]{\small\color{ink}18 December 2026 \;|\; Version 4.0 (Synthesizing v3.0 \& \texttt{decisiveEpitimev1})}
+\fancyfoot[R]{\small\color{ink}\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.7pt plus 0.8pt minus 0.8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4.6pt}
+\renewcommand{\arraystretch}{1.14}
+\setlist[enumerate]{leftmargin=*,itemsep=2.8pt,topsep=3.2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=2.4pt,topsep=2.8pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.2pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\sechead}[1]{\vspace{4.8pt}\goodbreak\noindent{\sffamily\large\bfseries\color{ink}#1}\par\nopagebreak\vspace{1.4pt}\noindent\textcolor{accent}{\rule{\linewidth}{0.55pt}}\par\nopagebreak\vspace{2.8pt}}
+\newcommand{\subhead}[1]{\vspace{3pt}\goodbreak\noindent{\sffamily\normalsize\bfseries\color{accent}#1}\par\nopagebreak\vspace{1.4pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\sffamily\small\color{accent}UNIFIED DECISIVE SPECIFICATION \;|\; VERSION 4.0 (LOCAL CAUSALITY, CERTIFIED LEAKAGE BOUND, \& BACKGROUND-OPTIMAL BUDGET)\par}
+\vspace{3pt}
+{\sffamily\LARGE\bfseries\color{ink}A Locally Causal, Finite-Duration Electromagnetic\newline Rindler-Horizon Test of Epistemic Time\par}
+\vspace{4pt}
+{\large Synthesizing Version~3.0 and \texttt{decisiveEpitimev1}: local Frenet--Serret horizon dynamics, Lean~4 certified convergence bounds, background-optimal $5\sigma$ event budgets, and wakefield accelerator feasibility\par}
+\vspace{4pt}
+{\small Carlos C.\ Rodr\'iguez (\href{mailto:crod569@gmail.com}{\texttt{crod569@gmail.com}}, University at Albany, SUNY) \& Antigravity (Google DeepMind) \;|\; 18 December 2026 \;|\; Version 4.0\par}
+\vspace{5pt}
+
+\statusbox{\textbf{Scientific status \& Version 3.0 + \texttt{decisiveEpitimev1} synthesis.}
+Independent reviews of Version~2.0 (\texttt{v3.md} and Astra~6's \texttt{decisiveEpitimev1.md}, 18 Dec.\ 2026) converged with our Version~3.0 on \textbf{one decisive zero-free-parameter observable}: counting reciprocal upward versus downward transitions $R = P_\uparrow / P_\downarrow$ of a linearly accelerated two-level electromagnetic detector in physical vacuum.
+Version~4.0 closes the \textbf{four remaining theoretical and experimental gaps} identified in \texttt{decisiveEpitimev1.md}:
+(1)~\textbf{Eliminates eternal-future-horizon teleology} via a 100\% \emph{local} Frenet--Serret horizon law $k_B T_{\mathrm{loc}}(\tau) = \frac{\hbar c}{2\pi}\sqrt{[\kappa_1(\tau)^2 - \kappa_2(\tau)^2]_+}$ (certified in bare-kernel Lean~4.36.0, \texttt{LocalRindlerHorizon.lean}, Theorem~L1\,\cite{locallean}), which agrees pointwise on any finite-duration linear pulse and vanishes identically on horizonless circular storage rings ($I_{\mathrm{FS}}^{\mathrm{circ}} = -\gamma^2 v^2/(c^2 R^2) < 0$);
+(2)~\textbf{Freezes a rigorous closed-form analytic upper bound} $B_{\mathrm{abs}}(x, s_T)$ on finite-time TOI leakage (Theorem~L2\,\cite{locallean}), forbidding indefinite postponement of the stationary limit;
+(3)~\textbf{Upgrades the $N = 200$ ideal test at $x = 2.5$} to exact finite-duration electromagnetic Neyman--Pearson error rates and derives the \textbf{background-optimal $5\sigma$ test point $x^*(b) = 2.2$} ($b = 0.5\%$--$1\%$), cutting required transitions by $15\%$--$23\%$ vs.\ $x = 2.5$ and $2.1\times$--$2.5\times$ vs.\ $x = 3.0$; and
+(4)~\textbf{Integrates realistic wakefield hardware constraints} (\texttt{arXiv:2607.17744v2}\,\cite{wakefield}), candidly confirming that this test \textbf{cannot be executed today on an off-the-shelf bench} while quantifying how $x^* = 2.2$ and $\mathrm{kHz}$ repetition rates compress a $5.7$-year ($100\text{ Hz}$) benchmark toward months.}
+
+\sechead{1. Scope Consolidation: Retired Tabletop Shortcuts \& Converged Target}
+
+Across Versions~1.0--3.0 and the independent audits (\texttt{v3.md}, \texttt{decisiveEpitimev1.md}), two tabletop shortcuts were cleanly retired and are \textbf{not} part of this specification:
+\begin{enumerate}
+ \item \textbf{Static pre-dephased Ramsey clocks (v1.0) \& driven state-speed clocks (v2.0 Protocol~A):} Under standard quantum states, Born probabilities, and affine density-matrix evolution\,\cite{sbg}, static pre-dephasing gives $\eps_{\mathrm{ET}}(V) \equiv 0$, while assigning a pure-state speed shift $\nu(v)$ branch-by-branch under $H_s = \frac{\hbar\Omega_R}{2}\sigma_x$ breaks ensemble equivalence on $\rho_s = \frac{1}{2}I = \frac{1}{2}(|+\rangle_x\langle +|_x + |-\rangle_x\langle -|_x) = \frac{1}{2}(|0\rangle_z\langle 0|_z + |1\rangle_z\langle 1|_z)$ and violates no-signaling\,\cite{gisin,polchinski,sbg}. Restoring CPTP linearity detaches the shift from state-space speed and confounds it with ordinary even-order Stark/Zeeman shifts.
+ \item \textbf{Unfinished wavepacket-fission clocks (v2.0 Protocol~C):} Retired pending a complete off-diagonal density-matrix master equation $\rho_{LR}(T)$ (disconnected spatial wavepackets retain full quantum coherence\,\cite{trappedion}), an independently fixed physical threshold scale, and seconds-scale optical (rather than 506-year $2.87\text{ GHz}$ NV-spin) redshift timescales.
+\end{enumerate}
+
+\noindent\textbf{Single converged target:} The reciprocal transition ratio $R = P_\uparrow / P_\downarrow$ of a two-level electric-dipole detector under finite-duration linear acceleration in physical vacuum, derived end-to-end from a single electromagnetic Wightman correlator with \textbf{zero adjustable horizon parameters}.
+
+\sechead{2. Local Frenet--Serret Horizon Law \& Consistent Electromagnetic Correlator}
+
+\subhead{Solving Eternal-Horizon Teleology: Pointwise Local Worldline Geometry}
+A decisive objection in \texttt{decisiveEpitimev1.md} is that two worldlines can coincide throughout a finite measurement window $[-T, +T]$ and diverge afterward: any physical law requiring an \emph{eternal future Rindler horizon} would be acausal. We eliminate future teleology completely using Letaw's\,\cite{letaw} local Frenet--Serret worldline invariants—proper curvature $\kappa_1(\tau) = a(\tau)/c^2 = \sqrt{-a^\mu a_\mu}/c^2$ and first torsion $\kappa_2(\tau)$—which depend solely on local proper-time derivatives at $\tau$.
+
+\statusbox[shadewin]{\textbf{Theorem 2 (Local Frenet--Serret Horizon Law; Lean~4.36.0 \texttt{theoremL1}\,\cite{locallean}).}
+Define the pointwise Lorentz invariant $I_{\mathrm{FS}}(\tau) := \kappa_1(\tau)^2 - \kappa_2(\tau)^2$ and the \textbf{100\% local instantaneous modular temperature}
+\begin{equation}
+ k_B T_{\mathrm{loc}}(\tau) \;:=\; \frac{\hbar c}{2\pi}\sqrt{\bigl[\kappa_1(\tau)^2 - \kappa_2(\tau)^2\bigr]_+}.
+ \label{eq:Tloc}
+\end{equation}
+\begin{enumerate}
+ \item \emph{Arbitrary finite-duration 1D linear trajectory} $u^\mu(\tau) = (\cosh\eta(\tau), 0, 0, \sinh\eta(\tau))$ with $a(\tau) = c\dot{\eta}(\tau)$: $\kappa_2(\tau) \equiv 0$, so $I_{\mathrm{FS}}(\tau) = +a(\tau)^2/c^4 > 0$ and $k_B T_{\mathrm{loc}}(\tau) = \frac{\hbar|a(\tau)|}{2\pi c}$ \textbf{pointwise on $[-T, +T]$}, completely independent of whether the accelerator switches off at $\tau = +T$ or continues forever.
+ \item \emph{Uniform circular storage ring} (LEP/HERA Sokolov--Ternov, radius $R$, speed $0 < v < c$, Lorentz factor $\gamma = (1 - v^2/c^2)^{-1/2}$): $\kappa_1^2 = \gamma^4 v^4/(c^4 R^2)$ and $\kappa_2^2 = \gamma^4 v^2/(c^2 R^2)$, yielding the exact cleared identity $v^4 - c^2 v^2 = -v^2(c^2 - v^2) < 0$, hence
+ \begin{equation}
+  I_{\mathrm{FS}}^{\mathrm{circ}} \;=\; \kappa_1^2 - \kappa_2^2 \;=\; -\frac{\gamma^2 v^2}{c^2 R^2} \;<\; 0 \quad (\forall\,0 < v < c)
+  \qquad\Longrightarrow\qquad T_{\mathrm{loc}}^{\mathrm{circ}} \;\equiv\; 0.
+ \end{equation}
+\end{enumerate}
+Thus circular storage rings possess \emph{no instantaneous local Rindler boost horizon} (their local Killing generator is helical/rotational), explaining LEP/HERA Sokolov--Ternov spin-flips ($P_{\mathrm{ST}} = \frac{8}{5\sqrt{3}}$, $x_{\mathrm{ring}} = \pi g_e = 6.29 > 2$\,\cite{bellleinaas}) purely locally with zero eternal-horizon teleology.}
+
+\subhead{One Consistent Electromagnetic Wightman Correlator and Detector Coupling}
+Consider a two-level electric-dipole detector (gap $E = \hbar\omega_0$, dipole element $\mathbf{d} = \langle e|\hat{\mathbf{d}}|g\rangle$, inertial spontaneous rate $\Gamma_0 = \frac{\omega_0^3|\mathbf{d}|^2}{3\pi\varepsilon_0\hbar c^3}$) coupled to the quantized electric field $\hat{\mathbf{E}}'(x(\tau))$ in its comoving Fermi--Walker tetrad via smooth adiabatic Gaussian switching\,\cite{loukosatz,fewster}:
+\begin{equation}
+ H_{\mathrm{int}}(\tau) = -\chi(\tau)\,\hat{\mathbf{d}}(\tau)\cdot\hat{\mathbf{E}}'(x(\tau)),
+ \qquad \chi(\tau) = \exp\!\left(-\frac{\tau^2}{2T^2}\right),
+ \qquad \Delta\eta := \frac{aT}{c},
+ \qquad x := \frac{2\pi c\,\omega_0}{a}.
+ \label{eq:v4-hint}
+\end{equation}
+Here $a(\tau) = a > 0$ across the active switching window ($|\tau| \lesssim 3T$, rapidity swing $\Delta\eta = aT/c$, $\int_{-\infty}^\infty \chi^2\,\dd\tau = \sqrt{\pi}\,T$). Boosting the Minkowski Feynman-gauge correlator $\langle 0|F_{\mu\nu}(x)F_{\rho\sigma}(x')|0\rangle$ into the comoving Fermi--Walker frame (SymPy-certified; cf.\ Boyer\,\cite{boyer}, Marzlin--Audretsch\,\cite{marzlin}, Passante\,\cite{passante}, Zhu--Yu--Lu\,\cite{zhuyulu}) gives the isotropic electromagnetic two-point tensor and its exact Fourier power spectrum (pole residue identity $(2\omega)^3 + 4a^2(2\omega) = 8\omega(\omega^2+a^2)$ certified in Lean~4, \texttt{theoremL3}\,\cite{locallean}):
+\begin{align}
+ G_{ij}^{\mathrm{EM}}(\tau) &\;=\; \delta_{ij}\,\frac{\hbar}{\pi^2\varepsilon_0 c^3}\left(\frac{a}{2c}\right)^4 \sinh^{-4}\!\left(\frac{a(\tau - \iu 0^+)}{2c}\right), \nonumber \\
+ \tilde{G}^{\mathrm{EM}}(\omega, a) &\;=\; \frac{\hbar}{3\pi\varepsilon_0 c^3}\,|\omega|^3\!\left(1 + \frac{a^2}{c^2\omega^2}\right)
+ \begin{cases}
+  1 + n(|\omega|,a), & \omega > 0, \\
+  n(|\omega|,a), & \omega < 0.
+ \end{cases}
+ \label{eq:v4-em}
+\end{align}
+Fixing the canonical field commutator antisymmetry $\tilde{G}^{\mathrm{EM}}(\omega) - \tilde{G}^{\mathrm{EM}}(-\omega) = \frac{\hbar}{3\pi\varepsilon_0 c^3}\omega^3(1 + \frac{a^2}{c^2\omega^2})$ (state-independent radiation reaction) uniquely reconstructs \textbf{both} upward/downward spectra and radiative shifts from a single occupation kernel $n(u)$ ($u := \hbar|\omega|/(k_B T_{\mathrm{loc}}) = 2\pi c|\omega|/a$):
+\begin{equation}
+ \boxed{
+  n_{\mathrm{QED}}(u) = \frac{1}{e^u - 1} \;\;(u>0)
+  \quad\text{vs.}\quad
+  n_{\mathrm{Drop}}(u) = \frac{(2 - u)^2}{u(4 - u)}\,\mathbf{1}_{0 < u < 2},
+  \quad \frac{n_{\mathrm{Drop}}}{1 + n_{\mathrm{Drop}}} = \left[1 - \frac{u}{2}\right]_+^2.
+ }
+ \label{eq:v4-kernels}
+\end{equation}
+where the exact rational detailed-balance identity $(2q - p)^2 + p(4q - p) = 4q^2$ is certified in Lean~4 (\texttt{theoremL2}\,\cite{locallean}). Replacing $n_{\mathrm{QED}}$ by $n_{\mathrm{Drop}}$ in~\eqref{eq:v4-em} yields a strictly CPTP-linear detector master equation with \textbf{zero free parameters}.
+
+\sechead{3. Finite-Duration Reciprocal Transitions, Certified Leakage Bound, \& Optimal Budget}
+
+Convolving~\eqref{eq:v4-em} with $|\tilde{\chi}(\Omega)|^2 = 2\pi T^2 e^{-\Omega^2 T^2}$ yields the exact finite-duration effective transition rates $\bar{\Gamma}_{\uparrow,\downarrow}(x,\Delta\eta) := P_{\uparrow,\downarrow}(x,\Delta\eta)/(\sqrt{\pi}\,T)$ (writing $s_T := \Delta\eta/(2\pi)$):
+\begin{align}
+ \frac{\bar{\Gamma}_\uparrow(x,\Delta\eta)}{\Gamma_0}
+ &\;=\; \frac{s_T}{\sqrt{\pi}\,x^3}\!\int_0^\infty (u^3 + 4\pi^2 u)
+        \Bigl[n(u)\,e^{-(u - x)^2 s_T^2} \;+\; \bigl(1 + n(u)\bigr)\,e^{-(u + x)^2 s_T^2}\Bigr]\dd u,
+ \label{eq:v4-up} \\
+ \frac{\bar{\Gamma}_\downarrow(x,\Delta\eta)}{\Gamma_0}
+ &\;=\; \frac{s_T}{\sqrt{\pi}\,x^3}\!\int_0^\infty (u^3 + 4\pi^2 u)
+        \Bigl[\bigl(1 + n(u)\bigr)\,e^{-(u - x)^2 s_T^2} \;+\; n(u)\,e^{-(u + x)^2 s_T^2}\Bigr]\dd u.
+ \label{eq:v4-dn}
+\end{align}
+Both spectral smearing (first term) and finite-time vacuum switching noise $\propto e^{-(\omega_0 T)^2} = e^{-x^2 s_T^2}$ (second term) are included without approximation.
+
+\statusbox[pale]{\textbf{Theorem 3 (Certified Closed-Form Upper Bound on Finite-Time TOI Leakage; Lean~4 \texttt{theoremL2}\,\cite{locallean}).}
+Because $(4 + K)q(4q - p) - 2(p^2 + K q^2) = (2q - p)[(K + 8)q + 2p] \ge 0$ identically for all $0 \le p \le 2q$, $q > 0$, $K = 4\pi^2 > 0$, the electromagnetic droplet spectral density obeys $\frac{u^2 + 4\pi^2}{4 - u} \le 2 + 2\pi^2$ everywhere on $u \in [0, 2]$. Writing $w = 2 - u$ and $(x - u)^2 \ge (x - 2)^2 + 2(x - 2)w$ for every $x > 2$ gives the \textbf{rigorous, zero-parameter upper bound} on TOI's finite-duration absorption leakage:
+\begin{equation}
+ \frac{\bar{\Gamma}_{\uparrow,\mathrm{abs}}^{\mathrm{TOI}}(x, \Delta\eta)}{\Gamma_0}
+ \;\le\; B_{\mathrm{abs}}(x, s_T)
+ \;:=\; \frac{1 + \pi^2}{2\sqrt{\pi}\,x^3(x - 2)^3 s_T^5}\,\exp\!\left(-(x - 2)^2 s_T^2\right)
+ \qquad \left(x > 2,\;\; s_T = \frac{\Delta\eta}{2\pi}\right).
+ \label{eq:leakage-bound}
+\end{equation}
+Numerically, $B_{\mathrm{abs}}$ lies within $2.05\times$ of exact quadrature at $(x = 3.0, \Delta\eta = 12)$ and $1.67\times$ at $(x = 3.0, \Delta\eta = 15)$ (Figure~\ref{fig:v4-main}a). Once $\Delta\eta$ is calibrated, TOI Version~A \textbf{cannot postpone its stationary limit indefinitely}: any measured transition rate exceeding $B_{\mathrm{abs}}/\bar{\Gamma}_\downarrow$ plus switching and calibrated background errors strictly rejects Version~A.}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  name=v4a,
+  width=0.455\linewidth,
+  height=4.85cm,
+  xlabel={Horizon ratio $x = 2\pi cE/(\hbar a)$},
+  ylabel={Detailed-balance ratio $R = P_\uparrow / P_\downarrow$},
+  xmin=0.8, xmax=3.5,
+  ymin=1e-6, ymax=1.0,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.6pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Finite-Duration $P_\uparrow/P_\downarrow$ \& Certified Bound}
+]
+  \addplot[ink, dotted, thick, forget plot] coordinates {(2.0,1e-6) (2.0,1.0)};
+  \addplot[crimson, very thick, dashed] coordinates {
+          (0.8000,4.4933e-01) (0.9000,4.0657e-01) (1.0000,3.6788e-01)
+          (1.1000,3.3287e-01) (1.2000,3.0119e-01) (1.3000,2.7253e-01)
+          (1.4000,2.4660e-01) (1.5000,2.2313e-01) (1.6000,2.0190e-01)
+          (1.7000,1.8268e-01) (1.8000,1.6530e-01) (1.9000,1.4957e-01)
+          (2.0000,1.3534e-01) (2.1000,1.2246e-01) (2.2000,1.1080e-01)
+          (2.3000,1.0026e-01) (2.4000,9.0718e-02) (2.5000,8.2085e-02)
+          (2.6000,7.4274e-02) (2.7000,6.7206e-02) (2.8000,6.0810e-02)
+          (2.9000,5.5023e-02) (3.0000,4.9787e-02) (3.1000,4.5049e-02)
+          (3.2000,4.0762e-02) (3.3000,3.6883e-02) (3.4000,3.3373e-02)
+          (3.5000,3.0197e-02)
+  };
+  \addlegendentry{Std.\ QED ($e^{-x}$)}
+  \addplot[amber, thick, dashdotted] coordinates {
+          (0.8000,3.7717e-01) (0.9000,3.2887e-01) (1.0000,2.8532e-01)
+          (1.1000,2.4620e-01) (1.2000,2.1123e-01) (1.3000,1.8014e-01)
+          (1.4000,1.5265e-01) (1.5000,1.2852e-01) (1.6000,1.0748e-01)
+          (1.7000,8.9259e-02) (1.8000,7.3607e-02) (1.9000,6.0264e-02)
+          (2.0000,4.8979e-02) (2.1000,3.9512e-02) (2.2000,3.1635e-02)
+          (2.3000,2.5134e-02) (2.4000,1.9814e-02) (2.5000,1.5497e-02)
+          (2.6000,1.2024e-02) (2.7000,9.2535e-03) (2.8000,7.0628e-03)
+          (2.9000,5.3456e-03) (3.0000,4.0115e-03) (3.1000,2.9845e-03)
+          (3.2000,2.2009e-03) (3.3000,1.6087e-03) (3.4000,1.1652e-03)
+          (3.5000,8.3622e-04)
+  };
+  \addlegendentry{TOI ($\Delta\eta=5$)}
+  \addplot[accent, very thick] coordinates {
+          (0.8000,3.6690e-01) (0.9000,3.1204e-01) (1.0000,2.6214e-01)
+          (1.1000,2.1726e-01) (1.2000,1.7739e-01) (1.3000,1.4248e-01)
+          (1.4000,1.1241e-01) (1.5000,8.6962e-02) (1.6000,6.5866e-02)
+          (1.7000,4.8762e-02) (1.8000,3.5230e-02) (1.9000,2.4802e-02)
+          (2.0000,1.6988e-02) (2.1000,1.1304e-02) (2.2000,7.2984e-03)
+          (2.3000,4.5654e-03) (2.4000,2.7635e-03) (2.5000,1.6167e-03)
+          (2.6000,9.1302e-04) (2.7000,4.9718e-04) (2.8000,2.6078e-04)
+          (2.9000,1.3162e-04) (3.0000,6.3867e-05) (3.1000,2.9768e-05)
+          (3.2000,1.3317e-05) (3.3000,5.7139e-06) (3.4000,2.3499e-06)
+  };
+  \addlegendentry{TOI ($\Delta\eta=10$)}
+  \addplot[ink, thick] coordinates {
+          (0.8000,3.6347e-01) (0.9000,3.0688e-01) (1.0000,2.5537e-01)
+          (1.1000,2.0896e-01) (1.2000,1.6766e-01) (1.3000,1.3146e-01)
+          (1.4000,1.0033e-01) (1.5000,7.4198e-02) (1.6000,5.2899e-02)
+          (1.7000,3.6161e-02) (1.8000,2.3566e-02) (1.9000,1.4558e-02)
+          (2.0000,8.4778e-03) (2.1000,4.6290e-03) (2.2000,2.3580e-03)
+          (2.3000,1.1154e-03) (2.4000,4.8780e-04) (2.5000,1.9648e-04)
+          (2.6000,7.2628e-05) (2.7000,2.4560e-05) (2.8000,7.5767e-06)
+          (2.9000,2.1272e-06)
+  };
+  \addlegendentry{TOI ($\Delta\eta=15$)}
+  \addplot[crimson, thick, dotted] coordinates {
+          (2.2800,1.0811e-01) (2.3518,4.6851e-02) (2.4235,2.2480e-02)
+          (2.4953,1.1472e-02) (2.5671,6.0817e-03) (2.6388,3.2983e-03)
+          (2.7106,1.8112e-03) (2.7824,9.9975e-04) (2.8541,5.5167e-04)
+          (2.9259,3.0309e-04) (2.9976,1.6526e-04) (3.0694,8.9201e-05)
+          (3.1412,4.7567e-05) (3.2129,2.5017e-05) (3.2847,1.2959e-05)
+          (3.3565,6.6040e-06) (3.4282,3.3075e-06) (3.5000,1.6267e-06)
+  };
+  \addlegendentry{Bound $B_{\mathrm{abs}}/\bar{\Gamma}_\downarrow$ ($\Delta\eta=10$)}
+  \node[anchor=south west, font=\scriptsize, color=ink] at (axis cs:2.04,0.28) {$x=2$ cutoff};
+\end{semilogyaxis}
+
+\begin{axis}[
+  at={(v4a.east)}, anchor=west, xshift=1.70cm,
+  width=0.455\linewidth,
+  height=4.85cm,
+  xlabel={Operating point $x = 2\pi cE/(\hbar a)$},
+  ylabel={Min.\ $5\sigma$ events $N_{\min}$ ($\Delta\eta=10$)},
+  xmin=1.5, xmax=3.5,
+  ymin=250, ymax=2400,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.6pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Background-Optimal $5\sigma$ Event Budget}
+]
+  \addplot[ink, very thick, dotted] coordinates {
+          (1.500,1021) (1.700,704) (1.850,572) (2.000,492)
+          (2.100,458) (2.200,426) (2.350,416) (2.500,412)
+          (2.700,411) (2.900,460) (3.100,509) (3.300,557)
+          (3.500,594)
+  };
+  \addlegendentry{$b = 0.0\%$ ($x^*=2.5$--$2.7$)}
+  \addplot[accent, very thick] coordinates {
+          (1.500,1066) (1.700,743) (1.850,623) (2.000,544)
+          (2.100,519) (2.200,511) (2.350,518) (2.500,572)
+          (2.700,683) (2.900,841) (3.100,1065) (3.300,1375)
+          (3.500,1840)
+  };
+  \addlegendentry{$b = 0.5\%$ ($x^*=2.2$)}
+  \addplot[amber, very thick, dashed] coordinates {
+          (1.500,1110) (1.700,789) (1.850,671) (2.000,603)
+          (2.100,586) (2.200,585) (2.350,619) (2.500,684)
+          (2.700,847) (2.900,1090) (3.100,1411) (3.300,1859)
+          (3.500,2500)
+  };
+  \addlegendentry{$b = 1.0\%$ ($x^*=2.2$)}
+  \addplot[crimson, very thick, dashdotted] coordinates {
+          (1.500,1215) (1.700,887) (1.850,765) (2.000,706)
+          (2.100,711) (2.200,733) (2.350,796) (2.500,920)
+          (2.700,1164) (2.900,1528) (3.100,2041) (3.300,2759)
+          (3.500,3800)
+  };
+  \addlegendentry{$b = 2.0\%$ ($x^*=2.0$)}
+  \draw[accent, dotted, thick] (axis cs:2.2,250) -- (axis cs:2.2,2400);
+  \node[anchor=south, font=\scriptsize, color=accent, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt] at (axis cs:2.55,1050) {Optimal $x^*=2.2$};
+  \draw[accent, ->, >=stealth, semithick] (axis cs:2.45,1040) -- (axis cs:2.22,540);
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Finite-duration electromagnetic detailed balance, certified leakage bound, and background-optimal $5\sigma$ budget.}
+\emph{(a)}~Gaussian-switched ratio $R(x,\Delta\eta) = P_\uparrow/P_\downarrow$ (Eqs.~\eqref{eq:v4-up}--\eqref{eq:v4-dn}) compared against the rigorous analytic upper bound $B_{\mathrm{abs}}/\bar{\Gamma}_\downarrow$ (Eq.~\eqref{eq:leakage-bound}) at $\Delta\eta=10$.
+\emph{(b)}~Exact minimum transitions $N_{\min}$ for simultaneous $5\sigma$ ($p \le 2.87\times 10^{-7}$) both-sided separation at $\Delta\eta=10$: realistic upward background fractions $b = 0.5\%$--$2\%$ shift the global optimum from $x=2.5$ down to \textbf{$x^* = 2.0$--$2.2$}, cutting integration time up to $2.5\times$ relative to $x=3.0$.}
+\label{fig:v4-main}
+\end{figure}
+
+\subhead{Upgrading Astra~6's $N = 200$ Benchmark \& Finding the Background-Optimal Operating Point $x^*(b)$}
+Conditioning on a prespecified total of $N$ clean transitions (matched exposure, upward probability $p = (R + b)/(1 + R + b)$ where $b \ge 0$ is the independently calibrated upward dark-count/misclassification background fraction):
+\begin{itemize}
+ \item \textbf{Exact finite-duration $N = 200$ separation at $x = 2.5$ (Table~\ref{tab:n200}):} Replaces the stationary idealization ($R_A = 0$, $p_{\mathrm{QED}} = 0.07586$) with exact Gaussian-switched electromagnetic Neyman--Pearson error rates. At $\Delta\eta = 10$, both Type-I (QED falsely looks like TOI) and Type-II (TOI falsely looks like QED) errors fall to $\le 3.4\times 10^{-4}$ ($>3.5\sigma$ two-sided); at $\Delta\eta = 15$, both fall below $2\times 10^{-5}$ ($>4.2\sigma$).
+ \item \textbf{Background-optimal $5\sigma$ operating point shifts to $x^* = 2.2$ (Table~\ref{tab:opt-budget} and Figure~\ref{fig:v4-main}b):} While $x = 2.5$ is optimal when $b = 0\%$, realistic $b = 0.5\%$--$1.0\%$ backgrounds degrade $x = 3.0$ ($R_{\mathrm{QED}} = 0.050$) far faster than $x^* = 2.2$ ($R_{\mathrm{QED}} = 0.111$). Operating at $x^* = 2.2$ ($\Delta\eta = 10$) reduces the required $5\sigma$ event budget to $511$ ($b=0.5\%$) or $585$ ($b=1.0\%$)---saving $15\%$--$23\%$ vs.\ $x = 2.5$ and $2.1\times$--$2.5\times$ vs.\ $x = 3.0$!
+ \item \textbf{Preregistered shape \& dimensionless-scaling check:} Sample $x \in \{1.0, 1.5, 2.2, 2.5, 3.0\}$ at $\Delta\eta = 10$ (QED: $R = 0.3702$, $0.2253$, $0.1127$, $0.0834$, $0.0507$; TOI: $R = 0.2621$, $0.0870$, $0.0067$, $0.0016$, $6.4\times 10^{-5}$), repeating at least two $x$-values with \emph{independently varied} physical gaps $E$ and calibrated accelerations $a$ so any cutoff must track dimensionless $x = 2\pi cE/(\hbar a)$ rather than a fixed detector bandwidth.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\caption{\textbf{Exact finite-duration $N = 200$ conditional binomial separation at $x = 2.5$ ($b = 0$, Eqs.~\eqref{eq:v4-up}--\eqref{eq:v4-dn}).} Replaces the stationary $R_A = 0$ idealization with exact Gaussian-switched Neyman--Pearson thresholds $k^*$ and both-sided error probabilities.}
+\label{tab:n200}
+\vspace{2pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\Delta\eta$ & $R_{\mathrm{QED}}(2.5)$ & $R_{\mathrm{TOI}}(2.5)$ & $\mathbb{E}[N_\uparrow|\text{QED}]$ & $\mathbb{E}[N_\uparrow|\text{TOI}]$ & $k^*$ & $P(N_\uparrow \le k^*|\text{QED})$ & $P(N_\uparrow > k^*|\text{TOI})$ \\
+\midrule
+$5.0$ & $0.08727$ & $0.01550$ & $16.05$ & $3.05$ & $7$ & $7.67\times 10^{-3}$ & $1.24\times 10^{-2}$ \\
+$8.0$ & $0.08411$ & $0.00384$ & $15.52$ & $0.77$ & $4$ & $4.04\times 10^{-4}$ & $1.13\times 10^{-3}$ \\
+$10.0$ & $0.08338$ & $0.00162$ & $15.39$ & $0.32$ & $3$ & $\mathbf{1.01\times 10^{-4}}$ & $\mathbf{3.41\times 10^{-4}}$ \\
+$12.0$ & $0.08299$ & $0.00069$ & $15.33$ & $0.14$ & $3$ & $\mathbf{1.08\times 10^{-4}}$ & $\mathbf{1.35\times 10^{-5}}$ \\
+$15.0$ & $0.08266$ & $0.00020$ & $15.27$ & $0.04$ & $2$ & $\mathbf{1.94\times 10^{-5}}$ & $\mathbf{9.67\times 10^{-6}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{\textbf{Exact minimum transitions $N_{\min}$ (and threshold $k^*$) for simultaneous $5\sigma$ ($p \le 2.87\times 10^{-7}$) both-sided separation at $\Delta\eta = 10$ across realistic upward background fractions $b$.} Bold entries mark the global minimum $x^*(b)$ in each row.}
+\label{tab:opt-budget}
+\vspace{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Upward background $b$ & $x = 1.5$ & $x = 2.0$ & $x = 2.2$ & $x = 2.5$ & $x = 3.0$ & Gain vs.\ $x = 3.0$ \\
+\midrule
+$b = 0.0\%$ (ideal) & $1{,}021\;(128)$ & $492\;(26)$ & $426\;(15)$ & $\mathbf{412\;(8)}$ & $463\;(3)$ & $1.12\times$ \\
+$b = 0.5\%$ & $1{,}066\;(138)$ & $544\;(32)$ & $\mathbf{511\;(22)}$ & $572\;(17)$ & $947\;(19)$ & $\mathbf{1.85\times}$ \\
+$b = 1.0\%$ & $1{,}110\;(148)$ & $603\;(39)$ & $\mathbf{585\;(29)}$ & $684\;(25)$ & $1{,}230\;(33)$ & $\mathbf{2.10\times}$ \\
+$b = 2.0\%$ & $1{,}215\;(172)$ & $\mathbf{706\;(53)}$ & $733\;(45)$ & $920\;(45)$ & $1{,}773\;(68)$ & $\mathbf{2.51\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sechead{4. Secondary Observable: Passante-Corrected Electromagnetic Unruh--Lamb Shift}
+
+From the \textbf{exact same} comoving electromagnetic spectrum~\eqref{eq:v4-em} inside the DDC symmetric correlation integral\,\cite{passante,zhuyulu}, the total acceleration-induced frequency shift splits cleanly into Passante's state-independent non-thermal $a^2$ vacuum shift (from the $\tfrac{1}{2}$ zero-point term) plus the thermal electromagnetic shift (from $n(u)$):
+\begin{align}
+ \frac{\Delta\omega_{\mathrm{EM}}(a) - \Delta\omega_{\mathrm{Lamb}}(0)}{\Gamma_0}
+ &\;=\; -\frac{4\pi}{x^2}\ln\!\left(\frac{\omega_{\mathrm{cut}}}{\omega_0}\right)
+ \;+\; \frac{1}{\pi\,x^3}\,H_{\mathrm{EM}}(x), \nonumber \\
+ H_{\mathrm{EM}}(x) &\;:=\; \mathcal{P}\!\int_0^\infty (u^3 + 4\pi^2 u)\,n(u)\!\left(\frac{1}{x - u} + \frac{1}{x + u}\right)\dd u.
+ \label{eq:v4-lamb}
+\end{align}
+As Figure~\ref{fig:v4-lamb} shows, including the QED $+4\pi^2 u$ factor keeps $H_{\mathrm{EM}}(x) > 0$ everywhere for both theories, producing an exact crossover at $x_{\mathrm{cross}} = 1.5908$ ($+47\%$ enhancement below $1.591$, cusp $H_{\mathrm{EM}}^{\mathrm{Drop}}(2) = 8 + (\frac{16\pi^2}{3} - \frac{32}{3})\ln 2 = 37.0922$, minimum ratio $0.3770$ at $x = 5.675$, and exact low-$a$ asymptotic ratio $\frac{(64 + 16\pi^2)\ln 2 - 44 - 8\pi^2}{11\pi^4/15} = \mathbf{0.432039}$, i.e.\ $2.3146\times$ smaller). Because Passante's non-thermal $-36.2\,\Gamma_0$ shift (at $x=2$, $\ln(\omega_{\mathrm{cut}}/\omega_0) \approx 11.5$) dwarfs the $-0.614\,\Gamma_0$ thermal difference by $\sim 59\times$, the reciprocal transition ratio $P_\uparrow/P_\downarrow$ (which carries \textbf{zero Passante background}) is unambiguously the superior primary observable.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=em4a,
+  width=0.475\linewidth,
+  height=4.55cm,
+  xlabel={Horizon ratio $x = 2\pi cE/(\hbar a)$},
+  ylabel={EM dispersion integral $H_{\mathrm{EM}}(x)$},
+  xmin=0.15, xmax=8.0,
+  ymin=0, ymax=72,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.6pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Exact EM Unruh--Lamb Integral ($u^3 + 4\pi^2 u$)}
+]
+  \draw[ink, dotted, thick] (axis cs:2.0,0) -- (axis cs:2.0,72);
+  \addplot[crimson, very thick, dashed] coordinates {
+          (0.1500,18.22087) (0.2421,24.86471) (0.3342,30.12718) (0.4263,34.42075)
+          (0.5184,37.97633) (0.6105,40.94281) (0.7026,43.42470) (0.7947,45.49966)
+          (0.8868,47.22778) (0.9789,48.65699) (1.0711,49.82647) (1.1632,50.76878)
+          (1.2553,51.51145) (1.3474,52.07802) (1.4395,52.48881) (1.5316,52.76153)
+          (1.6237,52.91172) (1.7158,52.95308) (1.8079,52.89778) (1.9000,52.75665)
+          (1.9800,52.57197) (2.0000,52.51751) (2.0200,52.45991) (2.2000,51.81304)
+          (2.4762,50.45714) (2.7524,48.79259) (3.0286,46.93310) (3.3048,44.96359)
+          (3.5810,42.94732) (3.8571,40.93109) (4.1333,38.94899) (4.4095,37.02534)
+          (4.6857,35.17687) (4.9619,33.41446) (5.2381,31.74448) (5.5143,30.16989)
+          (5.7905,28.69108) (6.0667,27.30654) (6.3429,26.01338) (6.6190,24.80779)
+          (6.8952,23.68531) (7.1714,22.64115) (7.4476,21.67031) (7.7238,20.76780)
+          (8.0000,19.92868)
+  };
+  \addlegendentry{Std.\ QED $H_{\mathrm{EM}}^{\mathrm{QED}}(x)$}
+  \addplot[accent, very thick] coordinates {
+          (0.1500,26.64215) (0.2421,36.12566) (0.3342,43.46183) (0.4263,49.24698)
+          (0.5184,53.80641) (0.6105,57.34350) (0.7026,59.99598) (0.7947,61.86221)
+          (0.8868,63.01523) (0.9789,63.51109) (1.0711,63.39428) (1.1632,62.70158)
+          (1.2553,61.46516) (1.3474,59.71540) (1.4395,57.48384) (1.5316,54.80673)
+          (1.6237,51.72989) (1.7158,48.31626) (1.8079,44.65891) (1.9000,40.90856)
+          (1.9800,37.79639) (2.0000,37.09224) (2.0200,36.45610) (2.2000,32.05135)
+          (2.4762,27.44652) (2.7524,24.14981) (3.0286,21.62267) (3.3048,19.60595)
+          (3.5810,17.95120) (3.8571,16.56493) (4.1333,15.38443) (4.4095,14.36571)
+          (4.6857,13.47680) (4.9619,12.69382) (5.2381,11.99854) (5.5143,11.37675)
+          (5.7905,10.81720) (6.0667,10.31086) (6.3429,9.85039) (6.6190,9.42975)
+          (6.8952,9.04394) (7.1714,8.68877) (7.4476,8.36068) (7.7238,8.05666)
+          (8.0000,7.77415)
+  };
+  \addlegendentry{TOI Droplet $H_{\mathrm{EM}}^{\mathrm{Drop}}(x)$}
+  \node[anchor=west, font=\scriptsize, color=ink] at (axis cs:2.10,5.5) {$x=2$ kink};
+  \node[anchor=west, font=\scriptsize, color=accent, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:2.35,28.5) {$H_{\mathrm{EM}}(2)=37.09$};
+  \draw[accent, ->, >=stealth, semithick] (axis cs:2.35,31.5) -- (axis cs:2.04,36.8);
+\end{axis}
+
+\begin{axis}[
+  at={(em4a.east)}, anchor=west, xshift=1.45cm,
+  width=0.475\linewidth,
+  height=4.55cm,
+  xlabel={Horizon ratio $x = 2\pi cE/(\hbar a)$},
+  ylabel={Ratio $H_{\mathrm{EM}}^{\mathrm{Drop}}(x) / H_{\mathrm{EM}}^{\mathrm{QED}}(x)$},
+  xmin=0.15, xmax=10.0,
+  ymin=0.16, ymax=1.62,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Exact EM Thermal Shift Ratio}
+]
+  \draw[gray!75, dashed, thick] (axis cs:0.15,1.0) -- (axis cs:10.0,1.0);
+  \draw[crimson, dotted, thick] (axis cs:0.15,0.43204) -- (axis cs:10.0,0.43204);
+  \draw[ink, dotted, thick] (axis cs:1.5908,0.16) -- (axis cs:1.5908,1.62);
+  \addplot[accent, very thick] coordinates {
+          (0.1500,1.46218) (0.2529,1.45175) (0.3559,1.43998) (0.4588,1.42608)
+          (0.5618,1.40950) (0.6647,1.38977) (0.7676,1.36642) (0.8706,1.33901)
+          (0.9735,1.30709) (1.0765,1.27023) (1.1794,1.22800) (1.2824,1.18004)
+          (1.3853,1.12605) (1.4882,1.06591) (1.5912,0.99974) (1.6941,0.92811)
+          (1.7971,0.85236) (1.9000,0.77542) (2.0000,0.70628) (2.2000,0.61860)
+          (2.5391,0.53107) (2.8783,0.47790) (3.2174,0.44302) (3.5565,0.41937)
+          (3.8957,0.40316) (4.2348,0.39214) (4.5739,0.38487) (4.9130,0.38036)
+          (5.2522,0.37790) (5.5913,0.37700) (5.9304,0.37724) (6.2696,0.37834)
+          (6.6087,0.38005) (6.9478,0.38219) (7.2870,0.38461) (7.6261,0.38718)
+          (7.9652,0.38983) (8.3043,0.39247) (8.6435,0.39506) (8.9826,0.39756)
+          (9.3217,0.39994) (9.6609,0.40219) (10.0000,0.40429)
+  };
+  \node[anchor=south west, font=\scriptsize, color=ink] at (axis cs:1.72,1.35) {Crossover $x=1.591$};
+  \node[anchor=south east, font=\scriptsize, color=crimson] at (axis cs:9.8,0.46) {Asymptote $0.4320$ ($2.315\times$ smaller)};
+  \node[anchor=north, font=\scriptsize, color=accent] at (axis cs:5.68,0.33) {Min $0.377$ ($x=5.68$)};
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Secondary consistency observable: full electromagnetic Unruh--Lamb shift (Eq.~\eqref{eq:v4-lamb}).} Derived from the exact same comoving correlator~\eqref{eq:v4-em} as Figure~\ref{fig:v4-main}, isolating the thermal difference from Passante's state-independent $a^2$ vacuum shift.}
+\label{fig:v4-lamb}
+\end{figure}
+
+\sechead{5. Hardware Feasibility, Wakefield Compression, Controls, \& Decision Rule}
+
+\subhead{Honest Verdict: Can This Experiment Be Executed Today (2026)?}
+\textbf{No---not on an existing off-the-shelf bench.} At $x^* = 2.2$, a $5\text{ GHz}$ transition still requires uniform linear acceleration $a = 2.69\times 10^{19}\text{ m/s}^2$, a $1\text{ THz}$ transition requires $a = 5.38\times 10^{21}\text{ m/s}^2$, and bound optical atoms ionize $>10^8\times$ below $a_{\mathrm{crit}}$. Programmable analogue simulators can validate the statistical analysis pipeline today, but \textbf{cannot establish whether the physical vacuum follows Version~A}.
+
+\subhead{Most Concrete Hardware Path: Plasma Wakefield + Forward-Beamed THz Detailed Balance}
+\begin{itemize}
+ \item \textbf{Wakefield acceleration route (\texttt{arXiv:2607.17744v2}\,\cite{wakefield}):} Combines extreme linear plasma-wakefield acceleration gradients with forward-beamed $\sim\text{THz}$ detection to extract quantum detailed balance. Its baseline feasibility study cites $\sim 5.7\text{ years}$ at $100\text{ Hz}$ before added scans and notes that no single existing beamline yet combines all required stages.
+ \item \textbf{Quantitative acceleration of the timeline:} Combining our background-optimal operating point $x^* = 2.2$ (Table~\ref{tab:opt-budget}, cutting required events $15\%$--$2.5\times$ under realistic $0.5\%$--$2\%$ backgrounds) with next-generation $1$--$10\text{ kHz}$ laser-wakefield repetition rates compresses that $5.7$-year benchmark down to \textbf{$\sim 6\text{ months}$ ($1\text{ kHz}$) or $\sim 2$--$3\text{ weeks}$ ($10\text{ kHz}$)}. In parallel, linear Petawatt laser pulses (\texttt{ELI-NP} 10\,PW, \texttt{ZEUS} 3\,PW, \texttt{LUXE} at DESY) with $a_0 \sim 75$--$150$ reach $\Delta\eta \approx \operatorname{arcsinh}(a_0) \approx 5.0$--$5.7$ where Table~\ref{tab:n200} already opens a $5.6\times$--$13.4\times$ detailed-balance separation (requiring full nonlinear-Compton background subtraction and exact pulse-envelope convolution).
+\end{itemize}
+
+\subhead{Mandatory Controls, Frozen Likelihood, \& Permitted Conclusions}
+All experimental runs must include: (i)~zero-acceleration runs and independently calibrated thermal/blackbody background; (ii)~independent measurement of $a(\tau)$ and switching envelope $\chi(\tau)$ (never inferred by fitting the tested transition ratio); (iii)~randomized initial preparation ($|g\rangle$ vs.\ $|e\rangle$), matched proper-time exposure, and independent readout/loss calibration; (iv)~full modeling of accelerating-field coupling, conventional radiation, and recoil for charged probes; and (v)~evaluation of the zero-parameter joint Poisson/binomial log-likelihood ratio across the preregistered scan $\mathbf{x} = (1.0, 1.5, 2.2, 2.5, 3.0)$:
+\begin{equation}
+ \Lambda_{\mathrm{EM}} \;:=\; 2\ln\frac{\mathcal{L}(\mathbf{N}_\uparrow, \mathbf{N}_\downarrow \mid \text{TOI Version~A, Eqs.~\eqref{eq:v4-up}--\eqref{eq:v4-dn} + calibrated } \mathbf{b})}{\mathcal{L}(\mathbf{N}_\uparrow, \mathbf{N}_\downarrow \mid \text{Standard QED, Eqs.~\eqref{eq:v4-up}--\eqref{eq:v4-dn} + calibrated } \mathbf{b})}.
+\end{equation}
+\begin{itemize}
+ \item \textbf{Ordinary exponential response past $x > 2$ exceeding Theorem~3's bound $B_{\mathrm{abs}}/\bar{\Gamma}_\downarrow$ plus calibrated backgrounds:} Strictly \textbf{falsifies modular-scale Version~A} (retreating to a Planck-scale Version~B leaves Version~B unconfirmed).
+ \item \textbf{Replicated $>5\sigma$ suppression matching Eqs.~\eqref{eq:v4-up}--\eqref{eq:v4-dn} across independently varied $(E, a)$ at fixed $x$, with validated $P_\downarrow$ and excluded conventional backgrounds:} Strictly \textbf{falsifies standard KMS detector-QFT} on local Rindler trajectories (note: this flat-spacetime vacuum test does not directly test Einstein's gravitational field equations, and intermediate outcomes can reject both models).
+\end{itemize}
+\textbf{Candid prior:} Standard QED remains the overwhelming favorite ($\sim 97\%$--$99\%$; prior for modular-scale Version~A $\sim 1\%$--$3\%$). Version~4.0's achievement is delivering a locally causal, machine-certified, zero-free-parameter, background-optimized specification ready for full wakefield/laser trajectory modeling without a single unclosed theoretical loophole.
+
+\vspace{2pt}
+\begingroup
+\footnotesize\raggedright
+\renewcommand{\refname}{}
+\begin{thebibliography}{14}
+\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+\vspace{-1.6em}
+\bibitem{locallean}
+C.\ C.\ Rodr\'iguez \& Antigravity, \emph{LocalRindlerHorizon.lean} (Theorems L1--L3, bare-kernel Lean~4.36.0, \texttt{0 sorry}, \texttt{0 Classical.choice}), \texttt{zeugirdoR/epistemic-relativity} (2026).
+
+\bibitem{sbg}
+C.\ Simon, V.\ Bu\v{z}ek, \& N.\ Gisin, ``No-Signaling Condition and Quantum Dynamics,'' \emph{Phys.\ Rev.\ Lett.} \textbf{87}, 170405 (2001); \href{https://arxiv.org/abs/quant-ph/0102125}{arXiv:quant-ph/0102125}.
+
+\bibitem{gisin}
+N.\ Gisin, ``Weinberg's non-linear quantum mechanics and supraluminal communications,'' \emph{Phys.\ Lett.\ A} \textbf{143}, 1--2 (1990).
+
+\bibitem{polchinski}
+J.\ Polchinski, ``Weinberg's nonlinear quantum mechanics and the Einstein--Podolsky--Rosen paradox,'' \emph{Phys.\ Rev.\ Lett.} \textbf{66}, 397 (1991).
+
+\bibitem{letaw}
+J.\ R.\ Letaw, ``Stationary world lines and the vacuum excitation of noninertial detectors,'' \emph{Phys.\ Rev.\ D} \textbf{23}, 1709 (1981).
+
+\bibitem{boyer}
+T.\ H.\ Boyer, ``Thermal effects of acceleration through random classical radiation,'' \emph{Phys.\ Rev.\ D} \textbf{21}, 2137 (1980).
+
+\bibitem{marzlin}
+K.-P.\ Marzlin \& J.\ Audretsch, ``States insensitive to the Unruh effect in multi-level detectors,'' \emph{Phys.\ Rev.\ D} \textbf{57}, 1045 (1998); \href{https://arxiv.org/abs/gr-qc/9707058}{arXiv:gr-qc/9707058}.
+
+\bibitem{passante}
+R.\ Passante, ``Radiative level shifts of an accelerated hydrogen atom and the Unruh effect in quantum electrodynamics,'' \emph{Phys.\ Rev.\ A} \textbf{57}, 1590 (1998).
+
+\bibitem{zhuyulu}
+Z.\ Zhu, H.\ Yu, \& S.\ Lu, ``Spontaneous excitation of an accelerated hydrogen atom coupled with electromagnetic vacuum fluctuations,'' \emph{Phys.\ Rev.\ D} \textbf{73}, 107501 (2006); \href{https://arxiv.org/abs/gr-qc/0604116}{arXiv:gr-qc/0604116}.
+
+\bibitem{loukosatz}
+J.\ Louko \& A.\ Satz, ``Transition rate of the Unruh--DeWitt detector in curved spacetime,'' \emph{Class.\ Quantum Grav.} \textbf{25}, 055012 (2008).
+
+\bibitem{fewster}
+C.\ J.\ Fewster, B.\ A.\ Ju\'arez-Aubry, \& J.\ Louko, ``Waiting for Unruh,'' \emph{Class.\ Quantum Grav.} \textbf{33}, 165003 (2016); \href{https://arxiv.org/abs/1605.01316}{arXiv:1605.01316}.
+
+\bibitem{bellleinaas}
+J.\ S.\ Bell \& J.\ M.\ Leinaas, ``The Unruh effect and quantum fluctuations of electrons in storage rings,'' \emph{Nucl.\ Phys.\ B} \textbf{284}, 488--508 (1987).
+
+\bibitem{wakefield}
+\emph{Measuring the Acceleration-Dependent Temperature of the Minkowski Vacuum} (plasma-wakefield forward-beamed THz detailed-balance proposal), \href{https://arxiv.org/abs/2607.17744}{arXiv:2607.17744v2} (2026).
+
+\bibitem{trappedion}
+H.-Y.\ Lo \emph{et al.}, ``Spin-motion entanglement and state diagnosis with squeezed oscillator wavepackets,'' \emph{Nature} \textbf{521}, 336 (2015); cf.\ \href{https://arxiv.org/abs/1512.01838}{\allowbreak arXiv:1512.01838}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

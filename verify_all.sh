@@ -35,6 +35,11 @@ echo "=== [8/9] Running Higher-Dimensional (d > 3) Inferential GR Suite (Lean 4,
 bash "$DIR/higher_dim_gr/verify_all.sh"
 
 echo ""
+echo "=== [8.5/9] Verifying LocalRindlerHorizon.lean (Version 4.0 Bare-Kernel Lean 4.36.0 Theorems L1-L3) ==="
+LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$DIR/../.toolchain/lean4/bin/lean")}"
+"$LEAN_BIN" "$DIR/lean/LocalRindlerHorizon.lean"
+
+echo ""
 echo "=== [9/9] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
 if grep -rniE --exclude="verify_all.sh" --exclude="*.pdf" --exclude-dir=".git" "fish|jeffrey|(\brao\b)" "$DIR"; then
   echo "ERROR: Prohibited legacy terminology detected!"
