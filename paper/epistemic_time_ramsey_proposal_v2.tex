@@ -1,0 +1,576 @@
+% Self-contained source (native pgfplots vector figures included).
+% Compile twice with:
+%   pdflatex -interaction=nonstopmode -halt-on-error epistemic_time_ramsey_proposal_v2.tex
+% No external figures, bibliography file, or custom fonts are required.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=21mm,right=21mm,top=20mm,bottom=19mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Testing Epistemic Time with Clocks and Interferometers (Version 2.0)},
+  pdfauthor={Carlos C. Rodriguez and Antigravity},
+  pdfsubject={Causality no-go for static pre-dephasing and three falsifiable clock protocols},
+  pdfkeywords={atomic clocks, Ramsey spectroscopy, epistemic time, Unruh effect, Gisin no-signaling, falsifiability}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Testing Epistemic Time with Clocks \& Interferometers}
+\fancyhead[R]{\small\sffamily\color{ink}Experimental \& Theoretical Protocol \;|\; v2.0}
+\fancyfoot[L]{\small\color{ink}18 December 2026 \;|\; Version 2.0 (Response to v1.0)}
+\fancyfoot[R]{\small\color{ink}\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist[enumerate]{leftmargin=*,itemsep=3.5pt,topsep=4pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=2.5pt,topsep=3pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\sechead}[1]{\vspace{5pt}\goodbreak\noindent{\sffamily\large\bfseries\color{ink}#1}\par\nopagebreak\vspace{1.5pt}\noindent\textcolor{accent}{\rule{\linewidth}{0.55pt}}\par\nopagebreak\vspace{3pt}}
+\newcommand{\subhead}[1]{\vspace{3.5pt}\goodbreak\noindent{\sffamily\normalsize\bfseries\color{accent}#1}\par\nopagebreak\vspace{1.5pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\sffamily\small\color{accent}EXPERIMENTAL \& THEORETICAL PROPOSAL FOR ATOMIC-CLOCK AND HIGH-FIELD GROUPS \;|\; VERSION 2.0\par}
+\vspace{3pt}
+{\sffamily\LARGE\bfseries\color{ink}Testing Epistemic Time with Clocks and Interferometers:\newline A Causality No-Go for Static Pre-Dephasing\newline and Three Falsifiable Protocols\par}
+\vspace{4pt}
+{\large Closing the Version~1.0 gap with zero-parameter Rindler Unruh--Ramsey predictions, active-drive optical-clock bounds, and $C^{1,1}$ gravitational fission cliffs\par}
+\vspace{4pt}
+{\small Carlos C.\ Rodr\'iguez (\href{mailto:crod569@gmail.com}{\texttt{crod569@gmail.com}}, University at Albany, SUNY) \& Antigravity (Google DeepMind) \;|\; 18 December 2026 \;|\; Version 2.0\par}
+\vspace{5pt}
+
+\statusbox{\textbf{Scientific status \& Version 1.0 $\to$ 2.0 resolution.}
+Version~1.0 of this discussion note (\texttt{epistemic\_time\_ramsey\_proposal.tex}, 18 Dec.\ 2026) asked whether our unnormalized $\nu = \tfrac{1}{2}$ Theory of Ignorance (TOI) epistemic-time formalism (\texttt{Clock\allowbreak Synchronization.lean}, Theorems~S1--S3\,\cite{clock}) predicts a nonzero frequency shift $\eps_{\mathrm{ET}}(V) = [\nu(V) - \nu(1)]/\nu_0$ for an isolated optical clock prepared in a reduced-coherence state $\rho_V(0)$ after dephasing is switched off.
+\textbf{Our theoretical audit closes that question with a strict No-Go:} TOI predicts $\eps_{\mathrm{ET}}(V) \equiv 0$ identically for v1.0's static pre-dephased protocol, and \emph{no causality-preserving completion can produce $\eps_{\mathrm{ET}}(V) \neq 0$} without violating Gisin--Polchinski no-signaling and TOI's own causal speed limit $c_{1/2} = 1$.
+To make epistemic time genuinely falsifiable against standard GR and QM without breaking causality, Version~2.0 replaces static pre-dephasing with \textbf{three Gisin-safe protocols}: (1)~\textbf{Protocol~B} (zero free parameters), a linearly accelerated Unruh--Ramsey clock featuring a hard excitation cliff at $a_{\mathrm{crit}} = \pi c\omega_0$, an \emph{opposite-sign} Unruh--Lamb frequency shift across $a \in (2.402, 6.537)\,c\omega_0$, and an exact $17.97\times$ low-acceleration suppression; (2)~\textbf{Protocol~A} (immediate drop-in on existing $^{27}\mathrm{Al}^+$/$^{87}\mathrm{Sr}$/$^{171}\mathrm{Yb}^+$ clocks), an active local spectator-drive or Zeno-dephasing solvency test placing model-independent picometer bounds on $r_H^{\mathrm{phys}}$; and (3)~\textbf{Protocol~C}, a Zych--BMV gravitational superposition clock interferometer probing the sharp $C^{1,1}$ topological fission cliff and universal ratio $2+\sqrt{2}$.}
+
+\sechead{1. Closing the Version 1.0 Gap: Why Static Pre-Dephasing Strictly Predicts $\eps_{\mathrm{ET}}(V) \equiv 0$}
+
+Version~1.0 prepares a two-level clock ($H_0 = \frac{\hbar\omega_0}{2}\sigma_z$) via a pure-dephasing channel $\mathcal{E}_V$ \emph{before} free evolution, then turns $\mathcal{E}_V$ \textbf{off} during the dark interval $T$:
+\begin{equation}
+ \rho_V(0) = \frac{1}{2}\begin{pmatrix}1 & V \\ V & 1\end{pmatrix}
+ = \frac{1+V}{2}|+\rangle\langle +| + \frac{1-V}{2}|-\rangle\langle -|,
+ \qquad V \in \{1, 0.8, 0.5, 0.2\},
+ \qquad \eps(V) = \frac{\nu(V) - \nu(1)}{\nu_0}.
+ \label{eq:v1-state}
+\end{equation}
+Standard isolated QM gives $\rho_{eg}(T) = \frac{V}{2}e^{-\iu\omega_0 T}$, hence $\eps_{\mathrm{QM}}(V) = 0$. Before proposing any curve $\eps_{\mathrm{ET}}(V)$, a physical completion must pass both the certified axioms of TOI and relativistic causality.
+
+\statusbox[warnbg]{\textbf{Theorem 1 (Dark-Room \& Causality No-Go for Static Pre-Dephased Clocks).}
+For any isolated two-level clock prepared in $\rho_V(0)$ with fixed $H_0 = \frac{\hbar\omega_0}{2}\sigma_z$ and zero external coupling during the dark interval $T$:
+\begin{enumerate}
+ \item \emph{TOI Dark-Room Decoupling (\texttt{Clock\allowbreak Synchronization.lean}, Theorem~S1\,\cite{clock}):} Writing the clock Droplet in Hestenes $\mathrm{STA}^+$ as $\Psi = \phi\,e^{I\Theta_{\mathrm{clk}}}$, isolation during $T$ enforces $\partial_0\phi = 0$ and the eikonal relation $(\dd\Theta_{\mathrm{clk}})^2 = \omega_0^2\,\dd s^2_{\mathrm{Droplet}}$, fixing $\dot{\Theta}_{\mathrm{clk}} = \omega_0$ independently of $\phi$. The Noether charge $J_0 = \phi^2\omega_0$ is conserved only \emph{within} isolated evolution, not across the open preparation channel $\mathcal{E}_V$; hence one cannot hold $J_0$ fixed to manufacture $\omega(V) = \omega_0/V^2$.
+ \item \emph{Observer-Ignorance Invariance (Theorem~S2\,\cite{clock}):} Rescaling surviving plausibility mass $t \mapsto \Lambda t$ or changing observer precision $\beta_A \neq \beta_B$ leaves physical atomic tick ratios $\Delta N_1 / \Delta N_2 = L_1 / L_2$ identically unchanged.
+ \item \emph{Convexity \& Gisin--Polchinski No-Signaling Obstruction\,\cite{gisin,polchinski}:}
+  (a)~If $\mathcal{E}_V$ is implemented by classical random $\sigma_z$ flips switched off before $T$, every single atom is pure ($|+\rangle$ or $|-\rangle$, single-shot $V_{\mathrm{shot}} = 1$) and ticks at $\nu_0$, forcing ensemble $\eps(V) \equiv 0$.
+  (b)~If $\mathcal{E}_V$ is realized by entangling clock $A$ with a distant ancilla $E$ in $|\Psi_{AE}\rangle = \sqrt{\frac{1+V}{2}}|+\rangle_A|0\rangle_E + \sqrt{\frac{1-V}{2}}|-\rangle_A|1\rangle_E$, then any theory predicting $\nu(V) \neq \nu(1)$ for the improper mixture $\rho_V = \Tr_E|\Psi_{AE}\rangle\langle\Psi_{AE}|$ while pure components tick at $\nu(1)$ allows Alice (holding $E$) to transmit superluminal bits to Bob (holding $A$) by choosing whether to measure $E$ in $\{|0\rangle, |1\rangle\}$. That directly destroys TOI's own causal speed limit $c_{1/2} = 1$\,\cite{sfi}.
+  (c)~The exact same steering argument rules out \emph{passive} dual-clock superpositions comparing $\frac{1}{2}|g_2\rangle\langle g_2| + \frac{1}{2}|e_2\rangle\langle e_2|$ against $\frac{1}{\sqrt{2}}(|g_2\rangle + |e_2\rangle)$ during free isolated evolution.
+\end{enumerate}
+\textbf{Consequence:} $\eps_{\mathrm{ET}}(V) \equiv 0$ identically under Version~1.0's protocol (Version~1.0, Table~1, Row~3: consistency with both accounts, zero discrimination).}
+
+\subhead{Why Level-2 Misspecification Redshift Is Not a Level-3 Atomic Shift}
+On the Bloch ball, the minimum quantum Hellinger divergence from the pure-state manifold $\mathcal{M}_{\mathrm{pure}}$ to $\rho_V$ is strictly positive: $\mathcal{E}_{\mathrm{mis}}(V) = 2\bigl(1 - \sqrt{(1+V)/2}\bigr)$ ($0.1026, 0.2679, 0.4508$ at $V = 0.8, 0.5, 0.2$). In Level-2 statistical inference (\emph{Little Equation~\#1} of~\cite{sfi}), this misspecification redshifts a pure-state \emph{estimator's} inferential lapse $g_{\tau\tau} = 1 - \frac{\beta}{2}\mathcal{E}_{\mathrm{mis}}(V)$ and eventually triggers estimator falsification. Promoting that Level-2 statistical lapse into a Level-3 physical $^{27}\mathrm{Al}^+$ frequency shift immediately triggers Theorem~1(3b). Therefore, any causality-preserving physical signature of epistemic time \textbf{must act through a local operator/bath active during $T$, a genuine causal spacetime horizon, or gravitational metric superposition}—none of which can be steered remotely by an entangled ancilla.
+
+\sechead{2. Protocol B (Flagship, Zero Free Parameters): Linearly Accelerated Unruh--Ramsey Clock}
+
+The cleanest prediction in TOI that requires \textbf{zero tunable physical scale parameters} arises when a two-level Ramsey clock (transition frequency $\omega_0$, vacuum spontaneous decay rate $\Gamma_0$) undergoes \textbf{uniform linear proper acceleration $a$ in pure vacuum}, generating a genuine Rindler causal horizon at Unruh temperature $k_B T_U = \frac{\hbar a}{2\pi c}$. Define the dimensionless horizon ratio
+\begin{equation}
+ x \;:=\; \frac{\hbar\omega_0}{k_B T_U} \;=\; \frac{2\pi c\,\omega_0}{a},
+ \qquad\qquad
+ \alpha \;:=\; \frac{a}{c\,\omega_0} \;=\; \frac{2\pi}{x}.
+ \label{eq:unruh-x}
+\end{equation}
+In standard QFT (Bisognano--Wichmann KMS theorem), Rindler modes obey the unbroken Gibbs detailed-balance ratio $w_{\mathrm{QFT}}(x) = e^{-x} > 0$ for all $x > 0$ and Planck occupation $n_{\mathrm{QFT}}(x) = (e^x - 1)^{-1}$. In our modular-horizon $\nu = \tfrac{1}{2}$ Escort Droplet completion (\texttt{InferenceGR.lean}, Theorem~9, Version~A\,\cite{infgr}), replacing the exponential modular weight with the compact-support self-dual Droplet $w_{\mathrm{Drop}}(x) = [1 - \frac{x}{2}]_+^2$ preserves Hawking/Unruh's infrared slope $1 - x + O(x^2)$ while amputating trans-horizon modes $x \ge 2$ identically to zero. The unique Bose-matched occupation satisfying both exact detailed balance $\frac{n_{\mathrm{Drop}}}{1 + n_{\mathrm{Drop}}} = w_{\mathrm{Drop}}$ and the Rayleigh--Jeans infrared pole $n_{\mathrm{Drop}}(x) \sim x^{-1}$ is
+\begin{equation}
+ \boxed{
+  \frac{\Gamma_\uparrow}{\Gamma_\downarrow}\bigg|_{\mathrm{Drop}} = \left[1 - \frac{x}{2}\right]_+^2
+  = \left[1 - \frac{\pi c\,\omega_0}{a}\right]_+^2,
+  \qquad
+  n_{\mathrm{Drop}}(x) = \frac{w_{\mathrm{Drop}}(x)}{1 - w_{\mathrm{Drop}}(x)}
+  = \frac{(2 - x)^2}{x(4 - x)}\,\mathbf{1}_{0 < x < 2}.
+ }
+ \label{eq:unruh-drop}
+\end{equation}
+
+\subhead{Exact Unruh--Lamb Ramsey Frequency Shift (Farley--Wing / Audretsch--M\"uller Formula)}
+By second-order QED perturbation theory in an isotropic thermal/Unruh field\,\cite{farleywing,audretsch}, the Unruh-induced Ramsey clock transition shift $\Delta\omega_{\mathrm{Unruh}} = \Delta\omega_e - \Delta\omega_g$ of a two-level atom is governed by the principal-value dispersion integral
+\begin{equation}
+ \frac{\Delta\omega_{\mathrm{Unruh}}(a)}{\Gamma_0}
+ \;=\; \frac{1}{\pi}\left(\frac{T_U}{\omega_0}\right)^3 H\!\left(\frac{\omega_0}{T_U}\right),
+ \qquad\qquad
+ H(x) \;:=\; \mathcal{P}\!\int_0^\infty u^3\,n(u)\!\left(\frac{1}{x - u} + \frac{1}{x + u}\right)\dd u,
+ \label{eq:farley-wing}
+\end{equation}
+where we set $\hbar = k_B = 1$ in $H(x)$. Evaluating~\eqref{eq:unruh-drop}--\eqref{eq:farley-wing} analytically and numerically yields \textbf{three zero-parameter experimental predictions that directly contradict standard QFT + GR} (Figure~\ref{fig:unruh}):
+
+\begin{enumerate}
+ \item \textbf{Hard $C^{1,1}$ Excitation/Dephasing Cutoff at $a_{\mathrm{crit}} = \pi c\,\omega_0$ ($x = 2$):}
+  Standard QFT predicts strictly positive upward Unruh excitation and thermal Ramsey contrast loss at every $a > 0$ ($\Gamma_\uparrow / \Gamma_\downarrow = e^{-2\pi c\omega_0/a} > 0$). TOI Version~A predicts $\Gamma_\uparrow \equiv 0$ identically for all $a \le \pi c\omega_0$, turning on quadratically as $(1 - \pi c\omega_0/a)^2$ above $a_{\mathrm{crit}}$.
+ \item \textbf{Opposite Sign of the Unruh--Lamb Ramsey Clock Shift Across an Entire Octave:}
+  Standard QFT ($n_{\mathrm{QFT}}$) reverses sign at $x_0^{\mathrm{QFT}} = 2.616206$ ($a_0^{\mathrm{QFT}} = 2.40164\,c\omega_0$). TOI Droplet ($n_{\mathrm{Drop}}$) reverses sign at $x_0^{\mathrm{Drop}} = 0.961187$ ($a_0^{\mathrm{Drop}} = 6.53690\,c\omega_0$, a factor of \textbf{$2.72185\times$ higher acceleration}). Across the entire window
+  \begin{equation}
+   x \in (0.9612,\; 2.6162)
+   \quad\Longleftrightarrow\quad
+   a \in (2.402\,c\omega_0,\; 6.537\,c\omega_0),
+  \end{equation}
+  \textbf{standard QFT predicts a negative Unruh--Lamb frequency shift while TOI Droplet predicts a positive shift} (peak positive value $H_{\mathrm{Drop}}(1.6687) = +0.8923$ vs.\ $H_{\mathrm{QFT}}(1.6687) = -1.6397$; exact threshold value $H_{\mathrm{Drop}}(2) = 8 - \frac{32}{3}\ln 2 = +0.606430$ with a non-analytic $(x-2)^2\ln|x-2|$ kink).
+ \item \textbf{Exact $17.97\times$ Low-Acceleration Suppression ($a \ll \pi c\omega_0$, $x \gg 1$):}
+  Because $H(x) \sim \frac{2}{x}\int_0^\infty u^3 n(u)\,\dd u$ as $x \to \infty$ and $\int_0^2 u^3 n_{\mathrm{Drop}}(u)\,\dd u = 64\ln 2 - 44 \approx 0.361420$ (certified symbolically in SymPy) versus Planck's $\frac{\pi^4}{15} \approx 6.493939$, both the integrated Unruh luminosity and the low-acceleration $(T_U/\omega_0)^4$ Stark/Unruh--Lamb clock shift obey the exact zero-parameter ratio
+  \begin{equation}
+   \lim_{a \ll \pi c\omega_0} \frac{\Delta\omega_{\mathrm{Unruh}}^{\mathrm{Drop}}(a)}{\Delta\omega_{\mathrm{Unruh}}^{\mathrm{QFT}}(a)}
+   \;=\; \frac{15\,(64\ln 2 - 44)}{\pi^4}
+   \;\approx\; 0.055655
+   \qquad \bigl(\mathbf{17.97\times\text{ smaller}};\; \tfrac{2}{45} \text{ Boltzmann}\bigr).
+   \label{eq:unruh-ratio}
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=ax1,
+  width=0.475\linewidth,
+  height=5.4cm,
+  xlabel={Dimensionless linear acceleration $a/(c\omega_0)$},
+  ylabel={Detailed-balance ratio $\Gamma_\uparrow/\Gamma_\downarrow$},
+  xmin=0.4, xmax=10.0,
+  ymin=-0.03, ymax=0.60,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.9, inner sep=2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Hard Rindler-Horizon Excitation Cliff}
+]
+  \addplot[crimson, very thick, dashed] coordinates {
+          (0.4000,0.00000) (0.6000,0.00003) (0.8000,0.00039) (1.0000,0.00187)
+          (1.2000,0.00532) (1.4000,0.01124) (1.6000,0.01970) (1.8000,0.03048)
+          (2.0000,0.04321) (2.2000,0.05750) (2.4000,0.07295) (2.6000,0.08922)
+          (2.8000,0.10603) (3.0000,0.12314) (3.1416,0.13534) (3.3000,0.14897)
+          (3.5481,0.17019) (3.7963,0.19108) (4.0444,0.21150) (4.2926,0.23137)
+          (4.5407,0.25064) (4.7889,0.26927) (5.0370,0.28725) (5.2852,0.30458)
+          (5.5333,0.32126) (5.7815,0.33730) (6.0296,0.35273) (6.2778,0.36756)
+          (6.5259,0.38182) (6.7741,0.39553) (7.0222,0.40871) (7.2704,0.42138)
+          (7.5185,0.43357) (7.7667,0.44531) (8.0148,0.45660) (8.2630,0.46748)
+          (8.5111,0.47796) (8.7593,0.48806) (9.0074,0.49780) (9.2556,0.50720)
+          (9.5037,0.51627) (9.7519,0.52503) (10.0000,0.53349)
+  };
+  \addlegendentry{Std.\ QFT ($e^{-2\pi c\omega_0/a}$)}
+  \addplot[accent, very thick] coordinates {
+          (0.4000,0.00000) (0.6000,0.00000) (0.8000,0.00000) (1.0000,0.00000)
+          (1.2000,0.00000) (1.4000,0.00000) (1.6000,0.00000) (1.8000,0.00000)
+          (2.0000,0.00000) (2.2000,0.00000) (2.4000,0.00000) (2.6000,0.00000)
+          (2.8000,0.00000) (3.0000,0.00000) (3.1416,0.00000) (3.3000,0.00230)
+          (3.5481,0.01313) (3.7963,0.02974) (4.0444,0.04983) (4.2926,0.07190)
+          (4.5407,0.09495) (4.7889,0.11832) (5.0370,0.14160) (5.2852,0.16450)
+          (5.5333,0.18683) (5.7815,0.20849) (6.0296,0.22942) (6.2778,0.24957)
+          (6.5259,0.26894) (6.7741,0.28755) (7.0222,0.30539) (7.2704,0.32250)
+          (7.5185,0.33890) (7.7667,0.35462) (8.0148,0.36970) (8.2630,0.38415)
+          (8.5111,0.39801) (8.7593,0.41132) (9.0074,0.42409) (9.2556,0.43636)
+          (9.5037,0.44814) (9.7519,0.45948) (10.0000,0.47038)
+  };
+  \addlegendentry{TOI $\nu=\tfrac{1}{2}$ ($[1-\pi c\omega_0/a]_+^2$)}
+  \draw[ink, dotted, thick] (axis cs:3.14159,-0.03) -- (axis cs:3.14159,0.58);
+  \node[anchor=south west, font=\scriptsize, color=ink] at (axis cs:3.25,0.03) {$a_{\mathrm{crit}} = \pi c\omega_0$};
+  \node[anchor=south, font=\scriptsize, color=accent, align=center] at (axis cs:1.72,0.22) {Exact zero\\[-1pt]($\Gamma_\uparrow \equiv 0$)};
+  \draw[accent, ->, >=stealth, semithick] (axis cs:1.72,0.21) -- (axis cs:1.72,0.015);
+\end{axis}
+
+\begin{axis}[
+  at={(ax1.east)}, anchor=west, xshift=1.45cm,
+  width=0.475\linewidth,
+  height=5.4cm,
+  xlabel={Horizon ratio $x = \hbar\omega_0/(k_B T_U) = 2\pi c\omega_0/a$},
+  ylabel={Farley--Wing shift $H(x)$},
+  xmin=0.25, xmax=6.5,
+  ymin=-2.35, ymax=3.25,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Opposite-Sign Unruh--Lamb Clock Shift}
+]
+  \fill[shadewin] (axis cs:0.9612,-2.35) rectangle (axis cs:2.6162,3.25);
+  \draw[gray!75, thin] (axis cs:0.25,0) -- (axis cs:6.5,0);
+  \draw[ink, dotted, thick] (axis cs:2.0,-2.35) -- (axis cs:2.0,3.25);
+  \addplot[crimson, very thick, dashed] coordinates {
+          (0.2500,-0.78108) (0.3217,-0.97862) (0.3935,-1.16058) (0.4652,-1.32586)
+          (0.5370,-1.47372) (0.6087,-1.60373) (0.6804,-1.71569) (0.7522,-1.80964)
+          (0.8239,-1.88576) (0.8957,-1.94438) (0.9674,-1.98598) (1.0391,-2.01111)
+          (1.1109,-2.02041) (1.1826,-2.01461) (1.2543,-1.99445) (1.3261,-1.96076)
+          (1.3978,-1.91437) (1.4696,-1.85614) (1.5413,-1.78694) (1.6130,-1.70766)
+          (1.6848,-1.61916) (1.7565,-1.52232) (1.8283,-1.41800) (1.9000,-1.30704)
+          (1.9800,-1.17646) (2.0000,-1.14281) (2.0200,-1.10879) (2.1500,-0.87987)
+          (2.3312,-0.54407) (2.5125,-0.19850) (2.6937,0.14762) (2.8750,0.48652)
+          (3.0562,0.81189) (3.2375,1.11877) (3.4188,1.40346) (3.6000,1.66339)
+          (3.7812,1.89699) (3.9625,2.10352) (4.1437,2.28298) (4.3250,2.43591)
+          (4.5062,2.56333) (4.6875,2.66661) (4.8688,2.74733) (5.0500,2.80727)
+          (5.2312,2.84828) (5.4125,2.87225) (5.5938,2.88106) (5.7750,2.87653)
+          (5.9562,2.86041) (6.1375,2.83432) (6.3187,2.79981) (6.5000,2.75828)
+  };
+  \addlegendentry{Std.\ QFT Planck $H_{\mathrm{QFT}}(x)$}
+  \addplot[accent, very thick] coordinates {
+          (0.2500,-0.32747) (0.3217,-0.38452) (0.3935,-0.42069) (0.4652,-0.43518)
+          (0.5370,-0.42784) (0.6087,-0.39920) (0.6804,-0.35028) (0.7522,-0.28268)
+          (0.8239,-0.19840) (0.8957,-0.09993) (0.9674,0.00986) (1.0391,0.12773)
+          (1.1109,0.25008) (1.1826,0.37303) (1.2543,0.49243) (1.3261,0.60396)
+          (1.3978,0.70316) (1.4696,0.78560) (1.5413,0.84698) (1.6130,0.88336)
+          (1.6848,0.89152) (1.7565,0.86938) (1.8283,0.81688) (1.9000,0.73750)
+          (1.9800,0.63123) (2.0000,0.60643) (2.0200,0.58618) (2.1500,0.49686)
+          (2.3312,0.42063) (2.5125,0.36887) (2.6937,0.33038) (2.8750,0.30021)
+          (3.0562,0.27573) (3.2375,0.25537) (3.4188,0.23808) (3.6000,0.22319)
+          (3.7812,0.21020) (3.9625,0.19874) (4.1437,0.18855) (4.3250,0.17942)
+          (4.5062,0.17118) (4.6875,0.16371) (4.8688,0.15689) (5.0500,0.15064)
+          (5.2312,0.14489) (5.4125,0.13959) (5.5938,0.13467) (5.7750,0.13010)
+          (5.9562,0.12584) (6.1375,0.12185) (6.3187,0.11812) (6.5000,0.11462)
+  };
+  \addlegendentry{TOI Droplet $H_{\mathrm{Drop}}(x)$}
+  \node[anchor=north, font=\scriptsize, color=ink, align=center] at (axis cs:1.79,3.15) {Opposite-sign\\[-1pt]octave};
+  \node[anchor=south west, font=\scriptsize, color=accent] at (axis cs:2.10,1.02) {$H(2)=0.606$};
+  \draw[accent, ->, >=stealth, semithick] (axis cs:2.14,1.00) -- (axis cs:2.02,0.64);
+  \node[anchor=south east, font=\scriptsize, color=ink] at (axis cs:6.35,0.40) {$17.97\times$ smaller ($x\gg 1$)};
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Zero-parameter predictions for Protocol~B (linearly accelerated Unruh--Ramsey clock, \texttt{Theorem~9}, Version~A).}
+\emph{(a)}~Detailed-balance upward-to-downward transition ratio versus $a/(c\omega_0)$: standard KMS QFT stays positive everywhere, whereas the $\nu=\tfrac{1}{2}$ Droplet vanishes identically for $a \le \pi c\omega_0$.
+\emph{(b)}~Exact Farley--Wing Unruh--Lamb frequency-shift integral $H(x)$: across the shaded octave $x \in (0.9612, 2.6162)$ ($a \in (2.402, 6.537)\,c\omega_0$), standard QFT predicts a negative shift while TOI predicts a positive shift; for $x \gg 1$ ($a \ll \pi c\omega_0$), TOI suppresses the shift by an exact factor of $\pi^4 / [15(64\ln 2 - 44)] = 17.97\times$.}
+\label{fig:unruh}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{\textbf{Protocol B physical scales across transition frequencies (zero free parameters).} Critical Rindler acceleration $a_{\mathrm{crit}} = \pi c\omega_0$ ($x = 2$), critical Unruh temperature $k_B T_U(a_{\mathrm{crit}}) = \frac{1}{2}\hbar\omega_0$, and the opposite-sign Unruh--Lamb acceleration window $[a_0^{\mathrm{QFT}},\, a_0^{\mathrm{Drop}}] = [2.402,\, 6.537]\,c\omega_0$.}
+\label{tab:unruh-scales}
+\vspace{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Transition / Platform & $\nu_0 = \omega_0/(2\pi)$ & $a_{\mathrm{crit}} = \pi c\omega_0$ ($\mathrm{m/s^2}$) & $k_B T_U(a_{\mathrm{crit}})$ & Opposite-sign window ($\mathrm{m/s^2}$) \\
+\midrule
+Radio / Zeeman spin & $10\text{ MHz}$ & $5.92 \times 10^{16}$ & $2.07\times 10^{-8}\text{ eV}$ ($0.24\text{ mK}$) & $[4.52\times 10^{16},\; 1.23\times 10^{17}]$ \\
+Superconducting qubit & $5\text{ GHz}$ & $2.96 \times 10^{19}$ & $1.03\times 10^{-5}\text{ eV}$ ($0.12\text{ K}$) & $[2.26\times 10^{19},\; 6.16\times 10^{19}]$ \\
+$^{133}\mathrm{Cs}$ microwave clock & $9.19\text{ GHz}$ & $5.44 \times 10^{19}$ & $1.90\times 10^{-5}\text{ eV}$ ($0.22\text{ K}$) & $[4.16\times 10^{19},\; 1.13\times 10^{20}]$ \\
+THz rotational clock & $1\text{ THz}$ & $5.92 \times 10^{21}$ & $2.07\times 10^{-3}\text{ eV}$ ($24\text{ K}$) & $[4.52\times 10^{21},\; 1.23\times 10^{22}]$ \\
+$^{87}\mathrm{Sr}$ optical clock & $429\text{ THz}$ & $2.54 \times 10^{24}$ & $0.887\text{ eV}$ ($1.03\times 10^4\text{ K}$) & $[1.94\times 10^{24},\; 5.28\times 10^{24}]$ \\
+$^{27}\mathrm{Al}^+$ optical clock & $1121\text{ THz}$ & $6.63 \times 10^{24}$ & $2.32\text{ eV}$ ($2.69\times 10^4\text{ K}$) & $[5.07\times 10^{24},\; 1.38\times 10^{25}]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subhead{Mandatory Boundary Condition: Why Circular Storage Rings (Sokolov--Ternov) Do Not Realize Protocol B}
+In circular electron storage rings (LEP, HERA, VEPP-4), relativistic electrons experience centripetal acceleration $a = \gamma e c B / m_e$ and comoving spin splitting $\hbar\omega_s = \frac{g_e}{2}\gamma e\hbar B / m_e$, fixing the invariant ratio $x_{\mathrm{ring}} = \frac{\hbar\omega_s}{k_B T_U} = \pi g_e \approx 6.290 > 2$. Yet Sokolov--Ternov self-polarization saturates at $P_{\mathrm{ST}} = \frac{8}{5\sqrt{3}} \approx 92.38\%$, meaning $3.81\%$ upward spin-flip transitions \emph{do} occur at $x_{\mathrm{ring}} > 2$\,\cite{bellleinaas}. Crucially, circular motion remains inside the lightcone of the ring center forever: \textbf{it possesses no Rindler causal horizon}, and its synchrotron spectrum is non-Planckian Airy radiation rather than KMS horizon radiation. Consequently, Protocol~B's hard $x = 2$ cutoff applies \textbf{strictly to genuine causal horizons} (linear acceleration in pure vacuum—e.g., Petawatt-laser pure-vacuum probes at \texttt{ELI-NP} 10\,PW, \texttt{ZEUS} 3\,PW, and \texttt{LUXE} at DESY targeting $a \sim 10^{24}\text{--}10^{25}\text{ m/s}^2$, $k_B T_U \sim 0.1\text{--}1\text{ eV}$—or black-hole horizons). Applying Version~A to horizonless circular acceleration is already falsified by LEP/HERA; observing a smooth exponential tail past $\omega > 3T_U$ in linear pure-vacuum Rindler acceleration likewise falsifies Version~A and pushes any physical Droplet cutoff to the Planck scale (Version~B).
+
+\sechead{3. Protocol A (Immediate Tabletop Upgrade on Optical Clocks): Active Local Solvency Dilation}
+
+To obtain a \textbf{causality-safe test directly on the synchronous $^{27}\mathrm{Al}^+$/$^{87}\mathrm{Sr}$/$^{171}\mathrm{Yb}^+$ optical-clock platforms cited in Version~1.0}\,\cite{clements,bothwell}, make one structural change to v1.0: \textbf{keep the controlled perturbation local and active \emph{during} the Ramsey dark interval $T$}, acting as a state-independent (CPTP-linear) local generator on the test clock.
+
+\subhead{Physical Mechanism \& Frozen Prediction Curve}
+By \texttt{Clock\allowbreak Synchronization.lean}, Theorem~S3\,\cite{clock}, a localized clock moving across an orthogonal Information-Metric channel at speed $v_{\mathrm{Info}}$ obeys the solvency dilation law $\dd\Theta_{\mathrm{clk}}^2 = \omega_0^2(\dd\tau^2 - \Omega_H^{-2}\,\dd s^2_{\mathrm{Info}})$, where $\Omega_H = c / r_H^{\mathrm{phys}} = 1/\tau_H^{\mathrm{phys}}$ is the physical solvency ceiling. We consider two local, Gisin-safe implementations on the test clock (channel~2) while the synchronous reference clock (channel~1) runs unperturbed with a shared local oscillator:
+\begin{itemize}
+ \item \textbf{Realization A1 (Coherent Spectator Drive — Preserves Full Contrast $C = 1$):} On a multi-level clock atom/ion ($^{171}\mathrm{Yb}^+$, $^{87}\mathrm{Sr}$, or $^{27}\mathrm{Al}^+$), coherently drive an orthogonal hyperfine, nuclear-Zeeman, or motional spectator transition $H_{\mathrm{spec}}(t)$ with $[H_{\mathrm{clk}}, H_{\mathrm{spec}}] = 0$ at calibrated Rabi frequency $\Omega_R$ throughout $T$. Because the generator multiplies $H_{\mathrm{clk}}$ by a state-independent scalar factor, the evolution is strictly linear and CPTP on $\rho$ (zero remote signaling).
+ \item \textbf{Realization A2 (Local Zeno-Regime Pure Dephasing During $T$):} Apply calibrated, zero-mean local phase modulation during $T$ producing short-time Zeno decay $V(t) = \cos(\sigma_{\mathrm{loc}} t)$ (or Gaussian $e^{-\sigma_{\mathrm{loc}}^2 t^2/2}$). Evaluating the exact Quantum Hellinger ($\nu = \tfrac{1}{2}$, Wigner--Yanase) and Bures radial metric on the Bloch disk gives the finite, exact radial Information-Metric speed $v_{\mathrm{Info,rad}}^2 = \dot{V}^2/(1 - V^2) = \sigma_{\mathrm{loc}}^2$.
+\end{itemize}
+
+Standard QM predicts $\eps_{\mathrm{QM}}(\Omega_R) = 0$ after subtracting conventional AC Stark, Zeeman, and Bloch--Siegert shifts. TOI Theorem~S3 predicts a \textbf{strictly negative, strictly quadratic} fractional clock redshift:
+\begin{equation}
+ \boxed{
+  \eps_{\mathrm{ET}}(\Omega_R;\,\Omega_H) \;=\; \sqrt{1 - \frac{\Omega_R^2}{\Omega_H^2}} - 1
+  \;=\; -\frac{\Omega_R^2}{2\Omega_H^2} + O\!\left(\frac{\Omega_R^4}{\Omega_H^4}\right) \;<\; 0,
+  \qquad\qquad \eps_{\mathrm{QM}}(\Omega_R) = 0.
+ }
+ \label{eq:protocol-a}
+\end{equation}
+Unlike Protocol~B, $\Omega_H$ is \emph{not} fixed by pure measure theory: existing $1S$--$2S$ Hydrogen spectroscopy ($4\times 10^{-15}$) already excludes the electron Compton scale $\Omega_{C,e} = m_e c^2/\hbar = 7.76\times 10^{20}\text{ rad/s}$ for optical-scale internal motions, whereas the Planck scale $\Omega_P = 1.85\times 10^{43}\text{ rad/s}$ produces $|\eps| \sim 10^{-66}$ (unobservable). Protocol~A therefore acts as a \textbf{direct discovery and exclusion search} for any mesoscopic/sub-atomic solvency ceiling $\Omega_H$, converting a $10^{-18}$ optical-clock comparison into a clean, model-independent lower bound $\Omega_H > \Omega_R / \sqrt{2\,u_{95}}$ (Table~\ref{tab:protocol-a} and Figure~\ref{fig:tabletop}a).
+
+\subhead{Experimental Procedure \& Systematic Controls (Direct Upgrade of v1.0)}
+\begin{enumerate}
+ \item \textbf{Sample at least four local drive amplitudes.} Interleave $\Omega_R \in \{0, \Omega_1, \Omega_2, \Omega_3\}$ on the test channel while holding the reference channel at $\Omega_R = 0$; exchange sample roles between short blocks to cancel differential height, BBR, and trap offsets.
+ \item \textbf{Separate conventional AC Stark/Zeeman shifts from quadratic solvency redshift.} In Realization~A1, alternate opposite drive detunings $\pm\delta$ or magic polarizations that reverse or null conventional linear/AC-Stark shifts while keeping $\Omega_R^2$ invariant; verify linear scaling with $\Omega_R^2$ and negative sign across all nonzero points.
+ \item \textbf{Fit Ramsey phase slope vs.\ dark time $T$.} Sample $T \in \{0.1, 0.3, 0.6, 1.0\}\text{ s}$ across $\ge 4$ readout quadratures $\varphi$, fitting both intercept and slope in $\Delta\Theta(\Omega_R, T) = 2\pi\nu_0\eps(\Omega_R)T + \Delta\theta(\Omega_R)$ with a prespecified curvature check so transient switching offsets are isolated from ticking-rate shifts.
+ \item \textbf{Freeze the likelihood and test statistic.} Because Realization~A1 preserves full Ramsey contrast ($C_{\mathrm{test}} = C_{\mathrm{ref}} \approx 1$), the idealized QPN floor $u_y \simeq \sqrt{2}/(2\pi\nu_0 T\sqrt{NK})$ reaches $5.23\times 10^{-19}$ at $\nu_0 = 4.3\times 10^{14}\text{ Hz}$, $T = 1\text{ s}$, $N = 1000$, $K = 1000$ ($3.6\times$ sharper than v1.0's $V=0.2$ point!). Fit the single scalar parameter $\kappa_H := \Omega_H^{-2} \ge 0$ via generalized least squares $Q(\kappa_H) = (\widehat{\boldsymbol{\eps}} + \tfrac{1}{2}\kappa_H\boldsymbol{\Omega}_R^2)^{\mathsf T}\Sigma^{-1}(\widehat{\boldsymbol{\eps}} + \tfrac{1}{2}\kappa_H\boldsymbol{\Omega}_R^2)$ with blinded frequency offset and independent calibration priors.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{\textbf{Protocol A reach on an existing $10^{-18}$-class synchronous optical clock ($95\%$ CL bound $|\eps| < 1.96\times 10^{-18}$).} Because Realization~A1 maintains full contrast ($C=1$), $K = 1000$ paired cycles at $N=1000, T=1\text{ s}, \nu_0=4.3\times 10^{14}\text{ Hz}$ achieves idealized QPN floor $u_y = 5.23\times 10^{-19}$, probing solvency horizons $r_H^{\mathrm{phys}} = c/\Omega_H$ down to the picometer scale.}
+\label{tab:protocol-a}
+\vspace{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Active local channel during $T$ & Drive $\Omega_R/(2\pi)$ & $\Omega_R$ ($\mathrm{rad/s}$) & $95\%$ CL $\Omega_H$ bound ($\mathrm{rad/s}$) & Horizon bound $r_H^{\mathrm{phys}} = c/\Omega_H$ \\
+\midrule
+Zeeman / RF spectator Rabi & $10\text{ MHz}$ & $6.28\times 10^{7}$ & $> 3.17\times 10^{16}$ & $< 9.45\text{ nm}$ \\
+Fast RF / EOM Zeno noise & $100\text{ MHz}$ & $6.28\times 10^{8}$ & $> 3.17\times 10^{17}$ & $< 0.945\text{ nm}$ \\
+Microwave hyperfine Rabi & $1\text{ GHz}$ & $6.28\times 10^{9}$ & $> 3.17\times 10^{18}$ & $< 94.5\text{ pm}$ \\
+High-power microwave / cavity & $10\text{ GHz}$ & $6.28\times 10^{10}$ & $> 3.17\times 10^{19}$ & $< 9.45\text{ pm}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sechead{4. Protocol C \& Strong-Field Complement: Gravitational Superposition Clocks and BH Remnants}
+
+\subhead{Protocol C: Zych--BMV Gravitational Superposition Clock Interferometer (\texttt{Theorem~6})}
+Place a localized mass carrying an internal spin/atomic clock ($\omega_0$)—such as a levitated micro-diamond ($m \sim 10^{-14}\text{ kg}$) with an embedded NV-center spin clock\,\cite{zych,bose}—into a vertical spatial superposition of separation $\Delta h$ for interrogation time $T$. Three competing frameworks make qualitatively incompatible predictions for the interference visibility envelope $V(\Delta h, T)$ (Figure~\ref{fig:tabletop}b):
+\begin{itemize}
+ \item \textbf{Standard QM + Linearized GR (Zych \emph{et al.}\,\cite{zych}):} Unbroken periodic gravitational-redshift oscillations $V_{\mathrm{QM+GR}}(T) = \bigl|\cos\bigl(\frac{\omega_0 g\Delta h}{2c^2}T\bigr)\bigr|$ with unit envelope for every $\Delta h$.
+ \item \textbf{Di\'osi--Penrose / CSL Collapse:} Smooth, analytic \emph{exponential} damping $e^{-\Gamma(\Delta h)T} < 1$ at every $\Delta h > 0$, with no threshold.
+ \item \textbf{TOI $\nu = \tfrac{1}{2}$ Spacetime Droplet (\texttt{Theorem~6}, Binary-Star Topological Fission\,\cite{infgr}):} Zero anomalous visibility loss inside the connected basin ($\Delta h < \Delta_{\mathrm{crit}}$), followed by a \textbf{sharp, non-exponential $C^{1,1}$ topological fission cliff ($b_0 : 1 \to 2$)} where the midpoint metric bridge is amputated to exact zero ($\phi_{\mathrm{mid}} \equiv 0$) and periodic Zych revivals vanish completely. Even though the physical threshold $\Delta_{\mathrm{crit}}$ depends on $r_H^{\mathrm{phys}}$, both the $C^{1,1}$ quadratic vanishing profile $[1 - (\Delta/\Delta_{\mathrm{crit}})^2]_+^2$ and the large-separation extinction-to-fission ratio $\beta_{\mathrm{extinct}} / \beta_{\mathrm{fission}}(\infty) = \mathbf{2 + \sqrt{2} \approx 3.41421}$ are zero-parameter invariants of $\nu = \tfrac{1}{2}$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  name=bx1,
+  width=0.475\linewidth,
+  height=5.2cm,
+  xlabel={Local active drive $\Omega_R/(2\pi)$ (Hz)},
+  ylabel={Fractional clock shift $|\eps_{\mathrm{ET}}|$},
+  xmin=1e6, xmax=1e11,
+  ymin=1e-24, ymax=1e-12,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.9, inner sep=2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Protocol A: Active-Drive Reach ($C=1$)}
+]
+  \addplot[crimson, very thick, dotted] coordinates {(1e6,1.96e-18) (1e11,1.96e-18)};
+  \addlegendentry{$95\%$ CL ($u_y=10^{-18}$)}
+  \addplot[accent, very thick] coordinates {
+          (1.000e+06,2.193e-20) (1.778e+06,6.936e-20) (3.162e+06,2.193e-19)
+          (5.623e+06,6.936e-19) (1.000e+07,2.193e-18) (1.778e+07,6.936e-18)
+          (3.162e+07,2.193e-17) (5.623e+07,6.936e-17) (1.000e+08,2.193e-16)
+          (1.778e+08,6.936e-16) (3.162e+08,2.193e-15) (5.623e+08,6.936e-15)
+          (1.000e+09,2.193e-14) (1.778e+09,6.936e-14) (3.162e+09,2.193e-13)
+          (5.623e+09,6.936e-13) (1.000e+10,2.193e-12) (1.778e+10,6.936e-12)
+          (3.162e+10,2.193e-11) (5.623e+10,6.936e-11) (1.000e+11,2.193e-10)
+  };
+  \addlegendentry{$r_H = 10\text{ nm}$}
+  \addplot[amber, very thick, dashed] coordinates {
+          (1.000e+06,2.193e-24) (1.778e+06,6.936e-24) (3.162e+06,2.193e-23)
+          (5.623e+06,6.936e-23) (1.000e+07,2.193e-22) (1.778e+07,6.936e-22)
+          (3.162e+07,2.193e-21) (5.623e+07,6.936e-21) (1.000e+08,2.193e-20)
+          (1.778e+08,6.936e-20) (3.162e+08,2.193e-19) (5.623e+08,6.936e-19)
+          (1.000e+09,2.193e-18) (1.778e+09,6.936e-18) (3.162e+09,2.193e-17)
+          (5.623e+09,6.936e-17) (1.000e+10,2.193e-16) (1.778e+10,6.936e-16)
+          (3.162e+10,2.193e-15) (5.623e+10,6.936e-15) (1.000e+11,2.193e-14)
+  };
+  \addlegendentry{$r_H = 100\text{ pm}$}
+  \addplot[ink, thick, dashdotted] coordinates {
+          (1.000e+06,2.193e-28) (1.778e+06,6.936e-28) (3.162e+06,2.193e-27)
+          (5.623e+06,6.936e-27) (1.000e+07,2.193e-26) (1.778e+07,6.936e-26)
+          (3.162e+07,2.193e-25) (5.623e+07,6.936e-25) (1.000e+08,2.193e-24)
+          (1.778e+08,6.936e-24) (3.162e+08,2.193e-23) (5.623e+08,6.936e-23)
+          (1.000e+09,2.193e-22) (1.778e+09,6.936e-22) (3.162e+09,2.193e-21)
+          (5.623e+09,6.936e-21) (1.000e+10,2.193e-20) (1.778e+10,6.936e-20)
+          (3.162e+10,2.193e-19) (5.623e+10,6.936e-19) (1.000e+11,2.193e-18)
+  };
+  \addlegendentry{$r_H = 1\text{ pm}$}
+  \node[anchor=south east, font=\scriptsize, color=crimson, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.2pt] at (axis cs:9.0e10,3.2e-18) {Excluded above line};
+\end{loglogaxis}
+
+\begin{axis}[
+  at={(bx1.east)}, anchor=west, xshift=1.45cm,
+  width=0.475\linewidth,
+  height=5.2cm,
+  xlabel={Normalized separation $\Delta / \Delta_{\mathrm{crit}}$},
+  ylabel={Visibility envelope $V_{\mathrm{env}}$},
+  xmin=0.0, xmax=2.0,
+  ymin=-0.05, ymax=1.12,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.9, inner sep=2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Protocol C: Zych--BMV $C^{1,1}$ Fission Cliff}
+]
+  \addplot[ink, thick, dotted] coordinates {
+          (0.0000,1.00000) (0.0500,1.00000) (0.1000,1.00000) (0.1500,1.00000)
+          (0.2000,1.00000) (0.2500,1.00000) (0.3000,1.00000) (0.3500,1.00000)
+          (0.4000,1.00000) (0.4500,1.00000) (0.5000,1.00000) (0.5500,1.00000)
+          (0.6000,1.00000) (0.6500,1.00000) (0.7000,1.00000) (0.7500,1.00000)
+          (0.8000,1.00000) (0.8500,1.00000) (0.9000,1.00000) (0.9500,1.00000)
+          (1.0000,1.00000) (1.0500,1.00000) (1.1000,1.00000) (1.1500,1.00000)
+          (1.2000,1.00000) (1.2500,1.00000) (1.3000,1.00000) (1.3500,1.00000)
+          (1.4000,1.00000) (1.4500,1.00000) (1.5000,1.00000) (1.5500,1.00000)
+          (1.6000,1.00000) (1.6500,1.00000) (1.7000,1.00000) (1.7500,1.00000)
+          (1.8000,1.00000) (1.8500,1.00000) (1.9000,1.00000) (1.9500,1.00000)
+          (2.0000,1.00000)
+  };
+  \addlegendentry{Std.\ QM+GR (unbroken)}
+  \addplot[crimson, very thick, dashed] coordinates {
+          (0.0000,1.00000) (0.0500,0.99788) (0.1000,0.99154) (0.1500,0.98106)
+          (0.2000,0.96657) (0.2500,0.94826) (0.3000,0.92635) (0.3500,0.90111)
+          (0.4000,0.87284) (0.4500,0.84187) (0.5000,0.80856) (0.5500,0.77327)
+          (0.6000,0.73639) (0.6500,0.69829) (0.7000,0.65935) (0.7500,0.61994)
+          (0.8000,0.58042) (0.8500,0.54111) (0.9000,0.50233) (0.9500,0.46435)
+          (1.0000,0.42741) (1.0500,0.39175) (1.1000,0.35754) (1.1500,0.32494)
+          (1.2000,0.29405) (1.2500,0.26497) (1.3000,0.23776) (1.3500,0.21243)
+          (1.4000,0.18900) (1.4500,0.16744) (1.5000,0.14771) (1.5500,0.12975)
+          (1.6000,0.11349) (1.6500,0.09885) (1.7000,0.08573) (1.7500,0.07404)
+          (1.8000,0.06367) (1.8500,0.05452) (1.9000,0.04649) (1.9500,0.03947)
+          (2.0000,0.03337)
+  };
+  \addlegendentry{Di\'osi--Penrose ($e^{-\Gamma T}$)}
+  \addplot[accent, very thick] coordinates {
+          (0.0000,1.00000) (0.0500,0.99501) (0.1000,0.98010) (0.1500,0.95551)
+          (0.2000,0.92160) (0.2500,0.87891) (0.3000,0.82810) (0.3500,0.77001)
+          (0.4000,0.70560) (0.4500,0.63601) (0.5000,0.56250) (0.5500,0.48651)
+          (0.6000,0.40960) (0.6500,0.33351) (0.7000,0.26010) (0.7500,0.19141)
+          (0.8000,0.12960) (0.8500,0.07701) (0.9000,0.03610) (0.9500,0.00951)
+          (1.0000,0.00000) (1.0500,0.00000) (1.1000,0.00000) (1.1500,0.00000)
+          (1.2000,0.00000) (1.2500,0.00000) (1.3000,0.00000) (1.3500,0.00000)
+          (1.4000,0.00000) (1.4500,0.00000) (1.5000,0.00000) (1.5500,0.00000)
+          (1.6000,0.00000) (1.6500,0.00000) (1.7000,0.00000) (1.7500,0.00000)
+          (1.8000,0.00000) (1.8500,0.00000) (1.9000,0.00000) (1.9500,0.00000)
+          (2.0000,0.00000)
+  };
+  \addlegendentry{TOI $\nu=\tfrac{1}{2}$ ($C^{1,1}$ fission)}
+  \draw[ink, dotted, thick] (axis cs:1.0,-0.05) -- (axis cs:1.0,1.08);
+  \node[anchor=south, font=\scriptsize, color=accent, align=center, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.2pt] at (axis cs:1.47,0.35) {Amputated to exact $0$\\[-1pt]($b_0:1\to 2$)};
+  \draw[accent, ->, >=stealth, semithick] (axis cs:1.30,0.32) -- (axis cs:1.05,0.02);
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Tabletop optical-clock and superposition upgrades (Protocols~A and~C).}
+\emph{(a)}~Protocol~A fractional redshift $|\eps_{\mathrm{ET}}| = \Omega_R^2/(2\Omega_H^2)$ vs.\ active local drive frequency $\Omega_R/(2\pi)$ for benchmark horizon scales $r_H^{\mathrm{phys}} = c/\Omega_H$; a $10^{-18}$ optical clock with a $10\text{ GHz}$ local spectator drive excludes $r_H^{\mathrm{phys}} \ge 9.45\text{ pm}$ at $95\%$ CL without contrast loss.
+\emph{(b)}~Protocol~C visibility envelope in a gravitational clock interferometer: TOI's compact-support $\nu=\tfrac{1}{2}$ midpoint bridge $[1-(\Delta/\Delta_{\mathrm{crit}})^2]_+^2$ cuts off sharply at $\Delta_{\mathrm{crit}}$, contrasting both unbroken unitary GR+QM and smooth exponential collapse.}
+\label{fig:tabletop}
+\end{figure}
+
+\subhead{Strong-Field Complement: Cold $\mathbb{Q}(\sqrt{21})$ Black-Hole Clock Remnants (\texttt{Theorem~10})}
+In classical Schwarzschild GR + Hawking (1975), clocks freeze ($g_{tt} \to 0$) at $r_S = 2GM/c^2$ for every $M > 0$, horizons absorb $100\%$ of infalling waves (zero post-merger echoes), and evaporation terminates in a $T_H \to \infty$ explosion. In the $(1+3)$D $\nu=\tfrac{1}{2}$ Droplet Black Hole (\texttt{InferenceGR.lean}, Theorem~10\,\cite{infgr}), $g_{tt}(r) = 1 - \frac{2GM}{8r_H}x^2(35 - 42x^2 + 15x^4)$ ($x = r/r_H \le 1$) has a regular de~Sitter core, shuts off Hawking evaporation \textbf{cold ($T_H \to 0$)} at the exact $\mathbb{Q}(\sqrt{21})$ extremal remnant
+\begin{equation}
+ \frac{2GM_{\mathrm{crit}}}{r_H} = \frac{1197 - 27\sqrt{21}}{1225} \approx 0.876139,
+ \qquad\qquad
+ \frac{r_{\mathrm{ext}}}{r_H} = \sqrt{\frac{14 - \sqrt{21}}{15}} \approx 0.792356,
+\end{equation}
+and becomes \textbf{horizonless} for all $M < M_{\mathrm{crit}}$ (a clock lowered to the center keeps ticking with strictly positive minimum lapse $\sqrt{g_{tt,\min}} > 0$, e.g.\ $\min g_{tt} = 0.0869$ at $2GM/r_H = 0.8$). This predicts cold PBH evaporation cutoffs (\texttt{Fermi-LAT}/\texttt{CTAO}) and regular-core ringdown echoes (\texttt{LIGO}/\texttt{Einstein Telescope}).
+
+\sechead{5. Anti-Kool-Aid Audit (Ruled-Out Shortcuts) \& Master Decision Table}
+
+Honest falsifiability requires stating explicitly which shortcuts \emph{fail} theoretical or empirical consistency checks:
+\begin{enumerate}
+ \item \textbf{Static pre-dephased Ramsey shift ($\eps(V) \neq 0$, v1.0):} Ruled out by Theorem~1 (Dark-Room Decoupling + Gisin--Polchinski no-signaling).
+ \item \textbf{Circular storage-ring Unruh cutoff:} Ruled out as a test of Version~A by LEP/HERA Sokolov--Ternov polarization ($x_{\mathrm{ring}} = \pi g_e = 6.29 > 2$ yet $3.81\%$ spin-flips occur; circular rings lack a Rindler causal horizon).
+ \item \textbf{Naive Compton-step Droplet Entropic Dynamics} (\texttt{CatichaEpistemicTimeAudit.lean}, Thm.~1\,\cite{caticha}): Simultaneously matching 3D Droplet-ED diffusion to $\hbar/(2m)$ and rest-frame step speed to $c$ locks $\Delta t = 9\hbar/(mc^2)$ and yields drift-\emph{enhanced} diffusion $D_{\mathrm{eff}}(v) = \frac{\hbar}{2m}(1 + v^2/c^2)$ (excess kurtosis $-6/11$)---the \emph{opposite} sign to relativistic Dirac/Klein--Gordon $\gamma^{-1}$ suppression. For electrons, a $+v^2/c^2$ quantum-potential correction at order $\alpha^4 m_e c^2$ is already falsified by $1S$--$2S$ Hydrogen spectroscopy ($4\times 10^{-15}$); thus any physical Droplet-ED step must satisfy $\Delta t \ll \hbar/(m_e c^2)$ (e.g.\ Planck time $t_P$, yielding $\sim 10^{-23}v^2/c^2$) or be formulated on the Lorentzian mass-shell hyperboloid.
+ \item \textbf{Salecker--Wigner--Droplet tabletop jitter} (\texttt{ClockSynchronization.lean}, Thm.~S4\,\cite{clock}): The certified bound $\delta\tau > t_P(T_{\mathrm{run}}/t_P)^{1/3}$ yields $\delta\tau/T_{\mathrm{run}} > 1.43\times 10^{-29}$ at $T_{\mathrm{run}} = 1\text{ s}$---eleven orders of magnitude below $10^{-18}$ optical clocks and shared with general holographic quantum-gravity estimates.
+\end{enumerate}
+
+\clearpage
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{\textbf{Master experimental decision table (Version 2.0).} Contrasts standard GR+QM against TOI $\nu=\tfrac{1}{2}$ Epitime across the v1.0 static check and the three Gisin-safe v2.0 protocols plus strong-field remnants.}
+\label{tab:decision}
+\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}Y@{}}
+\toprule
+Protocol & Std.\ GR + QM & TOI Epitime ($\nu = \tfrac{1}{2}$) & Permitted experimental conclusion \\
+\midrule
+\textbf{v1.0 Static Pre-Dephased Ramsey} & $\eps(V) = 0$ & $\eps_{\mathrm{ET}}(V) \equiv 0$ (Thm.~1 No-Go) & \textbf{Do not run as TOI test;} any nonzero anomaly breaks linearity/causality. \\[3pt]
+\textbf{Protocol B: Linear Unruh--Ramsey} (\emph{0 free params}) & $\Gamma_\uparrow/\Gamma_\downarrow = e^{-x}$; $H_{\mathrm{QFT}} < 0$ on $x \in (0, 2.62)$ & Hard cliff at $a=\pi c\omega_0$; \textbf{opposite-sign} shift on $a\in(2.40,6.54)\,c\omega_0$; $17.97\times$ smaller at $x\gg 1$ & Hard cliff or sign flip falsifies KMS QFT; smooth exponential tail past $\omega>3T_U$ falsifies modular Version~A. \\[3pt]
+\textbf{Protocol A: Active-Drive Optical Clock} (\emph{scale $\Omega_H$}) & $\eps(\Omega_R) = 0$ & $\eps_{\mathrm{ET}} = -\Omega_R^2/(2\Omega_H^2) < 0$ (strictly negative, quadratic, $C=1$) & Null result sets rigorous exclusion $r_H^{\mathrm{phys}} < 9.45\text{ pm}$ (at $10\text{ GHz}, 10^{-18}$); verified negative $\propto\Omega_R^2$ signals mesoscopic $\Omega_H$. \\[3pt]
+\textbf{Protocol C: Zych--BMV Clock Interferometer} & Unbroken $V = |\cos(\frac{\omega_0 g\Delta h}{2c^2}T)|$ (or smooth $e^{-\Gamma T}$) & Zero excess loss below $\Delta_{\mathrm{crit}}$, then sharp $C^{1,1}$ fission cliff (ratio $2+\sqrt{2}$) & Sharp non-exponential cutoff falsifies both unitary linearized QG and smooth Di\'osi--Penrose collapse. \\[3pt]
+\textbf{Strong-Field BH Clocks / Remnants} & Horizon $\forall M>0$; $T_H\to\infty$ explosion; 0 echoes & Cold $T_H\to 0$ shutoff at $\frac{2GM_{\mathrm{crit}}}{r_H} = 0.8761$; horizonless core ($M<M_{\mathrm{crit}}$) & Regular-core GW echoes or cold PBH cutoff falsifies classical Schwarzschild GR + Hawking evaporation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Recommended next action:} Circulate Version~2.0 jointly to (i)~optical-clock groups (\texttt{NIST}, \texttt{JILA}, \texttt{PTB}) for \textbf{Protocol~A} (immediately implementable with existing multi-level synchronous hardware, producing a guaranteed publishable picometer-scale solvency exclusion bound even on a null result), and (ii)~high-field pure-vacuum / BMV teams (\texttt{ELI-NP}, \texttt{ZEUS}, \texttt{LUXE}, Aspelmeyer/Moore/Bose collaborations) for the zero-parameter \textbf{Protocol~B} Unruh--Ramsey sign-reversal/cutoff test and \textbf{Protocol~C} $C^{1,1}$ fission cliff.
+
+\vspace{3pt}
+\begingroup
+\footnotesize
+\renewcommand{\refname}{}
+\begin{thebibliography}{10}
+\vspace{-1.6em}
+\bibitem{clock}
+C.\ C.\ Rodr\'iguez \& Antigravity, \emph{ClockSynchronization.lean} (Theorems S1--S4), \texttt{zeugirdoR/epistemic-relativity}, commit \texttt{9594f15}, \href{https://github.com/zeugirdoR/epistemic-relativity/blob/9594f15986c240f0efd286eb979297cd0b04e4f7/lean/ClockSynchronization.lean}{GitHub source} (2026).
+
+\bibitem{infgr}
+C.\ C.\ Rodr\'iguez \& Antigravity, \emph{Epistemic Relativity: $(1+n)$D Droplet--Einstein Inference, Binary-Star Fission, and Regular $\mathbb{Q}(\sqrt{21})$ Remnants} (\texttt{InferenceGR.lean}, Thms.~6, 9, 10), \href{https://github.com/zeugirdoR/epistemic-relativity}{github.com/zeugirdoR/epistemic-relativity} (2026).
+
+\bibitem{sfi}
+C.\ C.\ Rodr\'iguez \& Antigravity, \emph{Spacetime from Ignorance: Unnormalized Droplet Lightcones, Horizons, and the Einstein--Hilbert Action}, \href{https://arxiv.org/abs/2603.13613}{arXiv:2603.13613} / \texttt{zeugirdoR/spacetime-from-ignorance} (2026).
+
+\bibitem{caticha}
+C.\ C.\ Rodr\'iguez \& Antigravity, \emph{CatichaEpistemicTimeAudit.lean} (Theorems 1--3), \texttt{zeugirdoR/simplification} (2026).
+
+\bibitem{gisin}
+N.\ Gisin, ``Weinberg's non-linear quantum mechanics and supraluminal communications,'' \emph{Phys.\ Lett.\ A} \textbf{143}, 1--2 (1990).
+
+\bibitem{polchinski}
+J.\ Polchinski, ``Weinberg's nonlinear quantum mechanics and the Einstein--Podolsky--Rosen paradox,'' \emph{Phys.\ Rev.\ Lett.} \textbf{66}, 397 (1991).
+
+\bibitem{farleywing}
+J.\ W.\ Farley \& W.\ H.\ Wing, ``Accurate calculation of dynamic Stark shifts and depopulation rates of Rydberg energy levels induced by blackbody radiation,'' \emph{Phys.\ Rev.\ A} \textbf{23}, 2397 (1981).
+
+\bibitem{audretsch}
+J.\ Audretsch \& R.\ M\"uller, ``Radiative energy shifts of an accelerated two-level system,'' \emph{Phys.\ Rev.\ A} \textbf{52}, 629 (1995).
+
+\bibitem{bellleinaas}
+J.\ S.\ Bell \& J.\ M.\ Leinaas, ``The Unruh effect and quantum fluctuations of electrons in storage rings,'' \emph{Nucl.\ Phys.\ B} \textbf{284}, 488--508 (1987).
+
+\bibitem{clements}
+E.\ R.\ Clements \emph{et al.}, ``Lifetime-Limited Interrogation of Two Independent $^{27}\mathrm{Al}^+$ Clocks Using Correlation Spectroscopy,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 243602 (2020).
+
+\bibitem{bothwell}
+T.\ Bothwell \emph{et al.}, ``Resolving the gravitational redshift across a millimetre-scale atomic sample,'' \emph{Nature} \textbf{602}, 420--424 (2022).
+
+\bibitem{zych}
+M.\ Zych, F.\ Costa, I.\ Pikovski, \& \v{C}.\ Brukner, ``Quantum interferometric visibility as a witness of general relativistic proper time,'' \emph{Nat.\ Commun.} \textbf{2}, 505 (2011).
+
+\bibitem{bose}
+S.\ Bose \emph{et al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017).
+\end{thebibliography}
+\endgroup
+
+\end{document}
