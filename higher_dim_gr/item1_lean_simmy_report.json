@@ -1,0 +1,149 @@
+{
+  "simmy_formula_total_before": 332.0,
+  "simmy_formula_total_after": 174.5,
+  "simmy_formula_ratio": 1.903,
+  "formulas": [
+    {
+      "id": "thm1_full_gauss_ricci_trace",
+      "name": "Full N_p(mu, Sigma) Two-Sector Ricci Scalar",
+      "raw": "-(1/2)*(p + 1) - ((p + 1)/2)*((p - 1)*(p + 2)/2)",
+      "vars": [
+        "p"
+      ],
+      "plain": "p*(-1/4)*(1 + p)^2",
+      "mdl_before": 31.0,
+      "mdl_after": 10.0,
+      "where": [],
+      "ratio": 3.1,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm1_gauss_vs_sym_shift",
+      "name": "N_p(mu, Sigma) minus Sym^+_p Ricci Shift (= -d/2)",
+      "raw": "-p*(p + 1)^2/4 - (-p*(p - 1)*(p + 2)/4)",
+      "vars": [
+        "p"
+      ],
+      "plain": "p*(-1/4)*(3 + p)",
+      "mdl_before": 25.0,
+      "mdl_after": 8.0,
+      "where": [],
+      "ratio": 3.125,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm1_sym_cone_vac_energy",
+      "name": "Sym^+_p Hellinger Cone Vacuum Energy t^2 G^0_0",
+      "raw": "(-p*(p - 1)*(p + 2) + (p*(p + 1)/2)*(p*(p + 1)/2 - 1))/2",
+      "vars": [
+        "p"
+      ],
+      "plain": "p*(1/8)*(p^3 + 6 - p*(2*p + 5))",
+      "mdl_before": 36.0,
+      "mdl_after": 19.0,
+      "where": [],
+      "ratio": 1.895,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm1_full_gauss_cone_vac_energy",
+      "name": "Full N_p(mu, Sigma) Hellinger Cone Vacuum Energy t^2 G^0_0",
+      "raw": "(-p*(p + 1)^2 + (p*(p + 3)/2)*(p*(p + 3)/2 - 1))/2",
+      "vars": [
+        "p"
+      ],
+      "plain": "p*(-1/8)*(p + 10 - p^2*(2 + p))",
+      "mdl_before": 32.0,
+      "mdl_after": 19.0,
+      "where": [],
+      "ratio": 1.684,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm2_universal_warping_cancellation",
+      "name": "Hybrid BitNet-Gaussian O'Neill Dirichlet Warping Average <R_warp>",
+      "raw": "((dF*k + k - 2)*(dF*k + k - 1))/4 - (dF*(dF - 1)/4)*(k*(k*(dF + 1) - 2)/(dF - 1))",
+      "vars": [
+        "k",
+        "dF"
+      ],
+      "plain": "1/2 + k*(1/4)*(k + dF*k - 3 - dF)",
+      "mdl_before": 36.0,
+      "mdl_after": 19.0,
+      "where": [],
+      "ratio": 1.895,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm3_bh_c2_junction_residual",
+      "name": "General (1+d) Droplet BH C^0/C^1 Tangherlini Horizon Junction at x = 1",
+      "raw": "(d + 2)*(d + 4) - 2*d*(d + 4) + d*(d + 2)",
+      "vars": [
+        "d"
+      ],
+      "plain": "8",
+      "mdl_before": 26.0,
+      "mdl_after": 1.0,
+      "where": [],
+      "ratio": 26.0,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm3_bh_extremal_discriminant",
+      "name": "General (1+d) Droplet BH Extremal Remnant Discriminant",
+      "raw": "(-4*d*(d + 4))^2 - 4*(3*d*(d + 2))*((d + 2)*(d + 4))",
+      "vars": [
+        "d"
+      ],
+      "plain": "4*d*(4 + d)*(d - 2)*(d + 6)",
+      "mdl_before": 29.0,
+      "mdl_after": 18.0,
+      "where": [],
+      "ratio": 1.611,
+      "sympy_residual": 0
+    },
+    {
+      "id": "thm4_gray_lovelock_gb_residual",
+      "name": "O(r_H^4) Gray-Droplet Canonical Decomposition Residual (G_GB + Weyl^2 + R^2)",
+      "raw": "-(2*D - 7)*(D - 1)*(D - 2)*(R2 - 4*Ric2 + Riem2) - (D - 2)*((D - 1)*(D - 2)*Riem2 - 4*(D - 1)*Ric2 + 2*R2) + (7*D - 8)*(D - 2)*(D - 3)*R2 - (D - 1)*(D - 2)*(D - 3)*(5*R2 + 8*Ric2 - 3*Riem2)",
+      "vars": [
+        "D",
+        "R2",
+        "Ric2",
+        "Riem2"
+      ],
+      "plain": "a1*(Ric2*(-4 + D*4) + R2*-2 - (2*D - 7)*(R2 + Riem2 + Ric2*-4)*a2 + R2*(D*7 - 8)*a3 - a2*(Riem2*a1 + (R2*5 + Ric2*8 + Riem2*-3)*a3))",
+      "mdl_before": 117.0,
+      "mdl_after": 80.5,
+      "where": [
+        [
+          "a1",
+          "D - 2"
+        ],
+        [
+          "a2",
+          "-1 + D"
+        ],
+        [
+          "a3",
+          "D - 3"
+        ]
+      ],
+      "ratio": 1.453,
+      "sympy_residual": 0
+    }
+  ],
+  "lean_axioms_clean": true,
+  "kernel_audit": {
+    "theorems": 65,
+    "orig_tree": 11547261,
+    "simmy_let_tree": 822979,
+    "per_thm_dag": 63204,
+    "simmy_per_thm_dag": 73977,
+    "cross_thm_global_dag": 46426,
+    "lets_invented": 1754,
+    "pi_saved": 93972
+  },
+  "kernel_let_ratio": 14.03,
+  "kernel_global_dag_ratio": 248.72
+}

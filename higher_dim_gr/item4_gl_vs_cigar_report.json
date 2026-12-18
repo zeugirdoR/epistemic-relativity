@@ -1,0 +1,164 @@
+{
+  "gregory_laflamme_exact": {
+    "4": {
+      "d": 4,
+      "D": 5,
+      "k_GL_r0": 0.876161,
+      "L_GL_over_r0": 7.171271,
+      "L_thermo_over_r0": 5.301438,
+      "L_thermo_over_L_GL": 0.73926,
+      "k_GL_over_sqrt_d": 0.43808
+    },
+    "5": {
+      "d": 5,
+      "D": 6,
+      "k_GL_r0": 1.268917,
+      "L_GL_over_r0": 4.951613,
+      "L_thermo_over_r0": 4.213992,
+      "L_thermo_over_L_GL": 0.85103,
+      "k_GL_over_sqrt_d": 0.56748
+    },
+    "6": {
+      "d": 6,
+      "D": 7,
+      "k_GL_r0": 1.580758,
+      "L_GL_over_r0": 3.974792,
+      "L_thermo_over_r0": 3.595267,
+      "L_thermo_over_L_GL": 0.90452,
+      "k_GL_over_sqrt_d": 0.64534
+    },
+    "7": {
+      "d": 7,
+      "D": 8,
+      "k_GL_r0": 1.848621,
+      "L_GL_over_r0": 3.39885,
+      "L_thermo_over_r0": 3.18505,
+      "L_thermo_over_L_GL": 0.9371,
+      "k_GL_over_sqrt_d": 0.69871
+    },
+    "8": {
+      "d": 8,
+      "D": 9,
+      "k_GL_r0": 2.087152,
+      "L_GL_over_r0": 3.010411,
+      "L_thermo_over_r0": 2.888201,
+      "L_thermo_over_L_GL": 0.9594,
+      "k_GL_over_sqrt_d": 0.73792
+    },
+    "9": {
+      "d": 9,
+      "D": 10,
+      "k_GL_r0": 2.30414,
+      "L_GL_over_r0": 2.726911,
+      "L_thermo_over_r0": 2.660832,
+      "L_thermo_over_L_GL": 0.97577,
+      "k_GL_over_sqrt_d": 0.76805
+    },
+    "10": {
+      "d": 10,
+      "D": 11,
+      "k_GL_r0": 2.50439,
+      "L_GL_over_r0": 2.508869,
+      "L_thermo_over_r0": 2.479594,
+      "L_thermo_over_L_GL": 0.98833,
+      "k_GL_over_sqrt_d": 0.79196
+    },
+    "12": {
+      "d": 12,
+      "D": 13,
+      "k_GL_r0": 2.866704,
+      "L_GL_over_r0": 2.191781,
+      "L_thermo_over_r0": 2.20582,
+      "L_thermo_over_L_GL": 1.00641,
+      "k_GL_over_sqrt_d": 0.82755
+    }
+  },
+  "statistical_string_and_cigar": {
+    "uniform_string_cigar": {
+      "u_opt": 0.989939,
+      "A_cigar_universal": 0.943452,
+      "I_half_cigar_universal": 0.113097,
+      "beta_cigar_extinct": 17.68396,
+      "two_bead_beats_cigar_L_window": [
+        5.10288,
+        9.32621
+      ],
+      "two_bead_optimal_L": 7.09296,
+      "two_bead_peak_affinity": 0.96406
+    },
+    "isotropic_vs_cigar_by_p": [
+      {
+        "p": 1,
+        "d_iso": 2,
+        "aspect_2Delta_iso": 9.4828,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 2,
+        "d_2_spheres": 5,
+        "mdl_winner": "1 cigar"
+      },
+      {
+        "p": 2,
+        "d_iso": 3,
+        "aspect_2Delta_iso": 5.9748,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 5,
+        "d_2_spheres": 7,
+        "mdl_winner": "1 cigar"
+      },
+      {
+        "p": 3,
+        "d_iso": 4,
+        "aspect_2Delta_iso": 5.1563,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 9,
+        "d_2_spheres": 9,
+        "mdl_winner": "TIE (p=3!)"
+      },
+      {
+        "p": 4,
+        "d_iso": 5,
+        "aspect_2Delta_iso": 4.8068,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 14,
+        "d_2_spheres": 11,
+        "mdl_winner": "2 spheres!"
+      },
+      {
+        "p": 5,
+        "d_iso": 6,
+        "aspect_2Delta_iso": 4.6171,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 20,
+        "d_2_spheres": 13,
+        "mdl_winner": "2 spheres!"
+      },
+      {
+        "p": 6,
+        "d_iso": 7,
+        "aspect_2Delta_iso": 4.499,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 27,
+        "d_2_spheres": 15,
+        "mdl_winner": "2 spheres!"
+      },
+      {
+        "p": 9,
+        "d_iso": 10,
+        "aspect_2Delta_iso": 4.3162,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 54,
+        "d_2_spheres": 21,
+        "mdl_winner": "2 spheres!"
+      },
+      {
+        "p": 14,
+        "d_iso": 15,
+        "aspect_2Delta_iso": 4.1964,
+        "aspect_2Delta_cigar": 9.4828,
+        "d_full_cigar": 119,
+        "d_2_spheres": 31,
+        "mdl_winner": "2 spheres!"
+      }
+    ]
+  }
+}

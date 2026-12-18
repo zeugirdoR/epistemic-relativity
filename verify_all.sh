@@ -31,12 +31,16 @@ echo "=== [7/8] Running GPU High-Dimensional 4B-1a & 4B-1b Sym^+_p Shootout (Up 
 python3 "$DIR/benchmark_4b1ab_gpu_sym_plus.py"
 
 echo ""
-echo "=== [8/8] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
-if grep -rniE --exclude="verify_all.sh" "fish|jeffrey|(\brao\b)" "$DIR"; then
+echo "=== [8/9] Running Higher-Dimensional (d > 3) Inferential GR Suite (Lean 4, 5D GWs, Lovelock BHs, GL, Real Data) ==="
+bash "$DIR/higher_dim_gr/verify_all.sh"
+
+echo ""
+echo "=== [9/9] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
+if grep -rniE --exclude="verify_all.sh" --exclude="*.pdf" --exclude-dir=".git" "fish|jeffrey|(\brao\b)" "$DIR"; then
   echo "ERROR: Prohibited legacy terminology detected!"
   exit 1
 fi
 echo "  Terminology Hygiene Audit PASSED (0 violations across all .lean, .py, .v, .json, .md, .tex files)."
 
 echo ""
-echo "ALL 8 INFERENCE-GR x SIMMY x LEAN 4.36.0 x GPU EXPERIMENTAL SUITES PASSED CLEANLY (0 sorryAx, 0 errors)."
+echo "ALL 9 INFERENCE-GR x HIGHER-DIM x SIMMY x LEAN 4.36.0 x GPU EXPERIMENTAL SUITES PASSED CLEANLY (0 sorryAx, 0 errors)."
