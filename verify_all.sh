@@ -35,12 +35,18 @@ echo "=== [8/9] Running Higher-Dimensional (d > 3) Inferential GR Suite (Lean 4,
 bash "$DIR/higher_dim_gr/verify_all.sh"
 
 echo ""
-echo "=== [8.5/9] Verifying LocalRindlerHorizon.lean (Version 4.0 Bare-Kernel Lean 4.36.0 Theorems L1-L3) ==="
+echo "=== [8.5/10] Verifying LocalRindlerHorizon.lean & Sym3Superspace.lean (Bare-Kernel Lean 4.36.0) ==="
 LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$DIR/../.toolchain/lean4/bin/lean")}"
 "$LEAN_BIN" "$DIR/lean/LocalRindlerHorizon.lean"
+"$LEAN_BIN" "$DIR/lean/Sym3Superspace.lean"
 
 echo ""
-echo "=== [9/9] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
+echo "=== [9/10] Running d = 6 (Sym^+_3) Superspace BKL Bounce & Real-Data sqrt(10) Confrontation ==="
+python3 "$DIR/sym3_superspace/solve_7d_bkl_and_cosmology.py"
+python3 "$DIR/sym3_superspace/confront_real_data_sqrt10.py"
+
+echo ""
+echo "=== [10/10] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
 if grep -rniE --exclude="verify_all.sh" --exclude="*.pdf" --exclude-dir=".git" "fish|jeffrey|(\brao\b)" "$DIR"; then
   echo "ERROR: Prohibited legacy terminology detected!"
   exit 1
@@ -48,4 +54,4 @@ fi
 echo "  Terminology Hygiene Audit PASSED (0 violations across all .lean, .py, .v, .json, .md, .tex files)."
 
 echo ""
-echo "ALL 9 INFERENCE-GR x HIGHER-DIM x SIMMY x LEAN 4.36.0 x GPU EXPERIMENTAL SUITES PASSED CLEANLY (0 sorryAx, 0 errors)."
+echo "ALL 10 INFERENCE-GR x HIGHER-DIM x SYM+_3 SUPERSPACE x SIMMY x LEAN 4.36.0 x GPU SUITES PASSED CLEANLY (0 sorryAx, 0 errors)."
