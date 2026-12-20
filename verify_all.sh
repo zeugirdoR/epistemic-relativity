@@ -35,10 +35,11 @@ echo "=== [8/9] Running Higher-Dimensional (d > 3) Inferential GR Suite (Lean 4,
 bash "$DIR/higher_dim_gr/verify_all.sh"
 
 echo ""
-echo "=== [8.5/10] Verifying LocalRindlerHorizon.lean & Sym3Superspace.lean (Bare-Kernel Lean 4.36.0) ==="
+echo "=== [8.5/10] Verifying LocalRindlerHorizon.lean, Sym3Superspace.lean, & TunnelingCompactification.lean (Bare-Kernel Lean 4.36.0) ==="
 LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$DIR/../.toolchain/lean4/bin/lean")}"
 "$LEAN_BIN" "$DIR/lean/LocalRindlerHorizon.lean"
 "$LEAN_BIN" "$DIR/lean/Sym3Superspace.lean"
+"$LEAN_BIN" "$DIR/lean/TunnelingCompactification.lean"
 
 echo ""
 echo "=== [9/10] Running d = 6 (Sym^+_3) Superspace BKL Bounce & Real-Data sqrt(10) Confrontation ==="
@@ -46,8 +47,11 @@ python3 "$DIR/sym3_superspace/solve_7d_bkl_and_cosmology.py"
 python3 "$DIR/sym3_superspace/confront_real_data_sqrt10.py"
 
 echo ""
-echo "=== [9.5/10] Running Foundational TOI Ablation Dialog Verification Suite (Paths 2, 3, & 1) ==="
+echo "=== [9.5/10] Running Foundational TOI Ablation, Bitstream-to-Ontology Agent, Tunneling, & antrefv4 Audit Suites ==="
 python3 "$DIR/toi_ablation/verify_toi_ablation_dialog.py"
+python3 "$DIR/toi_ablation/bitstream_to_ontology_agent.py"
+python3 "$DIR/toi_ablation/verify_tunneling_compactification.py"
+python3 "$DIR/toi_ablation/audit_antrefv4.py"
 
 echo ""
 echo "=== [10/10] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="

@@ -1,0 +1,47 @@
+{
+  "theorem_T1": {
+    "formula": "p*(p-1)*(p+2)*(p-3)/16",
+    "unique_p_ge_2_root": 3,
+    "H3_plus_S3_R_info": 0,
+    "Sym3_plus_S6_R_info": 0
+  },
+  "theorem_T2": {
+    "single_clock_obstruction": "d1^2 * M * (M - 1) / 2",
+    "H3_single_clock": "9/2 * M * (M - 1)",
+    "Sym3_single_clock": "18 * M * (M - 1)",
+    "multiclock_vacuum_energy_per_block": 0
+  },
+  "theorem_T3": {
+    "H3_mixture_G00_Hel": "2*(k-1)*(2*k-1)",
+    "Sym3_mixture_G00_Hel": "(k-1)*(7*k-2)",
+    "N3_mixture_G00_Hel": "(5*k-2)*(5*k-1)",
+    "H3_k1_to_k5": [
+      0,
+      6,
+      20,
+      42,
+      72
+    ],
+    "Sym3_k1_to_k5": [
+      0,
+      12,
+      38,
+      78,
+      132
+    ],
+    "N3_k1_to_k5": [
+      12,
+      72,
+      182,
+      342,
+      552
+    ]
+  },
+  "theorem_T4": {
+    "C_N3_dim_split": "1 + 3 + 6 = 10",
+    "R_Info_N3": -12,
+    "G00_Hel_N3": 12,
+    "warped_cap_expansion": "4*deps**2 + eps**2*(4*dOmega5_sq + 4*deps**2)",
+    "warped_fibers": "dsF1_sq*(1 - eps**2) + dsFint_sq*eps**2"
+  }
+}

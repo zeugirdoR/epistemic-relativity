@@ -1,0 +1,334 @@
+% Self-contained LaTeX source (native pgfplots vector figures included).
+% Compile twice with:
+%   pdflatex -interaction=nonstopmode -halt-on-error epistemic_time_ramsey_proposal_v5_0.tex
+% No external figures, bibliography file, or custom fonts are required.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=20mm,right=20mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5.5mm,footskip=9.5mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Testing Classical Maxwell / KMS Helicity Detailed Balance Against a Compact-Horizon Occupation Kernel (Version A1) in Collinear E||B Fields (Version 5.0)},
+  pdfauthor={Carlos C. Rodriguez},
+  pdfsubject={Experimental falsification protocol for modular-horizon compact-support occupation kernels via circular polarization of gyrating electrons in static electrostatic mirrors},
+  pdfkeywords={epistemic time, Unruh effect, classical Maxwell helicity, Landau cyclotron ladder, electrostatic mirror, circular polarization, Frenet-Serret invariant}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Testing Maxwell / KMS Helicity Against Compact-Horizon Kernel A1}
+\fancyhead[R]{\small\sffamily\color{ink}Experimental Proposal \;|\; v5.0}
+\fancyfoot[L]{\small\color{ink}20 December 2026 \;|\; Version 5.0 (Major Revision Responding to \texttt{antrefv4.pdf})}
+\fancyfoot[R]{\small\color{ink}\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt plus 0.8pt minus 0.8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlist[enumerate]{leftmargin=*,itemsep=2.6pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=2.2pt,topsep=2.6pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\sechead}[1]{\vspace{4.5pt}\goodbreak\noindent{\sffamily\large\bfseries\color{ink}#1}\par\nopagebreak\vspace{1.3pt}\noindent\textcolor{accent}{\rule{\linewidth}{0.55pt}}\par\nopagebreak\vspace{2.6pt}}
+\newcommand{\subhead}[1]{\vspace{2.8pt}\goodbreak\noindent{\sffamily\normalsize\bfseries\color{accent}#1}\par\nopagebreak\vspace{1.3pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\sffamily\small\color{accent}EXPERIMENTAL FALSIFICATION PROPOSAL \;|\; VERSION 5.0 (MAJOR REVISION AFTER REFEREE REPORT \texttt{antrefv4.pdf})\par}
+\vspace{2.5pt}
+{\sffamily\LARGE\bfseries\color{ink}\raggedright Testing Classical Maxwell / KMS Helicity Detailed Balance Against a Compact-Horizon Occupation Kernel (\texttt{Version~A1}) in Collinear $E_z \parallel B_z$ Fields\par}
+\vspace{3.5pt}
+{\large Replacing unrealizable wakefield turnarounds and single-quantum QND counting with a realizable $10$--$15\text{ MV}$ static electrostatic mirror and GHz circular-polarization polarimetry\par}
+\vspace{3.5pt}
+{\small Carlos C.\ Rodr\'iguez\footnote{Department of Mathematics and Statistics, University at Albany, SUNY (\href{mailto:crod569@gmail.com}{\texttt{crod569@gmail.com}}). \emph{AI Assistance \& Review Acknowledgment:} Computational verification, numerical quadrature, Lean~4 scripting, and manuscript drafting were assisted by Antigravity (Google DeepMind); the critical conceptual and experimental overhaul from v4.1 to v5.0 responds directly to the independent referee report \texttt{antrefv4.pdf} by Claude (Anthropic).} \;|\; 20 December 2026 \;|\; Version 5.0\par}
+\vspace{4.5pt}
+
+\statusbox{\textbf{Scope and honest framing (narrowed from v4.1).}
+This protocol does \textbf{not} test General Relativity (where the Theory of Ignorance reproduces the Einstein--Hilbert action at $O(r_H^2)$). It tests one concrete, zero-free-parameter phenomenological hypothesis---termed \textbf{\texttt{Version~A1}}---in which the exponential detailed-balance tail $e^{-x}$ ($x = 2\pi c\omega_0/a$) on a straight-line accelerated worldline is replaced across an entire harmonic Landau ladder by the self-dual ($\nu = \tfrac{1}{2}$) compact-support Droplet ratio $R_A(x) = [1 - x/2]_+^2$ and occupation kernel $n_{\mathrm{Drop}}(u) = \frac{(2-u)^2}{u(4-u)}\mathbf{1}_{0<u<2}$.
+As demonstrated by the independent referee audit (\texttt{antrefv4.pdf}), extending this single-kernel Lindblad law to large Landau quantum numbers ($n \gg 1$) pits \texttt{Version~A1} directly against \textbf{classical Maxwell / Li\'enard--Wiechert electrodynamics}, which predicts circular polarization $P_c^{\mathrm{Maxwell}}(x) = \tanh(\pi c B_z / E_z)$ versus $P_c^{A1}(x) = 1$ for $cB_z/E_z \ge 1/\pi$. Rather than hiding behind an unmotivated $n=0$-only escape, \textbf{Version~5.0 embraces this classical-limit helicity test} on a realizable $10$--$15\text{ MV}$ static electrostatic mirror ($R_{\mathrm{ap}} \ge 10\,c^2/a$, $B_z = 6.6$--$63.7\text{ mT}$, $0.2$--$1.8\text{ GHz}$ polarimetry). Confirming Maxwell's $P_c = \tanh(\pi c B_z / E_z)$ cleanly falsifies modular-scale \texttt{Version~A} in full and redirects experimental TOI to strong-gravity / Planck-scale horizons (\texttt{Version~B}).}
+
+\sechead{1. Summary of Major Revisions from Version 4.1 to Version 5.0}
+
+Every technical flaw identified in the independent referee report \texttt{antrefv4.pdf} (Claude, 19 December 2026; complete point-by-point ledger in \texttt{response\_to\_antrefv4.md}) has been accepted and corrected directly:
+\begin{enumerate}
+ \item \textbf{Resolved Eq.~(4) vs.\ Eq.~(5) inconsistency \& single-state no-go (Concerns 3.1--3.2):} The Minkowski vacuum Wightman function $\sinh^{-4}(a(\tau-\iu 0^+)/2c)$ uniquely implies Planckian $n_{\mathrm{QED}}(u) = (e^u - 1)^{-1}$. Version~5.0 separates standard QED from \texttt{Version~A1} and explicitly states that \texttt{Version~A1} \textbf{abandons observer-independence of the two-point correlator (Assumption~a)} rather than positing a modified global Minkowski state (confirming the exact Rindler stress-energy deficit $\int_0^\infty u^3(n_{\mathrm{Drop}} - n_{\mathrm{QED}})\,\dd u = 64\ln 2 - 44 - \pi^4/15 = -6.13252$).
+ \item \textbf{Adopted the full harmonic Landau ladder \& classical Maxwell helicity test (Section 4):} Instead of an unfeasible $n=0 \leftrightarrow 1$ single-quantum QND count ($P_\uparrow \sim 10^{-10}/e^-$), we compute the full ladder response and explicitly confront the classical-limit dilemma ($P_c^{\mathrm{Maxwell}} = \tanh(\pi c B_z/E_z)$ vs.\ $P_c^{A1} \to 1$ at $x \ge 2$), rejecting an ad-hoc $n=0$-only break of Einstein $A/B$ linearity.
+ \item \textbf{Retired the unrealizable $2.30\text{ GeV}$ plasma-wakefield turnaround \& wavebreaking-limited hollow channel (Concerns 3.3--3.4, 3.7):} Plasma wakes propagate at $v_\phi \approx c$ and cannot reverse an electron through rest at $2.30\text{ GeV}$ (a co-moving $\Delta\eta = 18.21$ stage from rest requires $\sim 20.7\text{ TeV}$), while wavebreaking forces $r_{\mathrm{ch}} \lesssim c^2/a$ (violating free-space correlators). Both are replaced by a \textbf{genuinely static $10$--$15\text{ MV}$ electrostatic retarding mirror} ($E_z = 25$--$30\text{ MV/m}$, $c^2/a = 1.7$--$2.0\text{ cm}$, clear aperture $R_{\mathrm{ap}} = 20\text{ cm} \approx 10$--$12\,c^2/a$) using hot/coherently kicked electron bunches and GHz polarimetry (removing millisecond ground-state cooling and single-quantum readout).
+ \item \textbf{Disclosed open theoretical tensions candidly (Concerns 3.5--3.6):} Reworded Theorem~1 so circular rings are \emph{exempted} (not ``explained''); explicitly documented the non-analytic discontinuity of $T_{\mathrm{loc}} \propto \sqrt{[\kappa_1^2 - \kappa_2^2]_+}$ across $I_{\mathrm{FS}} = 0$ (verified via exact $I_{\mathrm{FS}} = (e/mc^2)^2(E^2 - c^2 B^2)$); and explicitly documented COBE/FIRAS CMB blackbody agreement out to $x \in [1.20, 11.25]$ ($< 50\text{ ppm}$), acknowledging the unresolved tension with Bisognano--Wichmann equivalence between wedge KMS and ordinary Gibbs states.
+ \item \textbf{Fixed minor scholarly issues (Section 5):} Narrowed title and scope; corrected Ref.~\cite{rodriguez2026tracking} (\texttt{arXiv:2603.13613}) vs.\ \cite{sfi}; replaced ``Lean~4 certified bounds'' with ``algebraic identities machine-checked in Lean~4''; added explicit derivations of the $x = 2$ cutoff and Larmor $1/u$ limit; and corrected authorship and running headers.
+\end{enumerate}
+
+\sechead{2. Well-Posed Hypothesis: Standard QED/Maxwell vs.\ Observer-Dependent Kernel \texttt{Version~A1}}
+
+\subhead{Derivation of the $x = 2$ Cutoff and Larmor Limit}
+In the Theory of Ignorance (TOI)~\cite{rodriguez2026tracking,sfi}, replacing Shannon--Gibbs logarithmic updating ($\nu \to 0$) with the self-dual Hilbert ($\nu = \tfrac{1}{2}$) compact-support Escort Droplet maps the Boltzmann factor $e^{-x}$ to the rectified power $[1 - \nu c_1 x]_+^{1/\nu}$. Requiring the dimensionless modular detailed-balance ratio $R_A(x) = \Gamma_\uparrow/\Gamma_\downarrow$ to match the universal low-energy thermodynamic slope $-\frac{\dd R}{\dd x}\big|_{x=0} = -1$ fixes $c_1 \equiv 1$ uniquely, locking the cutoff at $x = 1/\nu = 2$ with no free scale parameter:
+\begin{equation}
+ R_A(x) \;=\; \left[1 - \frac{x}{2}\right]_+^2
+ \qquad\Longleftrightarrow\qquad
+ \frac{n_{\mathrm{Drop}}(u)}{1 + n_{\mathrm{Drop}}(u)} \;=\; \left[1 - \frac{u}{2}\right]_+^2
+ \quad\Longrightarrow\quad
+ n_{\mathrm{Drop}}(u) \;=\; \frac{(2 - u)^2}{u(4 - u)}\,\mathbf{1}_{0 < u < 2}.
+ \label{eq:v5-kernel}
+\end{equation}
+\textbf{Exact Larmor limit ($u \to 0^+$):} Expanding~\eqref{eq:v5-kernel} around $u = 0$ gives
+\begin{equation}
+ n_{\mathrm{Drop}}(u) \;=\; \frac{1}{u} - \frac{3}{4} + \frac{u}{16} + O(u^2)
+ \qquad\text{vs.}\qquad
+ n_{\mathrm{QED}}(u) \;=\; \frac{1}{e^u - 1} \;=\; \frac{1}{u} - \frac{1}{2} + \frac{u}{12} + O(u^2).
+ \label{eq:v5-larmor}
+\end{equation}
+Thus $n_{\mathrm{Drop}}$ preserves Planck's leading $1/u$ zero-energy Rindler pole (leaving leading-order classical Larmor bremsstrahlung intact) while departing first at the constant $-3/4$ vs.\ $-1/2$ term and cutting off identically at $u = 2$.
+
+\subhead{Explicit Theoretical Commitments and Open Tensions of \texttt{Version~A1}}
+In standard QED, the Minkowski vacuum electric-field Wightman function along a uniform straight-line hyperbola ($a = \mathrm{const}$, $\kappa_2 = \kappa_3 = 0$) in unbounded free space is uniquely fixed by Poincaré invariance and inertial physics:
+\begin{align}
+ G_{ij}^{\mathrm{EM,QED}}(\tau) &\;=\; \delta_{ij}\,\frac{\hbar}{\pi^2\varepsilon_0 c^3}\left(\frac{a}{2c}\right)^4\sinh^{-4}\!\left(\frac{a(\tau - \iu 0^+)}{2c}\right), \nonumber \\
+ \tilde{G}^{\mathrm{EM,QED}}(\omega, a) &\;=\; \frac{\hbar}{3\pi\varepsilon_0 c^3}\,|\omega|^3\!\left(1 + \frac{a^2}{c^2\omega^2}\right)
+ \begin{cases} 1 + n_{\mathrm{QED}}(u), & \omega > 0, \\ n_{\mathrm{QED}}(u), & \omega < 0. \end{cases}
+ \label{eq:v5-qed}
+\end{align}
+Replacing $n_{\mathrm{QED}}(u)$ by $n_{\mathrm{Drop}}(u)$ in~\eqref{eq:v5-qed} is \textbf{incompatible} with the $\sinh^{-4}$ time-domain correlator. To define \texttt{Version~A1} cleanly as a testable phenomenological law, we state explicitly what it abandons and where unresolved tensions remain:
+\begin{itemize}
+ \item \textbf{Abandonment of Assumption (a) (observer-independent two-point function):} \texttt{Version~A1} does \emph{not} assert that the Minkowski vacuum is replaced by a different global quantum state. Indeed, SymPy confirms the exact Rindler energy-density deficit $\int_0^2 u^3 n_{\mathrm{Drop}}(u)\,\dd u = 64\ln 2 - 44 = 0.361420$ against Planck's $\pi^4/15 = 6.493939$ (deficit $-6.132520$, $5.57\%$ of Planck), which would create a Boulware-like $-\xi^{-4}$ divergence on a specific detector's horizon if realized by a global state. Instead, \texttt{Version~A1} is posed as an \textbf{observer-dependent, free-space modular-horizon truncation rule} in the secular Lindblad equation~\cite{lindblad}, while keeping the canonical field commutator antisymmetry $\tilde{G}(\omega) - \tilde{G}(-\omega)$ fixed.
+ \item \textbf{Exemption of circular storage rings and the $I_{\mathrm{FS}} = 0$ discontinuity (open tension \#1):} Using Letaw's pointwise Frenet--Serret invariant $I_{\mathrm{FS}}(\tau) := \kappa_1(\tau)^2 - \kappa_2(\tau)^2$ (with algebraic sign identities machine-checked in Lean~4, \texttt{LocalRindlerHorizon.lean}, Theorems~L1--L3~\cite{locallean}), uniform circular storage rings satisfy $I_{\mathrm{FS}}^{\mathrm{circ}} = -\gamma^2 v^2/(c^2 R^2) < 0$ and are \textbf{exempted} from a local Rindler boost horizon (this exempts LEP/HERA Sokolov--Ternov data at $x = \pi g_e = 6.29$ from the cutoff; it does not explain Sokolov--Ternov). Crucially, for constant pure $E$ or pure $B$ fields at arbitrary transverse rapidity $\alpha$, $I_{\mathrm{FS}} = (e/mc^2)^2(E^2 - c^2 B^2)$ is strictly velocity-independent. Pairing $k_B T_{\mathrm{loc}} = \frac{\hbar c}{2\pi}\sqrt{[I_{\mathrm{FS}}]_+}$ with $n_{\mathrm{Drop}}$ therefore produces a \textbf{non-analytic discontinuity across $I_{\mathrm{FS}} = 0$} (even though ultra-relativistic electric and magnetic bends agree to $O(1/\gamma^2)$ in standard QED) and leaves general $(\kappa_1, \kappa_2, \kappa_3)$ trajectories unspecified. This proposal restricts \texttt{Version~A1} strictly to the straight-line $\kappa_2 = \kappa_3 = 0$ free-space sector ($R_{\mathrm{ap}} \gg c^2/a$, $v_\perp \ll c$) and flags the $I_{\mathrm{FS}} = 0$ discontinuity as an open theoretical obstruction.
+ \item \textbf{Ordinary blackbodies and COBE/FIRAS (open tension \#2):} COBE/FIRAS measures the cosmic microwave background across $2.27$--$21.3\text{ cm}^{-1}$ ($68$--$639\text{ GHz}$ at $T_{\mathrm{CMB}} = 2.7255\text{ K}$), spanning $x = h\nu/(k_B T_{\mathrm{CMB}}) \in [1.20,\, 11.25]$ and agreeing with the unbounded Planck tail to $< 50\text{ ppm}$ far past $x = 2$. Ordinary collisional thermal equilibria therefore cannot carry an $x = 2$ cutoff; \texttt{Version~A1} posits that truncation acts only on pure-vacuum Rindler modular tracing, acknowledging openly that separating modular wedge KMS from ordinary thermal KMS remains theoretically unmotivated within standard algebraic QFT.
+\end{itemize}
+
+\sechead{3. Full Landau Ladder, Lab-Frame Helicity, and the Classical Maxwell Dilemma}
+
+An electron moving along collinear uniform fields $\mathbf{E} = E_z\hat{\mathbf{z}}$, $\mathbf{B} = B_z\hat{\mathbf{z}}$ executes straight-line hyperbolic motion ($a = eE_z/m_e$, $E'_z \equiv E_z$, $B'_z \equiv B_z$ boost-invariant) while occupying a harmonic ladder of transverse Landau cyclotron levels ($\omega_c = eB_z/m_e$, $x = 2\pi c\omega_c/a = 2\pi cB_z/E_z$). Under linear electric-dipole coupling ($E1$) to $\hat{\mathbf{E}}'_\perp(x(\tau))$ with secular Lindblad bath kernel $n(u)$, the transition rates out of any level $n \ge 0$ are
+\begin{equation}
+ \Gamma_\uparrow(n) \;=\; (n + 1)\,\Gamma_0\,n(x), \qquad\qquad \Gamma_\downarrow(n) \;=\; n\,\Gamma_0\,\bigl(1 + n(x)\bigr),
+ \label{eq:v5-ladder}
+\end{equation}
+where $\Gamma_0 = \frac{4}{3}\alpha_{\mathrm{fs}}\frac{\hbar\omega_c}{m_e c^2}\omega_c$. Because $E_z \parallel B_z$ is axially symmetric, $J_z$ is conserved and boost-invariant along $\hat{\mathbf{z}}$. By the Unruh--Wald correspondence, each down-transition ($n \to n - 1$) emits a lab-frame photon of co-rotating circular polarization ($N_+$), whereas each up-transition ($n \to n + 1$) emits a lab-frame photon of \textbf{opposite} circular polarization ($N_-$). For any level $n$, the lab-frame helicity ratio is $N_-/N_+ = (1 + 1/n)\,R(x)$. In the classical/hot-electron limit $n \gg 1$ ($E_\perp \sim \mathrm{eV}$, $n \sim 10^4$--$10^6$, $v_\perp \ll c$), the degree of circular polarization $P_c := (N_+ - N_-)/(N_+ + N_-)$ becomes:
+\begin{equation}
+ \boxed{
+  P_c^{\mathrm{Maxwell/QED}}(x) = \frac{1 - e^{-x}}{1 + e^{-x}} = \tanh\!\left(\frac{x}{2}\right) = \tanh\!\left(\frac{\pi c B_z}{E_z}\right)
+  \;\;\text{vs.}\;\;
+  P_c^{A1}(x) = \frac{1 - [1 - x/2]_+^2}{1 + [1 - x/2]_+^2} = 1 \;\;(x \ge 2).
+ }
+ \label{eq:v5-pc}
+\end{equation}
+
+\statusbox[warnbg]{\textbf{Facing the classical-limit dilemma honestly (Referee Section 4.5).}
+In the $n \gg 1$ limit, $P_c^{\mathrm{Maxwell}}(x) = \tanh(\pi c B_z/E_z)$ is a pure theorem of \textbf{classical Maxwell electrodynamics and Lorentz transformations} (zero $\hbar$): boosting a lab plane wave $e^{-\iu\omega(t-z/c)}$ into the comoving dipole frame supplies the Doppler factor $E'_\perp = e^{-a\tau/c}E_\perp = y\,E_\perp$ ($y := e^{-a\tau/c}$), turning the on-axis Li\'enard--Wiechert circular amplitudes into $A_\pm(\omega) \propto \int_0^\infty y^{\pm\iu\nu}e^{-\iu s y}\,\dd y = \Gamma(1\pm\iu\nu)(\iu s)^{-1\mp\iu\nu}$ ($\nu = x/(2\pi)$), whose exact squared ratio is $|A_-|^2/|A_+|^2 = e^{-2\pi\nu} = e^{-x}$ (Parseval-equivalent to the $\sinh^{-2}$ on-axis and $\sinh^{-4}$ $4\pi$-integrated correlators).
+Consequently, \textbf{if classical electrodynamics holds for gyrating charges at MV/m fields and GHz frequencies, uniform bath-kernel \texttt{Version~A1} is excluded!} Attempting to rescue Version~A by restricting $n_{\mathrm{Drop}}$ to $n = 0$ alone while restoring $n_{\mathrm{QED}}$ for $n \ge 1$ (\texttt{Version~A2}) breaks linear dipole coupling and the Einstein $A/B$ relation and has no derivation in TOI. We therefore \textbf{do not adopt an $n=0$-only escape}: we treat macroscopic $n \gg 1$ helicity polarimetry $P_c(x)$ as the sharp, decisive, low-cost falsifier of \texttt{Version~A1} itself.}
+
+\sechead{4. Concrete Realizable Facility: $10$--$15\text{ MV}$ Static Electrostatic Mirror ($R_{\mathrm{ap}} \ge 10\,c^2/a$)}
+
+Retiring the unrealizable $2.30\text{ GeV}$ plasma-wakefield turnaround (where $v_\phi \approx c$ reverses phase in $\sim c/a$) and the wavebreaking-limited hollow channel ($r_{\mathrm{ch}} \lesssim c^2/a$), we move to a \textbf{genuinely static electrostatic retarding mirror} (existing $10$--$15\text{ MV}$ Tandem / Pelletron accelerator class) immersed in a modest DC axial solenoid ($B_z = 6.6$--$63.7\text{ mT}$):
+\begin{enumerate}
+ \item \textbf{Realizable symmetric turnaround:} An electron beam injected at kinetic energy $eV$ into a static retarding gap $E_z = V/L_{\mathrm{gap}}$ decelerates cleanly to rest ($u = 0$) and reaccelerates out under a genuinely time-independent $E_z$, achieving exact total rapidity span $\Delta\eta = 2\operatorname{acosh}(1 + eV/(m_e c^2))$:
+ \begin{itemize}
+  \item \textbf{$10\text{ MV}$ Mirror} ($E_z = 25\text{ MV/m}$, $L_{\mathrm{gap}} = 40\text{ cm}$): $\Delta\eta = \mathbf{7.43}$ (equivalent Gaussian width $\eta = \Delta\eta/3.6428 = \mathbf{2.04}$), $c^2/a = \mathbf{2.04\text{ cm}}$.
+  \item \textbf{$15\text{ MV}$ Mirror} ($E_z = 30\text{ MV/m}$, $L_{\mathrm{gap}} = 50\text{ cm}$): $\Delta\eta = \mathbf{8.21}$ ($\eta = \mathbf{2.25}$), $c^2/a = \mathbf{1.70\text{ cm}}$.
+ \end{itemize}
+ \item \textbf{True free-space aperture ($R_{\mathrm{ap}} \gg c^2/a$):} An open vacuum vessel / ring-electrode bore of radius $R_{\mathrm{ap}} = 20\text{ cm}$ achieves $R_{\mathrm{ap}}/(c^2/a) = \mathbf{9.8}$--$\mathbf{11.8} \gg 1$, cleanly suppressing transverse boundary perturbations (while residual metallic electrode geometry is still modeled exactly by full-boundary 3D FDTD/PIC Maxwell code before data taking).
+ \item \textbf{High-SNR coherent GHz polarimetry (zero $n=0$ cooling, zero QND readout):} Giving a short electron bunch a controlled transverse kick ($E_\perp \sim 1$--$10\text{ eV} \implies n \sim 10^4$--$10^6$, $v_\perp/c \sim 2$--$6\times 10^{-3} \ll 1$) boosts emission by $n$ (and up to $N^2$ for coherent bunch length $< \lambda_c/2 \approx 10$--$20\text{ cm}$) right into standard $0.2$--$1.8\text{ GHz}$ dual-circular-polarization microwave receivers, eliminating the $10^{-10}/e^-$ count bottleneck and Concern~3.7 completely.
+\end{enumerate}
+
+Convolving the full $4\pi$ electromagnetic rates (finite-duration Gaussian switching, Eqs.~(6)--(7) of v4.1; algebraic upper-bound identities machine-checked in Lean~4~\cite{locallean}) at $\eta = 2.04$ ($10\text{ MV}$) and $\eta = 2.25$ ($15\text{ MV}$) yields the exact facility curves in Table~\ref{tab:v5-facility} and Figure~\ref{fig:v5-pc}. Contrast peaks squarely around $x = 1.8$--$2.0$ at \textbf{$+7.15$ to $+8.08$ percentage points} in $P_c$---an order of magnitude larger than standard $< 0.5\%$ microwave polarimetry systematics.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\caption{\textbf{Concrete existing-facility $P_c(x)$ predictions for $10\text{ MV}$ ($E_z = 25\text{ MV/m}$, $\Delta\eta = 7.43$, $\eta = 2.04$) and $15\text{ MV}$ ($E_z = 30\text{ MV/m}$, $\Delta\eta = 8.21$, $\eta = 2.25$) static electrostatic mirrors ($R_{\mathrm{ap}} = 20\text{ cm} \ge 10\,c^2/a$).} Dialing only the DC solenoid $B_z$ sweeps $x = 2\pi c B_z/E_z$ across $0.5$--$4.0$ at fixed $E_z$, yielding a clean $+5.5$ to $+8.0$ point circular-polarization discriminant in $0.2$--$1.8\text{ GHz}$ polarimetry.}
+\label{tab:v5-facility}
+\vspace{2pt}
+\begin{tabular}{@{}c|cc|ccc|ccc|cc@{}}
+\toprule
+ & \multicolumn{2}{c|}{\textbf{$10\text{ MV}$ Coil}} & \multicolumn{3}{c|}{\textbf{$10\text{ MV}$ Mirror ($\eta = 2.04$)}} & \multicolumn{3}{c|}{\textbf{$15\text{ MV}$ Mirror ($\eta = 2.25$)}} & \multicolumn{2}{c}{\textbf{Stationary ($\eta \to \infty$)}} \\
+$x$ & $B_z$ (mT) & $\nu_c$ (GHz) & $P_c^{\mathrm{QED}}$ & $P_c^{A1}$ & $\Delta P_c$ & $P_c^{\mathrm{QED}}$ & $P_c^{A1}$ & $\Delta P_c$ & $\tanh(x/2)$ & $P_c^{A1}$ \\
+\midrule
+$0.5$ & $6.64$  & $0.186$ & $0.2145$ & $0.2470$ & $+0.0325$ & $0.2192$ & $0.2559$ & $+0.0367$ & $0.2449$ & $0.2800$ \\
+$1.0$ & $13.27$ & $0.372$ & $0.4102$ & $0.4673$ & $+0.0571$ & $0.4184$ & $0.4829$ & $+0.0645$ & $0.4621$ & $0.6000$ \\
+$1.5$ & $19.91$ & $0.557$ & $0.5743$ & $0.6442$ & $+0.0699$ & $0.5842$ & $0.6629$ & $+0.0787$ & $0.6351$ & $0.8824$ \\
+$\mathbf{2.0}$ & $\mathbf{26.54}$ & $\mathbf{0.743}$ & $\mathbf{0.7026}$ & $\mathbf{0.7740}$ & $\mathbf{+0.0715}$ & $\mathbf{0.7124}$ & $\mathbf{0.7925}$ & $\mathbf{+0.0801}$ & $\mathbf{0.7616}$ & $\mathbf{1.0000}$ \\
+$2.5$ & $33.18$ & $0.929$ & $0.7973$ & $0.8627$ & $+0.0654$ & $0.8061$ & $0.8787$ & $+0.0726$ & $0.8483$ & $1.0000$ \\
+$3.0$ & $39.82$ & $1.115$ & $0.8643$ & $0.9197$ & $+0.0553$ & $0.8716$ & $0.9323$ & $+0.0607$ & $0.9051$ & $1.0000$ \\
+$4.0$ & $53.09$ & $1.486$ & $0.9414$ & $0.9752$ & $+0.0339$ & $0.9457$ & $0.9815$ & $+0.0358$ & $0.9640$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=v5a,
+  width=0.42\linewidth,
+  height=4.7cm,
+  xlabel={Horizon ratio $x = 2\pi c B_z / E_z$},
+  ylabel={Circular polarization $P_c(x)$},
+  xmin=0.4, xmax=4.0,
+  ymin=0.1, ymax=1.05,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Helicity $P_c(x)$: Maxwell vs.\ \texttt{A1}}
+]
+  \addplot[ink, dotted, thick, forget plot] coordinates {(2.0,0.1) (2.0,1.05)};
+  \addplot[crimson, thick, dotted] coordinates {
+    (0.40,0.1974) (0.60,0.2913) (0.80,0.3799) (1.00,0.4621) (1.20,0.5370) (1.40,0.6044)
+    (1.60,0.6640) (1.80,0.7163) (2.00,0.7616) (2.20,0.8005) (2.40,0.8337) (2.60,0.8617)
+    (2.80,0.8854) (3.00,0.9051) (3.20,0.9217) (3.40,0.9354) (3.60,0.9468) (3.80,0.9562) (4.00,0.9640)
+  };
+  \addlegendentry{Maxwell/QED ($\eta \rightarrow \infty$)}
+  \addplot[accent, thick, dotted] coordinates {
+    (0.40,0.2195) (0.60,0.3423) (0.80,0.4706) (1.00,0.6000) (1.20,0.7241) (1.40,0.8349)
+    (1.60,0.9231) (1.80,0.9802) (2.00,1.0000) (2.50,1.0000) (3.00,1.0000) (3.50,1.0000) (4.00,1.0000)
+  };
+  \addlegendentry{Version A1 ($\eta \rightarrow \infty$)}
+  \addplot[crimson, very thick, dashed] coordinates {
+    (0.40,0.1726) (0.50,0.2145) (0.60,0.2557) (0.70,0.2959) (0.80,0.3352) (0.90,0.3733)
+    (1.00,0.4102) (1.10,0.4458) (1.20,0.4801) (1.30,0.5129) (1.40,0.5443) (1.50,0.5743)
+    (1.60,0.6028) (1.70,0.6299) (1.80,0.6555) (1.90,0.6797) (2.00,0.7026) (2.10,0.7240)
+    (2.20,0.7442) (2.30,0.7631) (2.40,0.7807) (2.50,0.7973) (2.60,0.8127) (2.70,0.8270)
+    (2.80,0.8404) (2.90,0.8528) (3.00,0.8643) (3.10,0.8750) (3.20,0.8849) (3.30,0.8941)
+    (3.40,0.9025) (3.50,0.9104) (3.60,0.9176) (3.70,0.9243) (3.80,0.9305) (3.90,0.9361) (4.00,0.9414)
+  };
+  \addlegendentry{$10\text{ MV}$ Maxwell ($\eta=2.04$)}
+  \addplot[accent, very thick] coordinates {
+    (0.40,0.1990) (0.50,0.2470) (0.60,0.2939) (0.70,0.3396) (0.80,0.3838) (0.90,0.4264)
+    (1.00,0.4673) (1.10,0.5065) (1.20,0.5438) (1.30,0.5792) (1.40,0.6126) (1.50,0.6442)
+    (1.60,0.6738) (1.70,0.7016) (1.80,0.7275) (1.90,0.7517) (2.00,0.7740) (2.10,0.7948)
+    (2.20,0.8139) (2.30,0.8316) (2.40,0.8478) (2.50,0.8627) (2.60,0.8763) (2.70,0.8887)
+    (2.80,0.9000) (2.90,0.9103) (3.00,0.9197) (3.10,0.9281) (3.20,0.9358) (3.30,0.9428)
+    (3.40,0.9490) (3.50,0.9546) (3.60,0.9597) (3.70,0.9643) (3.80,0.9683) (3.90,0.9720) (4.00,0.9752)
+  };
+  \addlegendentry{$10\text{ MV}$ \texttt{Version~A1} ($\eta=2.04$)}
+\end{axis}
+\begin{axis}[
+  at={(v5a.east)}, anchor=west, xshift=1.95cm,
+  width=0.42\linewidth,
+  height=4.7cm,
+  xlabel={Horizon ratio $x = 2\pi c B_z / E_z$},
+  ylabel={Contrast $\Delta P_c = P_c^{A1} - P_c^{\mathrm{QED}}$},
+  xmin=0.4, xmax=4.0,
+  ymin=0.0, ymax=0.105,
+  ytick={0,0.02,0.04,0.06,0.08,0.10},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Separation Across $B_z$ Sweep}
+]
+  \addplot[ink, dotted, thick, forget plot] coordinates {(2.0,0.0) (2.0,0.105)};
+  \addplot[amber, very thick, dashed] coordinates {
+    (0.40,0.0264) (0.50,0.0325) (0.60,0.0383) (0.70,0.0436) (0.80,0.0486) (0.90,0.0531)
+    (1.00,0.0571) (1.10,0.0607) (1.20,0.0637) (1.30,0.0662) (1.40,0.0683) (1.50,0.0699)
+    (1.60,0.0710) (1.70,0.0717) (1.80,0.0720) (1.90,0.0719) (2.00,0.0715) (2.10,0.0708)
+    (2.20,0.0698) (2.30,0.0685) (2.40,0.0670) (2.50,0.0654) (2.60,0.0636) (2.70,0.0617)
+    (2.80,0.0596) (2.90,0.0575) (3.00,0.0553) (3.10,0.0531) (3.20,0.0509) (3.30,0.0487)
+    (3.40,0.0465) (3.50,0.0443) (3.60,0.0421) (3.70,0.0400) (3.80,0.0379) (3.90,0.0358) (4.00,0.0339)
+  };
+  \addlegendentry{$10\text{ MV}$ Mirror (peak $+7.20$ pts)}
+  \addplot[accent, very thick] coordinates {
+    (0.40,0.0299) (0.50,0.0367) (0.60,0.0432) (0.70,0.0493) (0.80,0.0549) (0.90,0.0599)
+    (1.00,0.0645) (1.10,0.0684) (1.20,0.0718) (1.30,0.0747) (1.40,0.0769) (1.50,0.0787)
+    (1.60,0.0799) (1.70,0.0806) (1.80,0.0808) (1.90,0.0807) (2.00,0.0801) (2.10,0.0791)
+    (2.20,0.0779) (2.30,0.0764) (2.40,0.0746) (2.50,0.0726) (2.60,0.0705) (2.70,0.0682)
+    (2.80,0.0658) (2.90,0.0633) (3.00,0.0607) (3.10,0.0581) (3.20,0.0555) (3.30,0.0529)
+    (3.40,0.0503) (3.50,0.0477) (3.60,0.0452) (3.70,0.0428) (3.80,0.0404) (3.90,0.0381) (4.00,0.0358)
+  };
+  \addlegendentry{$15\text{ MV}$ Mirror (peak $+8.08$ pts)}
+  \node[anchor=south, font=\scriptsize, color=ink] at (axis cs:2.0, 0.004) {$x = 2$};
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Existing-facility circular-polarization curves $P_c(x)$ for $10\text{ MV}$ and $15\text{ MV}$ static electrostatic mirrors.}
+\emph{(a)}~Maxwell/QED vs.\ \texttt{Version~A1} curves for the $10\text{ MV}$ mirror ($\eta = 2.04$) and stationary limit ($\eta \to \infty$).
+\emph{(b)}~Polarization contrast $\Delta P_c(x)$ peaking at $+7.20$ pts ($10\text{ MV}$) and $+8.08$ pts ($15\text{ MV}$) around $x = 1.8$--$2.0$, well above standard microwave polarimetry precision.}
+\label{fig:v5-pc}
+\end{figure}
+
+\sechead{5. Pre-Registered Decision Rule and Implications for TOI}
+
+Following Section~4.7 of \texttt{antrefv4.pdf}, we adopt a strict pre-registered falsification protocol:
+\begin{enumerate}
+ \item \textbf{Pre-publish the exact as-built classical Maxwell / PIC prediction} for the actual measured electrostatic field profile $a(\tau)$, transverse beam emittance, finite fringe ramps, and conducting chamber walls across at least five $x$ points in $[0.5, 4.0]$ (varied by dialing $B_z$ alone at fixed $E_z$).
+ \item \textbf{Rejection of \texttt{Version~A1}:} \texttt{Version~A1} is decisively falsified if the measured $P_c(x)$ agrees with the pre-published Maxwell curve within stated systematic+statistical uncertainty and departs from \texttt{Version~A1} by $> 5\sigma$ at two or more $x$ points.
+ \item \textbf{Rejection of Classical Maxwell / QED:} Claiming a departure from standard electrodynamics requires the mirror-image $> 5\sigma$ condition \emph{plus} replication at a second independent $(E_z, B_z)$ pair with identical dimensionless $x = 2\pi c B_z/E_z$ and verified reversal of helicity sign under $B_z \to -B_z$.
+\end{enumerate}
+
+\textbf{Candid prior and scientific payoff:} Because \texttt{Version~A1} directly contradicts classical Li\'enard--Wiechert electrodynamics in the $n \gg 1$ limit, our prior places $> 99.9\%$ weight on classical Maxwell / QED winning this test. Executing it (or acknowledging its classical-limit exclusion directly) cleanly closes the modular-scale Rindler hypothesis (\texttt{Version~A}) without hand-waving, sharpening experimental TOI onto genuinely gravitational, strong-field, and nonlinear horizon regimes (\texttt{Version~B}): regular black-hole core ringdown echoes, $O(\tau_H^4)$ quadratic-gravity Yukawa/CMB tests ($m_2/m_0 = \sqrt{10}$), and gravitational superposition fission once a complete CPTP off-diagonal master equation $\rho_{LR}(T)$ is constructed.
+
+\vspace{2pt}
+\begingroup
+\footnotesize\raggedright
+\renewcommand{\refname}{}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+\vspace{-1.6em}
+\bibitem{rodriguez2026tracking}
+C.\ C.\ Rodr\'iguez, \emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions}, \href{https://arxiv.org/abs/2603.13613}{arXiv:2603.13613} (2026).
+
+\bibitem{sfi}
+C.\ C.\ Rodr\'iguez, \emph{There Is No Time, Only Uncertainty: Emergent Lorentzian Spacetime, Static Causal Horizons, and the Hilbert Action from Unnormalized Bounded Ignorance}, repository \href{https://github.com/zeugirdoR/spacetime-from-ignorance}{\texttt{zeugirdoR/spacetime-from-ignorance}} (2026).
+
+\bibitem{locallean}
+C.\ C.\ Rodr\'iguez, \emph{LocalRindlerHorizon.lean} (Theorems L1--L3: integer algebraic and sign identities machine-checked in bare-kernel Lean~4.36.0), repository \href{https://github.com/zeugirdoR/epistemic-relativity}{\texttt{zeugirdoR/epistemic-relativity}} (2026).
+
+\bibitem{antref}
+Claude (Anthropic), \emph{Referee Report on ``Testing Standard KMS Quantum Field Theory Against Epistemic Time on Local Rindler Horizons,'' Version 4.1}, \texttt{paper/antrefv4.pdf} (19 December 2026).
+
+\bibitem{letaw}
+J.\ R.\ Letaw, ``Stationary world lines and the vacuum excitation of noninertial detectors,'' \emph{Phys.\ Rev.\ D} \textbf{23}, 1709 (1981).
+
+\bibitem{boyer}
+T.\ H.\ Boyer, ``Thermal effects of acceleration through random classical radiation,'' \emph{Phys.\ Rev.\ D} \textbf{21}, 2137 (1980).
+
+\bibitem{bellleinaas}
+J.\ S.\ Bell \& J.\ M.\ Leinaas, ``The Unruh effect and quantum fluctuations of electrons in storage rings,'' \emph{Nucl.\ Phys.\ B} \textbf{284}, 488--508 (1987).
+
+\bibitem{lindblad}
+D.\ Fern\'andez de la Pradilla, E.\ Moreno, \& J.\ Feist, ``Taming the Bloch--Redfield equation: Recovering an accurate Lindblad equation for general open quantum systems,'' \emph{Phys.\ Rev.\ A} \textbf{109}, 062225 (2024).
+
+\bibitem{wakefield}
+D.\ L.\ Danielson, N.\ Engelhardt, \& L.\ A.\ Winslow, ``Measuring the Acceleration-Dependent Temperature of the Minkowski Vacuum,'' \href{https://arxiv.org/abs/2607.17744}{arXiv:2607.17744v2} (2026). \emph{(Unidirectional forward acceleration; cited for context only, not for symmetric turnaround.)}
+
+\bibitem{firas}
+D.\ J.\ Fixsen \emph{et al.}, ``The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set,'' \emph{Astrophys.\ J.} \textbf{473}, 576 (1996); D.\ J.\ Fixsen, \emph{Astrophys.\ J.} \textbf{707}, 916 (2009).
+\end{thebibliography}
+\endgroup
+
+\end{document}
