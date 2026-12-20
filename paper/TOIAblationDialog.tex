@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2em
+
+\newcommand{\repolink}[2]{\href{https://github.com/zeugirdoR/epistemic-relativity/blob/main/#1}{\texttt{#2}}}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\STA}{\mathrm{STA}}
+\newcommand{\Info}{\mathrm{Info}}
+
+\title{\textbf{Walking Slowly Through Standard Physics with TOI as an Ablation}\\[6pt]
+\large A Foundational Dialog on the Physics--Inference Sign Flip, Five Textbook Pillars,\\
+Hestenes vs.\ Jaynes on Zitterbewegung and Definite Electron Paths,\\
+and the Continuously Monitored Wave Packet}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Antigravity\thanks{Google DeepMind. Symbolic identities verified in SymPy 1.13.1; 1D Dirac/STA and Belavkin--Droplet wave-packet simulations verified in NumPy/SciPy.}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Rather than chasing further abstract theorems before digesting the foundational geometry already in hand---the $\nu = \tfrac{1}{2}$ Ignorance Droplet, Epistemic Time, and Inferential General Relativity---this dialog slows down to use the Theory of Ignorance (\texttt{TOI}) as a controlled \emph{ablation} against five established pillars of textbook physics: (1)~the Heat Equation, (2)~free quantum wave-packet dispersion, (3)~the double-slit experiment, (4)~the quantum harmonic oscillator, and (5)~Einstein's free-falling elevator. We begin by resolving the apparent ``sign flip'' between physics (more time $\Rightarrow$ more spatial uncertainty) and inference (more observations $\Rightarrow$ more certainty), separating radial surviving plausibility volume $t$, proper epistemic arc-length $\Delta s_{\mathrm{epi}}$, and the conserved-norm Hestenes $\STA^+$ phase clock $\Theta_{\mathrm{clk}}$ into the two strokes of a single Predict/Observe breathing cycle. Along the way, four elementary low-hanging gems emerge: (i)~replacing Shannon--Gibbs entropy ($\nu \to 0$) with the $\nu = \tfrac{1}{2}$ TOI functional turns the Heat Equation directly into the Porous Medium Equation $\partial_t\rho = D\nabla^2(\rho^{3/2})$, whose exact Barenblatt fundamental solution \emph{is} the compact $\nu = \tfrac{1}{2}$ Droplet with horizon $r_H(t) \propto t^{2/(d+4)}$; (ii)~a free Gaussian wave packet obeys an exact Pythagorean Quantum Information-Metric rotation $v_{\mathrm{amp}}^2(\tau) + v_{\mathrm{phase}}^2(\tau) \equiv \tfrac{1}{2}$, proving its spatial spreading at $\delta t = 0$ is reversible phase-to-amplitude conversion rather than information loss; (iii)~the compact $\nu = \tfrac{1}{2}$ Droplet wave packet $\psi_0(x) \propto [1 - (x/a)^2]_+$ has \emph{infinite} energy variance and $31.20\%$ superluminal lightcone leakage under Galilean Schr\"odinger evolution, yet \emph{finite} energy variance $\Delta E_{\mathrm{Dirac}}/(mc^2) = \sqrt{5/2}\,(\lambda_C/a)$ and machine-precision lightcone confinement ($4.23 \times 10^{-14}$) under relativistic Dirac/Hestenes $\STA$ dynamics---cleanly resolving the classic Hestenes-vs.-Jaynes Zitterbewegung debate by discarding classical helical point-electron paths while keeping the real $\STA^+$ field rotor and Hegerfeldt Compton horizon; and (iv)~in a 1D split-step simulation of a continuously monitored wave packet ($\dot{V}_x = \frac{2}{m}C_{xp} - 4\gamma V_x^2$), naive pointwise Droplet Kraus clipping \emph{overshoots} Belavkin--Gibbs by $2.26\times$ on a grazing $+8\sigma_{\mathrm{ss}}$ outlier unless the unnormalized surviving plausibility mass $t_{\mathrm{step}} = \|K_{\mathrm{Drop}}\psi\|^2$ gates the update, which slashes post-glitch RMS error by $17.4\times$. Every step ends with an explicit ``Anti-Kool-Aid'' compass showing which tabletop phenomena stay untouched by TOI ($\delta t = 0$) and where genuine falsification of GR/QFT actually lives ($\delta t \neq 0$ horizons).
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+\noindent\emph{Companion to the previous foundational dialogs (\texttt{epitimedialog.pdf}, \texttt{epitimedialog2.pdf}, \texttt{HestenesSTAdialog1.pdf}, \texttt{HestenesSTAdialog2.pdf}, \repolink{paper/HigherDimGRdialog.pdf}{HigherDimGRdialog.pdf}) and the experimental specification \repolink{paper/epistemic_time_ramsey_proposal_v4_1.pdf}{epistemic\_time\_ramsey\_proposal\_v4\_1.pdf}. All symbolic proofs and numerical traces reproduce via \repolink{toi_ablation/verify_toi_ablation_dialog.py}{toi\_ablation/verify\_toi\_ablation\_dialog.py}.}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 1
+% ============================================================================
+\section{Exchange 1: Slowing Down---TOI as an Ablation of Heat Diffusion, Wave-Packet Dispersion, and the Sign Flip}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 20, 2026, 07:36)}
+\begin{quote}
+\emph{The Droplet, Epistemic time and Inferential GR are such novel concepts that I think it will take humans some time to digest the meaning and consequences. Hence, rather than discovering more theorems (ok that's also good...sure) we need to UNDERSTAND what we already have. Having been searching for something like this (overstatement!) for more than 45 years! I have the strong feeling that we are closing some gaps at the foundational level about the relation of Inference to Reality/Ontology!... The nail in the coffin will be the experiments that will falsify Einstein GR/QFT and validate Epistemic Time as the new standard. In the mean time we need to walk slowly the simple paths with very low hanging gems to guide us in the invention of those experiments..... Let's try to go back to ground stablished generally accepted views of reality and introduce TOI as a kind of ablation to the standard theory and see what changes/remains... For example, let's look at one of the obvioust ways in which time and uncertainty go hand by hand: The dispersion of the wave packet after an observation closely related to the diffusion of heat following the heat equation... notice also the kind of sign flip between physics: where more time more uncertainty and inference: where more observations (more epitime also?) more certainty!!}
+\end{quote}
+
+\subsection*{Antigravity \normalfont\small(Summary of Exchange 1 Opening Analysis)}
+
+Stepping back from theorem-chasing to walk slowly through textbook physics and use \texttt{TOI} as a controlled \emph{ablation}---turning $\nu = \tfrac{1}{2}$ and unnormalized plausibility mass $t > 0$ on and off to see what breaks and what stays intact---immediately surfaces four foundational clarifications:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Resolving the Sign Flip by Separating Three Clocks:} Passive Bayesian/TOI conditioning on a static parameter shrinks uncertainty ($\sigma \propto 1/\sqrt{N}$) \emph{and} shrinks surviving plausibility volume ($dt < 0$, moving toward the Milne apex $t = 0$, opposite to diffusive time $\tau = 1/\beta$). Unobserved forward evolution (diffusion, dispersion, cosmological expansion) expands reachable volume ($dt > 0$, $\sigma \uparrow$). Because the Lorentzian solvency cone $d\tau^2 - c_{1/2}^{-2}ds_\Info^2 \ge 0$ is quadratic in $d(\ln t)$, \emph{both} strokes are timelike, while proper epistemic arc-length $\Delta s_{\mathrm{epi}} \ge 0$ increases during both, and closed-system unitary evolution ticks on a third clock: the conserved-norm ($\delta t = 0$) Hestenes $\STA^+$ phase $\Theta_{\mathrm{clk}}$.
+  \item \textbf{Heat Equation Ablation ($\nu \to 0 \mapsto \nu = \tfrac{1}{2}$):} Replacing Shannon--Gibbs entropy $D\int\rho\ln\rho\,dx$ by $E_{1/2}[\rho] = 2D\int\rho^{3/2}\,dx$ in the exact same Wasserstein gradient flow converts the Heat Equation $\partial_t\rho = D\nabla^2\rho$ into the Porous Medium Equation $\partial_t\rho = D\nabla^2(\rho^{3/2})$, whose exact fundamental solution is the compact $\nu = \tfrac{1}{2}$ Droplet $\rho_{1/2}(x,t) = t^{-\frac{2d}{d+4}}[C - k|x|^2 t^{-\frac{4}{d+4}}]_+^2$ ($k = \frac{1}{3D(d+4)}$). Keeping $t \equiv 1$ gives a sharp horizon $r_H(t) \propto t^{2/(d+4)}$; releasing $t$ upgrades parabolic diffusion to a hyperbolic $(1,d)$ lightcone with universal speed limit $c_{1/2} = 1$.
+  \item \textbf{Wave-Packet Dispersion Ablation:} In a free Gaussian wave packet, spatial spreading is \emph{not} information loss ($\delta t = 0$), but an exact Pythagorean rotation of constant Quantum Information-Metric speed ($v_{\mathrm{amp}}^2 + v_{\mathrm{phase}}^2 \equiv \tfrac{1}{2}$) from hidden phase curvature into visible spatial width. Meanwhile, the compact $\nu = \tfrac{1}{2}$ Droplet $\psi_0 \propto [1 - (x/a)^2]_+$ breaks Galilean Schr\"odinger ($\Delta E = \infty$, superluminal tails) but fits relativistic Dirac/$\STA$ cleanly ($\Delta E < \infty$, strict lightcone $|x| \le a + ct$).
+  \item \textbf{Sign Flip in One Equation \& Experimental Compass:} Under continuous weak position monitoring, unitary dispersion ($+$) and continuous Bayesian inference ($-$) compete directly in $\dot{V}_x = \frac{2}{m}C_{xp} - 4\gamma V_x^2$. Crucially, precision $1S$--$2S$ spectroscopy and the Gisin--Polchinski no-signaling theorem rule out nonlinear modifications of closed ($\delta t = 0$) single-particle Schr\"odinger evolution; genuine experimental falsification of GR/QFT lives where $\delta t \neq 0$ (tracing across causal/Rindler horizons, black-hole cores, or open decoherence/fission).
+\end{enumerate}
+
+Three concrete next paths were proposed: (1)~testing the continuously monitored wave packet in a 1D Belavkin--Gibbs vs.\ Droplet toy simulation, (2)~mapping the two-stroke breathing cycle and a Five-Pillar TOI Ablation Dictionary, and (3)~probing the Dirac/$\STA$ vs.\ Schr\"odinger Hegerfeldt/Zitterbewegung boundary on the $\nu = \tfrac{1}{2}$ Droplet.
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 2
+% ============================================================================
+\section{Exchange 2: Paths 2, 3, and 1---Five Textbook Pillars, Hestenes vs.\ Jaynes on Zitterbewegung, and the Monitored Wave Packet}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 20, 2026, 08:07)}
+\begin{quote}
+\emph{2, 3 and 1 please and write it ALL up as another ``dialog'' to put together along the previous dialogs.... I've heard Hestenes endorsing the Zitterbewegung view of the electron (even in front of Jaynes!!) and everyone in the room was betting against it... what seems backwards is the view that the electrons are following those highly oscillatory paths!!! doesn't all the experimental evidence falsify the definite paths for the electrons (or any other quantum particle?)}
+\end{quote}
+
+\subsection*{Antigravity}
+
+We walk through your three chosen paths in your exact requested order---\textbf{Path~2} (the Two-Stroke Breathing Cycle and Five-Pillar Ablation Dictionary), \textbf{Path~3} (Hestenes vs.\ Jaynes on Zitterbewegung, what experiment actually falsifies about definite electron paths, and the exact 1D Dirac/$\STA$ vs.\ Schr\"odinger computation on the $\nu = \tfrac{1}{2}$ Droplet), and \textbf{Path~1} (the 1D continuously monitored wave-packet simulation, including a genuine \emph{Anti-Kool-Aid} discovery about grazing-horizon overshoot that demonstrates concretely why unnormalized mass $t$ cannot be dropped). Every algebraic identity below is verified to exact zero residual in SymPy, and every numerical trace is computed directly in NumPy/SciPy.
+
+% ----------------------------------------------------------------------------
+% PART I: PATH 2
+% ----------------------------------------------------------------------------
+\section{Path 2: The Two-Stroke Breathing Cycle and the Five-Pillar TOI Ablation Dictionary}
+
+\subsection{The Geometry of the Sign Flip: Two Strokes of One Breathing Cycle}
+
+Why do physics and inference appear to run in opposite directions with respect to uncertainty? Because standard textbooks study the two strokes of sequential inference in completely separate buildings:
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{The Physics Building studies the \emph{Prediction Stroke} (between observations):} Starting from an initial state at $t = 0$, no new observations arrive. In classical statistical mechanics, unobserved microscopic collisions are \emph{marginalized} (integrated out), smearing probability across reachable space ($\sigma \uparrow$, volume $t \uparrow$, $dt > 0$). In quantum mechanics, unobserved conjugate momentum rotates from phase $\Phi$ into spatial amplitude $\rho$ ($\sigma \uparrow$ at $\delta t = 0$). In cosmology, spatial $3$-volume $\sqrt{\det g}$ expands ($dt > 0$).
+  \item \textbf{The Statistics Building studies the \emph{Conditioning Stroke} (at an observation):} A fixed underlying truth $\theta_*$ does not move, while observations $y_1, \dots, y_N$ arrive one by one. Each observation \emph{slices} the joint support (conditioning is the dual of marginalization), amputating incompatible hypotheses ($\sigma \downarrow$, precision $\beta \propto N \uparrow$, surviving prior volume $t \downarrow$, $dt < 0$).
+\end{itemize}
+
+On the unnormalized Gaussian cone $(t, \mu, \sigma)$ equipped with the Poincar\'e upper half-plane Information Metric $ds_\Info^2 = (d\mu^2 + 2\,d\sigma^2)/\sigma^2$ (\href{https://github.com/zeugirdoR/droplet-lightcone}{\texttt{zeugirdoR/droplet-lightcone}}), the three clocks sit cleanly apart without any contradiction:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}lcccX@{}}
+\toprule
+\textbf{Physical / Inferential Process} & \textbf{Uncertainty $\sigma$} & \textbf{Volume $t$} & \textbf{Proper $\Delta s_{\mathrm{epi}}$} & \textbf{Mechanism} \\
+\midrule
+Passive learning ($N \uparrow$, static $\theta_*$) & $\downarrow$ ($\propto N^{-1/2}$) & $\downarrow$ ($dt < 0$) & $\uparrow$ ($> 0$) & Conditioning / KKT amputation of falsified hypotheses \\
+Heat / Brownian diffusion ($t_{\mathrm{phys}} \uparrow$) & $\uparrow$ ($\propto t^{1/2}$ or $t^{\frac{2}{d+4}}$) & $\uparrow$ ($dt > 0$) & $\uparrow$ ($> 0$) & Marginalization over unobserved bath kicks \\
+Free QM wave packet ($\delta t = 0$) & $\uparrow$ ($\propto t$) & Const ($\delta t = 0$) & Phase $\Theta_{\mathrm{clk}} \uparrow$ & Unitary phase-to-amplitude rotation ($v_{\mathrm{QIM}} = \mathrm{const}$) \\
+Cosmological Milne expansion & $\uparrow$ (horizon grows) & $\uparrow$ ($\tilde{t} = 2\sqrt{t}$) & $\uparrow$ ($> 0$) & DeWitt $3$-volume clock $\sqrt{\det g}$ (`theorem9A`) \\
+Continuous weak measurement & Equilibrium $\sigma_{\mathrm{ss}}$ & Dips on glitches & $\uparrow$ ($> 0$) & Prediction ($+\frac{2}{m}C_{xp}$) balances Conditioning ($-4\gamma V_x^2$) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Notice the unifying takeaway: \textbf{epistemic time in the sense of elapsed proper arc-length $\Delta s_{\mathrm{epi}} \ge 0$ (or phase ticks $\Delta\Theta_{\mathrm{clk}}$) increases in \emph{every} row}, while the \emph{sign} of $dt$ simply tells you whether the observer is currently inhaling ignorance ($dt > 0$, expanding reachable volume between observations) or exhaling falsified hypotheses ($dt < 0$, compressing support upon observation).
+
+\subsection{Exact Symbolic Verification of Four Textbook Pillars}
+
+Before laying out the full Five-Pillar Ablation Dictionary, we record the four exact SymPy-verified identities that anchor Pillars 1--4:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+  \item \textbf{Pillar 1 --- Exact Barenblatt Droplet Solution of TOI Diffusion ($\nu \in (0, 1)$, all $d \ge 1$):}
+  Replacing Shannon--Gibbs entropy $D\int \rho\ln\rho\,dx$ by $E_\nu[\rho] = \frac{D}{\nu}\int \rho^{1+\nu}\,dx$ in the Wasserstein gradient flow $\partial_t\rho = \nabla\cdot(\rho\nabla\frac{\delta E_\nu}{\delta\rho})$ gives the Porous Medium Equation $\partial_t\rho = D\nabla^2(\rho^{1+\nu})$. Setting $\rho = u^{1/\nu}$ inside $\{u > 0\}$ gives the exact Aronson--B\'enilan pressure PDE $\partial_t u = D(1+\nu)\bigl(\frac{1}{\nu}|\nabla u|^2 + u\nabla^2 u\bigr)$, solved with \textbf{zero residual} (verified symbolically in SymPy for general $(d,\nu)$ and directly as a polynomial in $u$ at $\nu = \tfrac{1}{2}$) by the exact TOI Droplet:
+  \begin{equation}
+    \rho_\nu(x, t) \;=\; t^{-\frac{d}{\nu d + 2}}\left[C - \frac{\nu}{2D(1+\nu)(\nu d + 2)}\,\frac{|x|^2}{t^{\frac{2}{\nu d + 2}}}\right]_+^{1/\nu}
+    \;\xrightarrow{\;\nu = 1/2\;}\;
+    t^{-\frac{2d}{d+4}}\left[C - \frac{|x|^2}{3D(d+4)\,t^{\frac{4}{d+4}}}\right]_+^2.
+    \label{eq:barenblatt-droplet}
+  \end{equation}
+  As $\nu \to 0^+$, the exponent $1/\nu \to \infty$, $r_H(t) \propto t^{\frac{1}{\nu d + 2}} \to t^{1/2}$, and $\rho_\nu$ converges to the unbounded Gaussian heat kernel $(4\pi D t)^{-d/2}\exp(-|x|^2/(4Dt))$. At $\nu = \tfrac{1}{2}$, support stays compact inside $r_H(t) \propto t^{2/(d+4)}$ ($t^{2/5}$ in 1D, $t^{2/7}$ in 3D, $t^{1/4}$ in 4D), while releasing normalization ($\delta t \neq 0$) supplies the Lorentzian speed limit $c_{1/2} = 1$.
+
+  \item \textbf{Pillar 2 --- Exact Pythagorean Quantum Information-Metric Rotation of a Free Wave Packet:}
+  For a 1D free Gaussian wave packet prepared with width $\sigma_0$ at $t = 0$, $\sigma(\tau)^2 = \sigma_0^2(1 + \tau^2)$ with $\tau := t/t_Q$ and $t_Q := 2m\sigma_0^2/\hbar$. Its exact phase is $\Phi(x,\tau) = -\tfrac{1}{2}\arctan\tau + \frac{x^2}{4\sigma_0^2}\frac{\tau}{1+\tau^2}$. Computing the full Quantum Information-Metric speed squared $v_{\mathrm{QIM}}^2 = \int \frac{(\partial_\tau \rho)^2}{\rho}\,dx + 4\operatorname{Var}_\rho(\partial_\tau \Phi)$ yields the exact SymPy-verified identity (Figure~\ref{fig:pillars}a):
+  \begin{equation}
+    \left(\frac{ds_{\mathrm{QIM}}}{d\tau}\right)^2
+    \;=\;
+    \underbrace{\frac{2\tau^2}{(1 + \tau^2)^2}}_{\text{visible spatial spreading } v_{\mathrm{amp}}^2(\tau)}
+    \;+\;
+    \underbrace{\frac{(1 - \tau^2)^2}{2(1 + \tau^2)^2}}_{\text{hidden phase curvature } v_{\mathrm{phase}}^2(\tau)}
+    \;\equiv\; \frac{1}{2}
+    \qquad \bigl(\forall\,\tau \ge 0\bigr).
+    \label{eq:qim-pythagorean}
+  \end{equation}
+  At $\tau = 0$, $100\%$ of the clock speed lies in phase; at $\tau = 1$ ($t = t_Q$, $\sigma = \sqrt{2}\,\sigma_0$), phase speed vanishes identically and $100\%$ passes through spatial spreading; for $\tau > 1$, clock speed rotates back into phase.
+
+  \item \textbf{Pillar 3 --- Exact Double-Slit Compact-Droplet Visibility Cliff ($C^{2,1}$ Extinction):}
+  In a which-path double-slit interferometer, tracing out a detector whose two path-correlated pointer states are displaced by $\Delta$ produces fringe visibility $V(\Delta) = |\langle d_1 \mid d_2 \rangle|$. For Gaussian ($\nu \to 0$) pointer states of width $\sigma_d$, $V_{\mathrm{Gibbs}}(\Delta) = \exp(-\Delta^2/(8\sigma_d^2)) > 0$ never vanishes at any finite $\Delta$. Replacing the pointer profile by the exact 1D $\nu = \tfrac{1}{2}$ Droplet amplitude $\psi_d(y) = \sqrt{\frac{15}{16a}}\,[1 - (y/a)^2]_+$ (which has $\sigma_d = a/\sqrt{7}$) and setting $s := \Delta/(2a)$ gives the exact SymPy-verified compact polynomial (Figure~\ref{fig:pillars}b):
+  \begin{equation}
+    V_{\mathrm{Drop}}(s) \;=\; \bigl[(1 - s)^3(1 + 3s + s^2)\bigr]\,\mathbf{1}_{0 \le s < 1}
+    \;=\; \bigl(1 - 5s^2 + 5s^3 - s^5\bigr)\,\mathbf{1}_{0 \le s < 1}.
+    \label{eq:double-slit-cliff}
+  \end{equation}
+  At the horizon contact separation $\Delta = 2a$ ($s = 1$), $V_{\mathrm{Drop}}(1) = V_{\mathrm{Drop}}'(1) = V_{\mathrm{Drop}}''(1) = 0$ with $V_{\mathrm{Drop}}'''(1) = -30$: fringes extinguish \emph{identically} at finite separation with a sharp $C^{2,1}$ cliff, rather than lingering as an eternal exponential tail.
+
+  \item \textbf{Pillar 4 --- Quantum Harmonic Oscillator (Zero-Temperature $\delta t = 0$ vs.\ Thermal Horizon $\delta t \neq 0$):}
+  Evaluating $\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2$ on the 1D $\nu = \tfrac{1}{2}$ Droplet amplitude $\psi_a(x) = \sqrt{\frac{15}{16a}}[1 - (x/a)^2]_+$ gives $\langle x^2 \rangle = a^2/7$, $\langle p^2 \rangle = \frac{5\hbar^2}{2a^2}$, uncertainty product $\Delta x\,\Delta p = \sqrt{\frac{5}{14}}\,\hbar \approx 0.5976\,\hbar$, and Rayleigh--Ritz minimum energy
+  \begin{equation}
+    E_{\mathrm{Drop,min}} \;=\; \min_{a > 0}\!\left(\frac{5\hbar^2}{4ma^2} + \frac{1}{14}m\omega^2 a^2\right)
+    \;=\; \sqrt{\frac{5}{14}}\,\hbar\omega \;\approx\; 0.597614\,\hbar\omega \;>\; \frac{1}{2}\hbar\omega,
+    \label{eq:ho-bound}
+  \end{equation}
+  attained at $a_* = (\frac{35}{2})^{1/4}\sqrt{\hbar/(m\omega)}$. Thus at $T = 0$ ($\delta t = 0$), the true ground state remains the exact Gaussian ($\tfrac{1}{2}\hbar\omega$): TOI does \emph{not} distort closed-system zero-temperature linear QM. Conversely, for a \emph{thermal / Rindler-horizon} oscillator bath ($\delta t \neq 0$), replacing Boltzmann--Gibbs $e^{-x}$ ($x = \hbar\omega/(k_B T)$) by the $\nu = \tfrac{1}{2}$ Droplet $[1 - x/2]_+^2$ yields $n_{\mathrm{Drop}}(x) = \frac{(2-x)^2}{x(4-x)}\mathbf{1}_{0 < x < 2}$, matching Planck's exact low-$x$ slope while extinguishing all UV modes above $x = 2$.
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=fig1a,
+  width=0.43\linewidth,
+  height=4.7cm,
+  xlabel={Dimensionless dispersion time $\tau = t / t_Q$},
+  ylabel={QIM speed squared $(ds/d\tau)^2$},
+  xmin=0, xmax=4.0,
+  ymin=0, ymax=0.66,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Free Wave-Packet QIM Split}
+]
+  \addplot[ink, dashed, thick, domain=0:4, samples=40] {0.5};
+  \addlegendentry{Total $v_{\mathrm{QIM}}^2 \equiv \tfrac{1}{2}$}
+  \addplot[accent, very thick, domain=0:4, samples=120] {2*x^2 / (1 + x^2)^2};
+  \addlegendentry{Spatial $v_{\mathrm{amp}}^2(\tau)$}
+  \addplot[crimson, thick, dashdotted, domain=0:4, samples=120] {(1 - x^2)^2 / (2*(1 + x^2)^2)};
+  \addlegendentry{Phase $v_{\mathrm{phase}}^2(\tau)$}
+  \addplot[gray, dotted, thick, forget plot] coordinates {(1.0, 0.0) (1.0, 0.5)};
+  \node[anchor=south west, font=\scriptsize, color=ink] at (axis cs:1.05, 0.03) {$\tau = 1$ ($v_{\mathrm{phase}}=0$)};
+\end{axis}
+\begin{axis}[
+  at={(fig1a.east)}, anchor=west, xshift=1.65cm,
+  width=0.43\linewidth,
+  height=4.7cm,
+  xlabel={Normalized meter separation $s = \Delta / (2a)$},
+  ylabel={Visibility $V = |\langle d_1 \mid d_2\rangle|$},
+  xmin=0, xmax=1.45,
+  ymin=0, ymax=1.08,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Double-Slit Visibility: Gibbs vs.\ Droplet}
+]
+  % Matched variance: sigma_d = a / sqrt(7), so Delta^2 / (8 sigma_d^2) = (4 a^2 s^2) / (8 a^2 / 7) = 3.5 s^2
+  \addplot[crimson, very thick, dashed, domain=0:1.45, samples=100] {exp(-3.5*x^2)};
+  \addlegendentry{Gaussian ($\sigma_d = a/\sqrt{7}$): $e^{-7s^2/2}$}
+  \addplot[accent, very thick, domain=0:1.0, samples=100] {(1 - x)^3 * (1 + 3*x + x^2)};
+  \addlegendentry{Droplet ($\nu=\tfrac{1}{2}$): $(1-s)^3(1+3s+s^2)_+$}
+  \addplot[accent, very thick, forget plot] coordinates {(1.0, 0.0) (1.45, 0.0)};
+  \addplot[ink, dotted, thick, forget plot] coordinates {(1.0, 0.0) (1.0, 1.05)};
+  \node[anchor=south west, align=left, font=\scriptsize, color=ink] at (axis cs:1.03, 0.14) {$C^{2,1}$ cliff\\($V \equiv 0$)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Low-Hanging Gems from Pillars 2 and 3.} \textbf{(a)}~Exact Pythagorean decomposition~\eqref{eq:qim-pythagorean} of a free Gaussian wave packet's constant Quantum Information-Metric speed ($v_{\mathrm{QIM}}^2 \equiv \tfrac{1}{2}$) into visible spatial spreading and hidden phase curvature. \textbf{(b)}~Variance-matched double-slit meter visibility: an exponential Gaussian tail $e^{-7s^2/2}$ lingers forever, whereas a $\nu = \tfrac{1}{2}$ compact Droplet hits exact zero at $s = 1$ ($\Delta = 2a$).}
+\label{fig:pillars}
+\end{figure}
+
+\subsection{The Five-Pillar TOI Ablation Dictionary}
+
+Putting all five textbook pillars side-by-side makes the boundary between \emph{what survives intact} and \emph{what genuinely changes} impossible to miss (Table~\ref{tab:five-pillars}):
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{\textbf{Five-Pillar TOI Ablation Dictionary:} Turning on $\nu = \tfrac{1}{2}$ and unnormalized $t > 0$ against established physics.}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Textbook Pillar} & \textbf{Standard Theory ($\nu \to 0,\; t \equiv 1$)} & \textbf{TOI Ablation ($\nu = \tfrac{1}{2},\; t > 0$)} & \textbf{What Remains Intact} & \textbf{Experimental Verdict} \\
+\midrule
+\textbf{1.\ Heat Equation} &
+$\partial_t\rho = D\nabla^2\rho$; Gaussian $e^{-x^2/(4Dt)}$; $r \propto t^{1/2}$; $c_0 = \infty$. &
+Step A ($\nu=\tfrac{1}{2}$): $\partial_t\rho = D\nabla^2(\rho^{3/2})$, Barenblatt Droplet, $r_H \propto t^{\frac{2}{d+4}}$. Step B ($t>0$): $(1,d)$ cone $c_{1/2}=1$. &
+Mass conservation, local diffusive scaling at small surprise, positive entropy production. &
+Classical media already have finite collision speeds; teaches cleanly that $\nu=\tfrac{1}{2}$ makes horizons while $t>0$ makes lightcones. \\
+\addlinespace[3pt]
+\textbf{2.\ Free Wave Packet} &
+$i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\nabla^2\psi$; $\sigma^2 = \sigma_0^2(1+\tau^2)$; $v_{\mathrm{QIM}}^2 \equiv \tfrac{1}{2}$; superluminal tails. &
+$\nu = \tfrac{1}{2}$ Droplet $\psi_0 \propto [1-(x/a)^2]_+$ has $\Delta E_{\mathrm{Schr}} = \infty$, but finite $\Delta E_{\mathrm{Dirac}} < \infty$ and exact lightcone $|x| \le a + ct$. &
+Closed-system unitary phase clock ($\delta t = 0$) and linearity of free QM/Dirac. &
+\textbf{Do NOT falsify here:} nonlinear free Schr\"odinger violates no-signaling and $10^{-15}$ H $1S$--$2S$ spectroscopy. \\
+\addlinespace[3pt]
+\textbf{3.\ Double Slit} &
+$|\psi_1+\psi_2|^2$ ($\delta t = 0$); Gaussian which-path meter gives smooth tail $V = e^{-7s^2/2} > 0$. &
+$H^1(X_H) \neq 0$ holonomy around amputated barrier; compact Droplet meter hits exact $V \equiv 0$ at $s = 1$ ($C^{2,1}$ cliff). &
+Full interference when unmonitored ($\delta t = 0$); Englert duality $V^2 + D^2 \le 1$. &
+Compact lab meters are standard QM; falsification requires \emph{gravitational/spacetime} self-fission (BMV) once off-diagonal $\rho_{LR}$ is derived. \\
+\addlinespace[3pt]
+\textbf{4.\ Harmonic Oscillator} &
+Ground state $\tfrac{1}{2}\hbar\omega$ (Gaussian); thermal bath $n_{\mathrm{Gibbs}} = (e^x - 1)^{-1}$ has infinite UV tail. &
+$T = 0$: Gaussian still beats Droplet ($\tfrac{1}{2} < \sqrt{5/14}$). Thermal/Rindler ($\delta t \neq 0$): $n_{\mathrm{Drop}}$ cuts off identically at $x = 2$. &
+Exact $T = 0$ spectrum $\hbar\omega(n+\tfrac{1}{2})$ and low-frequency Rayleigh--Jeans / Wien slope. &
+\textbf{Prime target (via Rindler bath):} $x = 2$ hard cutoff in vacuum Unruh radiation (\texttt{v4.1} proposal). \\
+\addlinespace[3pt]
+\textbf{5.\ Free-Falling Elevator} &
+Inertial $a = 0 \implies T = 0$; accelerating $a > 0 \implies$ redshift + unbroken KMS bath $e^{-x}$ forever; BH $r = 0$ singularity. &
+Local Frenet--Serret $I_{\mathrm{FS}} = \kappa_1^2 - \kappa_2^2$ truncates Unruh at $x = 2$; BH core saturates smoothly with cold $\mathbb{Q}(\sqrt{21})$ remnant. &
+Equivalence Principle, weak-field redshift, Einstein--Hilbert GR at $O(r_H^2)$, circular ring $T_{\mathrm{loc}} = 0$. &
+\textbf{Prime falsification targets:} collinear $E_z \parallel B_z$ wakefield $x = 2$ cliff (\texttt{v4.1}), regular-core GW echoes, PBH cold cutoff. \\
+\bottomrule
+\end{tabularx}
+\label{tab:five-pillars}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% PART II: PATH 3 + HESTENES VS JAYNES ON ZITTERBEWEGUNG
+% ----------------------------------------------------------------------------
+\section{Path 3: Hestenes vs.\ Jaynes on Zitterbewegung, Definite Electron Paths, and the \texorpdfstring{$\nu = \tfrac{1}{2}$}{nu = 1/2} Dirac Horizon}
+
+\subsection{Does Experimental Evidence Falsify Definite Paths for the Electron?}
+
+Your instinct in that room---that picturing an electron literally flying around on a tiny classical corkscrew feels \emph{backwards}---is backed up by both precision experiment and quantum theory. To state it with surgical accuracy (avoiding pop-physics overstatements), we must split ``definite paths'' into two sharply different claims:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{What Experiment Has Conclusively Falsified (100\% Dead): Local, Classical Point-Particle Trajectories (Including a Literal Classical Helical Charge Ring).}
+  Four independent pillars of experimental physics rule out a tiny localized electron carrying pre-existing local properties along a definite classical spacetime curve $z(\tau)$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Single-electron double-slit diffraction} (J\"onsson 1961; Tonomura \emph{et al.}\ 1989; Bach \emph{et al.}\ 2013): Electrons are fired one at a time (average spacing meters apart) and register as localized dots, yet accumulate interference fringes that vanish if either slit is closed. A purely local point charge corkscrewing through Slit~1 has no causal access to whether Slit~2 is open.
+    \item \textbf{Toroidal Aharonov--Bohm interferometry} (Tonomura \emph{et al.}\ 1986): Electrons passing strictly through a shielded region where $\mathbf{E} = \mathbf{B} = 0$ everywhere along both paths experience a measurable fringe shift proportional to the enclosed magnetic flux $\oint \mathbf{A}\cdot d\mathbf{l}$---impossible for any purely local force acting along one classical path.
+    \item \textbf{Loophole-free Bell--CHSH and Kochen--Specker tests} (Aspect 1982; Hensen, Giustina, Shalm \emph{et al.}\ 2015): No local hidden-variable trajectory model assigning definite local positions/spins to separated entangled particles can reproduce observed quantum correlations.
+    \item \textbf{High-energy $e^+e^-$ / Bhabha scattering ($< 10^{-18}\text{ m}$) and ACME/JILA EDM bounds vs.\ the Compton radius ($1.93 \times 10^{-13}\text{ m}$):} This is a particularly lethal objection to a literal classical zitterbewegung ring. Hestenes's helical path has radius $r_Z = \lambda_C/2 = \hbar/(2mc) \approx 1.93 \times 10^{-13}\text{ m}$---more than \textbf{$200\times$ larger than a proton}! Yet LEP/LHC scattering probes see a pointlike electron coupling down to $< 10^{-18}\text{ m}$ ($400{,}000\times$ smaller than $r_Z$), while Penning-trap $g - 2$ measurements match second-quantized QED to $12$ significant figures and electron EDM bounds sit below $4.1 \times 10^{-30}\,e\cdot\text{cm}$. Whatever the Compton scale $\lambda_C$ is, it is \emph{not} a rigid classical loop of charge.
+  \end{itemize}
+
+  \item \textbf{The One Logical Loophole (Non-Local Pilot Waves)---and Why It Still Rejects Hestenes's 3D Corkscrew:}
+  Strictly speaking, \emph{non-local} trajectories guided by a wave function on $3N$-dimensional configuration space (de Broglie--Bohm mechanics) are not logically falsified by double-slit, Aharonov--Bohm, or Bell experiments, precisely because the guiding wave $\Psi(x_1,\dots,x_N,t)$ passes through both slits and acts non-locally across entangled particles. Notice, however, that even in Bohmian mechanics the \emph{field $\Psi$} is doing all the real dynamical work---and a single-particle 3D helical curve $z(\tau) \subset \mathbb{R}^{1,3}$ cannot even represent two-electron Pauli antisymmetry or Bell entanglement!
+\end{enumerate}
+
+\subsection{Separating Hestenes the Geometer from Hestenes the Trajectory Modeler (and Why Jaynes's Room Bet Against Him)}
+
+It is completely understandable why everyone in the room with E.\ T.\ Jaynes pushed back on Hestenes's zitterbewegung talk: Hestenes often slid seamlessly between a \textbf{rock-solid algebraic theorem} and a \textbf{speculative classical-path ontology}:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{What Hestenes got 100\% RIGHT (the Geometry):} In Space-Time Algebra $\STA = \mathcal{C}\ell(1,3)$, the Dirac spinor $\Psi = \sqrt{\rho}\,e^{I\beta/2}R \in \STA^+$ satisfies the real geometric equation $\nabla\Psi I\sigma_3 = m\Psi\gamma_0$ with zero formal $\sqrt{-1}$. In a rest-frame plane wave, the rotor ticks strictly at the Compton frequency:
+  \[
+    R(t) \;=\; \exp\!\left(-I\sigma_3\,\frac{mc^2}{\hbar}\,t\right), \qquad \omega_Z \;=\; \frac{2mc^2}{\hbar} \;\approx\; 1.55 \times 10^{21}\;\mathrm{rad/s}.
+  \]
+  That internal bivector phase clock is literally the conserved-norm ``dark-room clock'' $\Theta_{\mathrm{clk}}$ we certified in \repolink{lean/ClockSynchronization.lean}{lean/ClockSynchronization.lean}!
+  \item \textbf{What Hestenes got BACKWARDS (the Classical Path):} Taking the Dirac Heisenberg velocity operator $\hat{\mathbf{v}} = c\hat{\boldsymbol{\alpha}}$ (whose eigenvalues are $\pm c$) and trying to reify the rotor phase into a literal lightlike helical worldline $z(\tau)$ of radius $\lambda_C/2$---even trying to derive electron diffraction from classical ``clock-phase resonance'' along a single bead's path. That inverts reality: it treats the \emph{oscillating interference of the field} as if it were the \emph{mechanical orbit of a point bead}.
+  \item \textbf{Where Jaynes stood (and where TOI finishes Jaynes's argument):} Jaynes famously argued that quantum amplitudes encode \emph{states of knowledge} (epistemic probability), not rigid classical point mechanics (though Jaynes himself was also skeptical of Copenhagen and explored neoclassical self-field electrodynamics). In TOI, the resolution is completely clean: \textbf{there is no classical point electron flying in a corkscrew.} The primary object is the \emph{unnormalized $\STA^+$ Droplet amplitude field} $\Psi(x) = \sqrt{t\,p(x)}\,e^{I\Phi(x)}R(x)$ supported on $X_H$. Its internal rotor $R$ provides the rest-frame clock without tracing a classical 3D hoop—and as we now compute explicitly, Zitterbewegung appears \emph{precisely} as the Hegerfeldt boundary cost of squeezing a compact Droplet horizon toward the Compton length $\lambda_C = \hbar/(mc)$!
+\end{itemize}
+
+\subsection{Exact 1D Dirac/\texorpdfstring{$\STA$}{STA} vs.\ Schr\"odinger Computation on the \texorpdfstring{$\nu = \tfrac{1}{2}$}{nu = 1/2} Droplet}
+
+Take our 1D self-dual $\nu = \tfrac{1}{2}$ Droplet amplitude $\psi_0(x) = \sqrt{\frac{15}{16a}}\,[1 - (x/a)^2]_+$ and place it in the upper (rest positive-spinor) slot of a 1D Dirac / Hestenes $\STA$ spinor $\Psi(x, 0) = (\psi_0(x), 0)^\top$ governed by
+\[
+  i\hbar\partial_t \Psi \;=\; \hat{H}_D \Psi \;=\; \bigl(-i\hbar c\,\sigma_x \partial_x + mc^2 \sigma_z\bigr)\Psi,
+  \qquad E(p) \;=\; \sqrt{c^2 p^2 + m^2 c^4}.
+\]
+Because $\psi_0(x)$ is continuous with a $C^0$ kink at $|x| = a$, its Fourier density decays algebraically as $|\tilde{\psi}_0(k)|^2 = \frac{15}{2\pi}\bigl(\frac{\sin k - k\cos k}{k^3}\bigr)^2 \sim k^{-6}$ ($k := pa/\hbar$). Three sharp quantitative contrasts follow immediately:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Finite Dirac Energy Variance vs.\ Infinite Schr\"odinger Variance:}
+  Because $\langle \hat{H}_D \rangle = mc^2$ and $\langle \hat{H}_D^2 \rangle = c^2\langle \hat{p}^2 \rangle + m^2 c^4$ with $\langle \hat{p}^2 \rangle = \frac{5\hbar^2}{2a^2}$, the exact Dirac energy variance is finite for \emph{every} $a > 0$:
+  \begin{equation}
+    \frac{\Delta E_{\mathrm{Dirac}}}{mc^2} \;=\; \sqrt{\frac{5}{2}}\,\frac{\lambda_C}{a}
+    \qquad \text{vs.} \qquad
+    \Delta E_{\mathrm{Schr}} \;=\; \frac{1}{2m}\sqrt{\langle \hat{p}^4 \rangle - \langle \hat{p}^2 \rangle^2} \;=\; \infty.
+    \label{eq:dirac-vs-schr-dE}
+  \end{equation}
+  Indeed, $\psi(x) \propto [1 - (x/a)^2]_+^{1/(2\nu)}$ belongs to the Dirac energy space $H^1(\mathbb{R})$ iff $\frac{1}{\nu} - 2 > -1 \iff \mathbf{0 < \nu < 1}$ (with $\nu = \tfrac{1}{2}$ sitting exactly at the Lipschitz $C^{0,1}$ threshold), whereas Schr\"odinger's $H^2(\mathbb{R})$ requires $\nu < \tfrac{1}{3}$, excluding $\nu = \tfrac{1}{2}$!
+  \item \textbf{Exact Lightcone Confinement vs.\ $31.20\%$ Superluminal Leakage (Figure~\ref{fig:dirac-lc}):}
+  Evolving the exact same initial Droplet ($a = 1.0\,\lambda_C$, $\hbar = c = m = 1$) to $T = 2.0$ on an $N = 4096$ spectral grid ($L = 16$) puts the causal lightcone edge at $|x| = a + cT = 3.0$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Galilean Schr\"odinger:} Probability outside $|x| > 3.0$ is $\mathbf{0.31195}$ (\textbf{$31.20\%$ superluminal leakage!}).
+    \item \textbf{Relativistic Dirac / Hestenes $\STA$:} Probability outside $|x| > 3.0$ is $\mathbf{4.23 \times 10^{-14}}$ (\textbf{exact machine-precision zero!}).
+  \end{itemize}
+  \item \textbf{The Hegerfeldt Price of Compactness = Zitterbewegung:}
+  Why can Dirac keep the Droplet strictly inside $|x| \le a + ct$ when Hegerfeldt's theorem forbids any purely positive-energy state from remaining compact? Because any compact spinor necessarily carries a nonzero negative-energy (antiparticle) weight
+  \begin{equation}
+    f_-(a/\lambda_C) \;=\; \int_{-\infty}^{\infty} \frac{E(p) - mc^2}{2 E(p)}\,|\tilde{\psi}_0(p)|^2\,dp
+    \;\underset{a \gg \lambda_C}{\sim}\; \frac{\langle \hat{p}^2 \rangle}{4m^2 c^2} \;=\; \frac{5}{8}\left(\frac{\lambda_C}{a}\right)^{\!2}.
+    \label{eq:hegerfeldt-fminus}
+  \end{equation}
+  Table~\ref{tab:dirac-zb} reports exact quadrature values across three decades of $a/\lambda_C$. When a boosted state is projected onto \emph{purely positive energy}, its expectation velocity $\langle v \rangle(t)$ is strictly constant ($\mathrm{std} = 5 \times 10^{-17}$, zero Zitterbewegung!)---but its compact horizon dissolves into infinite $\sim e^{-|x|/\lambda_C}$ exponential tails. Conversely, preserving the sharp $\nu = \tfrac{1}{2}$ Droplet horizon excites the negative-energy band right at the horizon kink, producing Zitterbewegung interference oscillations without any classical helical particle trajectory!
+\end{enumerate}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{\textbf{Exact Hegerfeldt Negative-Energy Weight $f_-(a/\lambda_C)$ and Finite Dirac Energy Spread of the 1D $\nu = \tfrac{1}{2}$ Droplet.} At macroscopic/atomic widths ($a \gg \lambda_C$), $f_-$ follows the exact asymptotic law $\frac{5}{8}(\lambda_C/a)^2$ and vanishes quadratically; squeezing below the Compton horizon ($a \lesssim \lambda_C$) drives $f_- \to 50\%$ (pair-creation wall).}
+\vspace{3pt}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+\textbf{$a/\lambda_C$} & \textbf{Exact $f_-$} & \textbf{Asymp.\ $\frac{5}{8}(\lambda_C/a)^2$} & \textbf{$\Delta E_{\mathrm{Dirac}}/(mc^2)$} & \textbf{Physical Regime} \\
+\midrule
+$50.00$ & $2.436 \times 10^{-4}$ & $2.500 \times 10^{-4}$ & $0.03162$ & Atomic / macroscopic (negligible ZB) \\
+$10.00$ & $5.461 \times 10^{-3}$ & $6.250 \times 10^{-3}$ & $0.15811$ & Weak horizon-kink ZB ripple \\
+$5.00$  & $1.884 \times 10^{-2}$ & $2.500 \times 10^{-2}$ & $0.31623$ & Mild relativistic boundary mixing \\
+$2.00$  & $7.403 \times 10^{-2}$ & $1.563 \times 10^{-1}$ & $0.79057$ & Onset of strong ZB interference \\
+$1.00$  & $1.531 \times 10^{-1}$ & ---                    & $1.58114$ & Compton horizon ($15.3\%$ antiparticle) \\
+$0.50$  & $2.460 \times 10^{-1}$ & ---                    & $3.16228$ & Deep ZB / pair-creation threshold \\
+$0.10$  & $4.077 \times 10^{-1}$ & ---                    & $15.8114$ & Ultra-relativistic ($40.8\%$ antiparticle) \\
+$0.05$  & $4.447 \times 10^{-1}$ & ---                    & $31.6228$ & Approaching $50\%$ pair-plasma limit \\
+\bottomrule
+\end{tabular}
+\label{tab:dirac-zb}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\linewidth,
+  height=5.2cm,
+  xlabel={Position $x / \lambda_C$},
+  ylabel={Probability density $\rho(x, T)$},
+  xmin=-6.0, xmax=6.0,
+  ymin=-0.02, ymax=0.98,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={Exact $T = 2.0$ Evolution of the $\nu = \tfrac{1}{2}$ Droplet ($a = 1.0\,\lambda_C$): Schr\"odinger vs.\ Dirac/$\STA$}
+]
+  \addplot[gray!75, dotted, thick] coordinates {
+    (-6.000,0.0000) (-5.800,0.0000) (-5.600,0.0000) (-5.400,0.0000) (-5.200,0.0000) (-5.000,0.0000) (-4.800,0.0000) (-4.600,0.0000) (-4.400,0.0000) (-4.200,0.0000) (-4.000,0.0000) (-3.800,0.0000) (-3.600,0.0000) (-3.400,0.0000) (-3.200,0.0000) (-3.000,0.0000) (-2.800,0.0000) (-2.600,0.0000) (-2.400,0.0000) (-2.200,0.0000) (-2.000,0.0000) (-1.800,0.0000) (-1.600,0.0000) (-1.400,0.0000) (-1.200,0.0000) (-1.000,0.0000) (-0.800,0.1215) (-0.600,0.3840) (-0.400,0.6615) (-0.200,0.8640) (0.000,0.9375) (0.200,0.8640) (0.400,0.6615) (0.600,0.3840) (0.800,0.1215) (1.000,0.0000) (1.200,0.0000) (1.400,0.0000) (1.600,0.0000) (1.800,0.0000) (2.000,0.0000) (2.200,0.0000) (2.400,0.0000) (2.600,0.0000) (2.800,0.0000) (3.000,0.0000) (3.200,0.0000) (3.400,0.0000) (3.600,0.0000) (3.800,0.0000) (4.000,0.0000) (4.200,0.0000) (4.400,0.0000) (4.600,0.0000) (4.800,0.0000) (5.000,0.0000) (5.200,0.0000) (5.400,0.0000) (5.600,0.0000) (5.800,0.0000) (6.000,0.0000)
+  };
+  \addlegendentry{Initial $\nu = \tfrac{1}{2}$ Droplet ($T = 0$)}
+
+  \addplot[crimson, very thick, dashed] coordinates {
+    (-6.000,0.0164) (-5.800,0.0178) (-5.600,0.0222) (-5.400,0.0246) (-5.200,0.0290) (-5.000,0.0326) (-4.800,0.0370) (-4.600,0.0418) (-4.400,0.0459) (-4.200,0.0518) (-4.000,0.0556) (-3.800,0.0624) (-3.600,0.0658) (-3.400,0.0733) (-3.200,0.0764) (-3.000,0.0843) (-2.800,0.0869) (-2.600,0.0948) (-2.400,0.0971) (-2.200,0.1045) (-2.000,0.1065) (-1.800,0.1130) (-1.600,0.1151) (-1.400,0.1200) (-1.200,0.1222) (-1.000,0.1251) (-0.800,0.1274) (-0.600,0.1284) (-0.400,0.1305) (-0.200,0.1300) (0.000,0.1315) (0.200,0.1300) (0.400,0.1305) (0.600,0.1284) (0.800,0.1274) (1.000,0.1251) (1.200,0.1222) (1.400,0.1200) (1.600,0.1151) (1.800,0.1130) (2.000,0.1065) (2.200,0.1045) (2.400,0.0971) (2.600,0.0948) (2.800,0.0869) (3.000,0.0843) (3.200,0.0764) (3.400,0.0733) (3.600,0.0658) (3.800,0.0624) (4.000,0.0556) (4.200,0.0518) (4.400,0.0459) (4.600,0.0418) (4.800,0.0370) (5.000,0.0326) (5.200,0.0290) (5.400,0.0246) (5.600,0.0222) (5.800,0.0178) (6.000,0.0164)
+  };
+  \addlegendentry{Schr\"odinger ($31.20\%$ outside lightcone!)}
+
+  \addplot[accent, very thick] coordinates {
+    (-6.000,0.0000) (-5.800,0.0000) (-5.600,0.0000) (-5.400,0.0000) (-5.200,0.0000) (-5.000,0.0000) (-4.800,0.0000) (-4.600,0.0000) (-4.400,0.0000) (-4.200,0.0000) (-4.000,0.0000) (-3.800,0.0000) (-3.600,0.0000) (-3.400,0.0000) (-3.200,0.0000) (-3.000,0.0000) (-2.800,0.0496) (-2.600,0.1275) (-2.400,0.1775) (-2.200,0.1861) (-2.000,0.1631) (-1.800,0.1285) (-1.600,0.1057) (-1.400,0.1182) (-1.200,0.1870) (-1.000,0.3305) (-0.800,0.2655) (-0.600,0.2220) (-0.400,0.1944) (-0.200,0.1791) (0.000,0.1742) (0.200,0.1791) (0.400,0.1944) (0.600,0.2220) (0.800,0.2655) (1.000,0.3305) (1.200,0.1870) (1.400,0.1182) (1.600,0.1057) (1.800,0.1285) (2.000,0.1631) (2.200,0.1861) (2.400,0.1775) (2.600,0.1275) (2.800,0.0496) (3.000,0.0000) (3.200,0.0000) (3.400,0.0000) (3.600,0.0000) (3.800,0.0000) (4.000,0.0000) (4.200,0.0000) (4.400,0.0000) (4.600,0.0000) (4.800,0.0000) (5.000,0.0000) (5.200,0.0000) (5.400,0.0000) (5.600,0.0000) (5.800,0.0000) (6.000,0.0000)
+  };
+  \addlegendentry{Dirac / $\STA$ ($4.2 \times 10^{-14}$ outside!)}
+
+  \addplot[ink, dotted, thick, forget plot] coordinates {(-3.0, -0.02) (-3.0, 0.98)};
+  \addplot[ink, dotted, thick, forget plot] coordinates {(3.0, -0.02) (3.0, 0.98)};
+  \node[anchor=south west, align=left, font=\scriptsize, color=ink] at (axis cs:3.12, 0.28) {Lightcone\\$|x| = a + cT = 3$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Why the $\nu = \tfrac{1}{2}$ Droplet Belongs to Relativistic Dirac/$\STA$, Not Galilean Schr\"odinger.} Starting from the exact compact Droplet $\rho_0(x) = \frac{15}{16}[1 - x^2]_+^2$ at $T = 0$, Galilean Schr\"odinger leaks $31.20\%$ of the probability superluminally outside $|x| = a + cT = 3.0$, whereas the 1D Dirac / Hestenes $\STA$ equation confines the entire wave packet strictly inside the causal lightcone (outside mass $4.23 \times 10^{-14}$), with internal Zitterbewegung standing crests riding strictly behind $|x| = 3$.}
+\label{fig:dirac-lc}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+% PART III: PATH 1
+% ----------------------------------------------------------------------------
+\section{Path 1: The Continuously Monitored Wave Packet---Three-Way Ablation and the Grazing-Horizon Discovery}
+
+\subsection{The Sign Flip Inside One Differential Equation}
+
+Now let both strokes of the breathing cycle run simultaneously on a single 1D quantum particle ($m = 1$, $\hbar = 1$): free unitary dispersion alternates every $\Delta t = 0.05$ with a weak continuous position measurement of strength $\gamma = 0.5$ (per-step measurement width $\sigma_m = (4\gamma\Delta t)^{-1/2} = \sqrt{10} \approx 3.1623$).
+
+In standard Belavkin--Di\'osi quantum filtering ($\nu \to 0$, normalized $t \equiv 1$ at every step), the Gaussian conditional moments $(V_x, C_{xp}, V_p)$ obey the exact coupled Riccati ODE:
+\begin{equation}
+\begin{gathered}
+  \dot{V}_x \;=\; \underbrace{+\,\frac{2}{m}C_{xp}}_{\text{unitary dispersion }(+\text{ uncertainty})} \;-\; \underbrace{4\gamma\,V_x^2}_{\text{continuous observation }(-\text{ uncertainty})}, \\[3pt]
+  \dot{C}_{xp} \;=\; \frac{V_p}{m} - 4\gamma V_x C_{xp},
+  \qquad\qquad
+  \dot{V}_p \;=\; \hbar^2\gamma - 4\gamma C_{xp}^2.
+\end{gathered}
+  \label{eq:belavkin-riccati}
+\end{equation}
+SymPy verifies the unique stationary equilibrium:
+\[
+  V_x^{\mathrm{ss}} \;=\; \sqrt{\frac{\hbar}{4m\gamma}}, \qquad
+  C_{xp}^{\mathrm{ss}} \;=\; \frac{\hbar}{2}, \qquad
+  V_p^{\mathrm{ss}} \;=\; \hbar\sqrt{m\hbar\gamma}, \qquad
+  V_x^{\mathrm{ss}} V_p^{\mathrm{ss}} - (C_{xp}^{\mathrm{ss}})^2 \;\equiv\; \frac{\hbar^2}{4},
+\]
+giving exact pure-state Heisenberg saturation at width $\sigma_{\mathrm{ss}} = (\frac{\hbar}{4m\gamma})^{1/4} = 0.840896$ (for $m = \hbar = 1, \gamma = 0.5$).
+
+\subsection{Three-Way Ablation Toy: Why \texorpdfstring{$\nu = \tfrac{1}{2}$}{nu = 1/2} \emph{Without} Unnormalized Mass \texorpdfstring{$t$}{t} Fails!}
+
+To ablate the measurement operator cleanly with zero arbitrary curvature parameters, we match the $\nu = \tfrac{1}{2}$ Droplet likelihood $|K_{\mathrm{Drop}}(x; y_k)|^2 = \bigl[1 - \frac{(x - y_k)^2}{4\sigma_m^2}\bigr]_+^2$ to the exact second-order curvature of the Gaussian Kraus likelihood $|K_{\mathrm{Gibbs}}(x; y_k)|^2 = \exp\bigl(-\frac{(x-y_k)^2}{2\sigma_m^2}\bigr) = 1 - \frac{(x-y_k)^2}{2\sigma_m^2} + O(\Delta x^4)$, giving the compact amplitude operator
+\[
+  K_{\mathrm{Drop}}(x; y_k) \;=\; \left[1 - \frac{(x - y_k)^2}{4\sigma_m^2}\right]_+, \qquad \text{horizon half-width } 2\sigma_m = 6.3246.
+\]
+We run an $N_x = 1024$ split-step FFT simulation over $160$ ticks ($T = 8.0$, initialized wide at $\sigma_0 = 1.8$ so it shrinks down to $\sigma_{\mathrm{ss}}$) comparing \textbf{three} updaters on the exact same measurement stream, with two injected detector glitches: a \emph{grazing} $+8\sigma_{\mathrm{ss}}$ glitch ($+6.73$, landing just outside $2\sigma_m = 6.32$) at $t = 3.00$ (step~$60$) and an \emph{extreme} $+20\sigma_{\mathrm{ss}}$ glitch at $t = 5.50$ (step~$110$):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Standard Belavkin--Gibbs ($\nu \to 0$, $t \equiv 1$):} Multiply by $K_{\mathrm{Gibbs}}$ and renormalize every step.
+  \item \textbf{Naive Pointwise Droplet ($\nu = \tfrac{1}{2}$, premature normalization):} Multiply by $K_{\mathrm{Drop}}$ and renormalize whenever the overlap exceeds $10^{-6}$, ignoring how much plausibility mass was lost.
+  \item \textbf{Unnormalized Solvency-Gated Droplet ($\nu = \tfrac{1}{2}$, mass $t_k$ retained):} Inspect the surviving step mass $t_{\mathrm{step}} = \|K_{\mathrm{Drop}}\psi\|^2$ \emph{before} normalizing; accept the update only while the bulk remains solvent ($t_{\mathrm{step}} \ge 0.15$), otherwise assign zero weight ($w_k = 0$) and drain one notch of the unnormalized fuel tank $t_k \leftarrow 0.32\,t_{k-1}$ (refilling $t_k \leftarrow \min(1, 0.85\,t_{k-1} + 0.25)$ on solvent ticks).
+\end{enumerate}
+
+\statusbox[warnbg]{\textbf{Honest Anti-Kool-Aid Discovery from Actually Running the Toy (Grazing-Horizon Overshoot):}
+Look at the $+8\sigma_{\mathrm{ss}}$ ($y = 6.73$) row of Table~\ref{tab:glitch-shootout} and the $t = 3.00$ spike in Figure~\ref{fig:monitored}: \textbf{Naive Pointwise Droplet jumps by $+1.5290$ in a single step---$3.44\times$ \emph{worse} than Belavkin--Gibbs ($+0.4443$), and $2.26\times$ worse in the live trajectory ($1.8887$ vs.\ $0.8344$)!} Why? Because at $y = 6.73$, the measurement horizon $[0.41, 13.05]$ amputates the entire central peak of $\psi$ at $x = 0$ while barely grazing $1.27\%$ of its right tail! Prematurely normalizing that $1.27\%$ sliver catapults the wave packet sideways. Only when we \textbf{retain the unnormalized surviving mass $t_{\mathrm{step}} = 0.0127$} (detecting a $98.7\%$ plausibility wipeout in a single weak tick!) does the filter hold at exact $0.0000$ jump and cut overall post-glitch RMS error by \textbf{$17.4\times$} ($0.4274 \to 0.0246$). \textbf{In TOI, $\nu = \tfrac{1}{2}$ compact support and unnormalized mass $t$ are inseparable: turning on clipping without mass solvency can actually perform worse than Gibbs!}}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{\textbf{Single-Step Glitch Shootout from Exact Equilibrium ($\sigma_{\mathrm{ss}} = 0.8409$, $\sigma_m = 3.1623$, $2\sigma_m = 6.3246$).} Gibbs jumps linearly forever ($c_0 = \infty$); Naive Droplet overshoots badly in the $8\sigma_{\mathrm{ss}}$ grazing band; Solvency-Gated Droplet detects the mass collapse ($t_{\mathrm{step}} = 0.0127$) and yields exact zero contamination.}
+\vspace{3pt}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+\textbf{Glitch $y_g/\sigma_{\mathrm{ss}}$} & \textbf{$y_g$} & \textbf{Gibbs $\Delta\mu$} & \textbf{Mass $t_{\mathrm{step}}$} & \textbf{Naive Droplet $\Delta\mu$} & \textbf{Solvency-Gated $\Delta\mu$} \\
+\midrule
+$1\sigma_{\mathrm{ss}}$  & $0.84$  & $+0.0555$ & $9.324 \times 10^{-1}$ & $+0.0593$ & $+0.0593$ \\
+$2\sigma_{\mathrm{ss}}$  & $1.68$  & $+0.1111$ & $8.367 \times 10^{-1}$ & $+0.1245$ & $+0.1245$ \\
+$4\sigma_{\mathrm{ss}}$  & $3.36$  & $+0.2221$ & $5.099 \times 10^{-1}$ & $+0.3098$ & $+0.3098$ \\
+$\mathbf{8\sigma_{\mathrm{ss}}}$ & $\mathbf{6.73}$ & $+0.4443$ & $\mathbf{1.272 \times 10^{-2}}$ & $\mathbf{+1.5290}$ \textbf{(overshoot!)} & $\mathbf{0.0000}$ \\
+$12\sigma_{\mathrm{ss}}$ & $10.09$ & $+0.6664$ & $1.994 \times 10^{-8}$  & $0.0000$ & $0.0000$ \\
+$15\sigma_{\mathrm{ss}}$ & $12.61$ & $+0.8330$ & $8.299 \times 10^{-17}$ & $0.0000$ & $0.0000$ \\
+$25\sigma_{\mathrm{ss}}$ & $21.02$ & $+1.3883$ & $4.632 \times 10^{-72}$ & $0.0000$ & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\label{tab:glitch-shootout}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=fig3a,
+  width=0.58\linewidth,
+  height=4.8cm,
+  xlabel={Physical time $t$ (160 steps, $\Delta t = 0.05$)},
+  ylabel={Mean jump $|\mu_{\mathrm{gl}}(t) - \mu_{\mathrm{calm}}(t)|$},
+  xmin=0, xmax=8.0,
+  ymin=-0.04, ymax=2.18,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Grazing ($t=3.0$) \& Extreme ($t=5.5$) Glitch Impact}
+]
+  \addplot[crimson, thick, dashed] coordinates {
+    (0.00,0.0000) (0.50,0.0000) (1.00,0.0000) (1.50,0.0000) (2.00,0.0000) (2.50,0.0000) (2.95,0.0000) (3.00,0.8344) (3.05,0.8046) (3.10,0.7748) (3.20,0.7157) (3.30,0.6577) (3.40,0.6013) (3.50,0.5468) (3.60,0.4945) (3.70,0.4447) (3.80,0.3974) (3.90,0.3527) (4.00,0.3107) (4.10,0.2715) (4.20,0.2350) (4.30,0.2011) (4.40,0.1699) (4.50,0.1412) (4.60,0.1151) (4.70,0.0913) (4.80,0.0698) (4.90,0.0505) (5.00,0.0333) (5.10,0.0180) (5.20,0.0046) (5.30,0.0071) (5.40,0.0172) (5.45,0.0216) (5.50,1.0314) (5.55,0.9903) (5.60,0.9496) (5.70,0.8698) (5.80,0.7923) (5.90,0.7177) (6.00,0.6462) (6.10,0.5782) (6.20,0.5137) (6.30,0.4529) (6.40,0.3959) (6.50,0.3428) (6.60,0.2934) (6.70,0.2478) (6.80,0.2060) (6.90,0.1677) (7.00,0.1329) (7.10,0.1015) (7.20,0.0732) (7.30,0.0480) (7.40,0.0257) (7.50,0.0061) (7.60,0.0110) (7.70,0.0257) (7.80,0.0383) (7.90,0.0488) (7.95,0.0534)
+  };
+  \addlegendentry{Belavkin--Gibbs (RMS $0.427$)}
+
+  \addplot[amber, thick, dashdotted] coordinates {
+    (0.00,0.0000) (0.50,0.0000) (1.00,0.0000) (1.50,0.0000) (2.00,0.0000) (2.50,0.0000) (2.95,0.0000) (3.00,1.8887) (3.05,1.9255) (3.10,1.9554) (3.20,1.9440) (3.30,1.8869) (3.40,1.7704) (3.50,1.0821) (3.60,0.5032) (3.70,0.4562) (3.80,0.3593) (3.90,0.3008) (4.00,0.1894) (4.10,0.0246) (4.20,0.1368) (4.30,0.1968) (4.40,0.2422) (4.50,0.2686) (4.60,0.3273) (4.70,0.2804) (4.80,0.3113) (4.90,0.3385) (5.00,0.3657) (5.10,0.3035) (5.20,0.3164) (5.30,0.3207) (5.40,0.3246) (5.45,0.2209) (5.50,0.3147) (5.55,0.3127) (5.60,0.3224) (5.70,0.3137) (5.80,0.3065) (5.90,0.1525) (6.00,0.1323) (6.10,0.1294) (6.20,0.1247) (6.30,0.1150) (6.40,0.0737) (6.50,0.0504) (6.60,0.0201) (6.70,0.0072) (6.80,0.0010) (6.90,0.0098) (7.00,0.0147) (7.10,0.0716) (7.20,0.0041) (7.30,0.0022) (7.40,0.0112) (7.50,0.0082) (7.60,0.0443) (7.70,0.0104) (7.80,0.0237) (7.90,0.0155) (7.95,0.0384)
+  };
+  \addlegendentry{Naive Droplet (RMS $0.645$)}
+
+  \addplot[accent, very thick] coordinates {
+    (0.00,0.0000) (0.50,0.0000) (1.00,0.0000) (1.50,0.0000) (2.00,0.0000) (2.50,0.0000) (2.95,0.0000) (3.00,0.0000) (3.05,0.0000) (3.10,0.0000) (3.20,0.0000) (3.30,0.0000) (3.40,0.0000) (3.50,0.0000) (3.60,0.0000) (3.70,0.0000) (3.80,0.0000) (3.90,0.0000) (4.00,0.0000) (4.10,0.0000) (4.20,0.0000) (4.30,0.0000) (4.40,0.0000) (4.50,0.0000) (4.60,0.0000) (4.70,0.0000) (4.80,0.0000) (4.90,0.0000) (5.00,0.0000) (5.10,0.0000) (5.20,0.0000) (5.30,0.0000) (5.40,0.0000) (5.45,0.0000) (5.50,0.0620) (5.55,0.0588) (5.60,0.0643) (5.70,0.0703) (5.80,0.0683) (5.90,0.0677) (6.00,0.0663) (6.10,0.0556) (6.20,0.0299) (6.30,0.0214) (6.40,0.0158) (6.50,0.0121) (6.60,0.0066) (6.70,0.0028) (6.80,0.0011) (6.90,0.0009) (7.00,0.0026) (7.10,0.0036) (7.20,0.0043) (7.30,0.0046) (7.40,0.0049) (7.50,0.0054) (7.60,0.0032) (7.70,0.0037) (7.80,0.0042) (7.90,0.0038) (7.95,0.0038)
+  };
+  \addlegendentry{Solvency-Gated (RMS $0.025$)}
+\end{axis}
+\begin{axis}[
+  at={(fig3a.east)}, anchor=west, xshift=1.3cm,
+  width=0.33\linewidth,
+  height=4.8cm,
+  xlabel={Physical time $t$},
+  ylabel={Fuel tank $t_k$},
+  xmin=0, xmax=8.0,
+  ymin=0, ymax=1.08,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Plausibility Mass Clock $t_k$}
+]
+  \addplot[ink, thick] coordinates {
+    (0.00,1.0000) (0.10,1.0000) (0.20,0.3200) (0.30,0.6937) (0.40,0.9637) (0.50,1.0000) (1.00,1.0000) (1.40,1.0000) (1.50,0.3200) (1.60,0.6937) (1.70,0.9637) (1.80,1.0000) (2.95,1.0000) (3.00,0.3200) (3.05,0.5220) (3.10,0.6937) (3.20,0.9637) (3.30,1.0000) (4.60,1.0000) (4.70,0.3200) (4.80,0.6937) (4.90,0.9637) (5.00,1.0000) (5.40,1.0000) (5.45,0.3200) (5.50,0.1024) (5.55,0.3370) (5.60,0.5365) (5.70,0.8501) (5.80,1.0000) (5.90,0.3200) (6.00,0.6937) (6.10,0.9637) (6.20,1.0000) (6.80,1.0000) (6.90,0.3200) (7.00,0.3370) (7.10,0.1717) (7.20,0.5865) (7.30,0.8863) (7.40,1.0000) (7.70,1.0000) (7.80,0.5220) (7.90,0.8396) (7.95,0.9637)
+  };
+  \node[anchor=south, font=\scriptsize, color=crimson] at (axis cs:3.00, 0.14) {$8\sigma$};
+  \node[anchor=south, font=\scriptsize, color=crimson] at (axis cs:5.50, 0.01) {$20\sigma$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{1D Continuously Monitored Wave Packet (160 Split-Step Ticks, $m = \hbar = 1, \gamma = 0.5$).} \textbf{(a)}~Mean perturbation relative to each filter's calm baseline after a grazing $+8\sigma_{\mathrm{ss}}$ glitch at $t = 3.0$ and an extreme $+20\sigma_{\mathrm{ss}}$ glitch at $t = 5.5$: Naive Droplet without mass-gating overshoots Gibbs badly ($1.89$ vs.\ $0.83$), whereas Unnormalized Solvency-Gated Droplet reduces post-glitch RMS error by $17.4\times$ ($0.427 \to 0.025$). \textbf{(b)}~Unnormalized fuel tank $t_k$ dipping on misses and refilling cleanly on calm ticks.}
+\label{fig:monitored}
+\end{figure}
+
+\subsection{Bimodal Cat-State Horizon Extinction (\texorpdfstring{$\nu \to 0$}{nu -> 0} Tail vs.\ \texorpdfstring{$\nu = \tfrac{1}{2}$}{nu = 1/2} Cliff)}
+
+Finally, prepare a spatial superposition $\frac{1}{\sqrt{2}}(|\psi_L\rangle + |\psi_R\rangle)$ of two branches centered at $\pm\Delta/2$ (each with identical standard deviation $\sigma_0 = 0.5$, so the Droplet branches have half-width $a_{\mathrm{cat}} = \sqrt{7}\,\sigma_0 = 1.323$) and perform a single weak measurement ($\sigma_m = 1.5$, Droplet horizon $2\sigma_m = 3.0$) centered on the left branch $y = -\Delta/2$. Table~\ref{tab:cat-extinction} records the surviving probability $P_R = \int_0^\infty |\psi_{\mathrm{post}}(x)|^2\,dx$ left on the right branch:
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Residual Right-Branch Weight $P_R$ After One Left-Centered Measurement ($\sigma_0 = 0.5, \sigma_m = 1.5$).} Beyond exact horizon contact $\Delta = 2\sigma_m + a_{\mathrm{cat}} = 4.323$, the $\nu = \tfrac{1}{2}$ Droplet amputates the right branch to \emph{identically zero} ($b_0 : 2 \to 1$), whereas Gaussian updating leaves a nonzero tail for all $\Delta$.}
+\vspace{3pt}
+\begin{tabular}{@{}rccl@{}}
+\toprule
+\textbf{Sep.\ $\Delta$} & \textbf{Gibbs $P_R$ ($\nu \to 0$)} & \textbf{Droplet $P_R$ ($\nu = \tfrac{1}{2}$)} & \textbf{Topology} \\
+\midrule
+$1.0$ & $4.359 \times 10^{-1}$ & $4.327 \times 10^{-1}$ & Overlapping bulk \\
+$2.0$ & $3.185 \times 10^{-1}$ & $2.656 \times 10^{-1}$ & Partial overlap \\
+$3.0$ & $1.442 \times 10^{-1}$ & $4.352 \times 10^{-2}$ & Approaching horizon \\
+$4.0$ & $3.924 \times 10^{-2}$ & $7.431 \times 10^{-5}$ & Just inside $\Delta_{\mathrm{crit}} = 4.323$ \\
+$5.0$ & $6.693 \times 10^{-3}$ & $\mathbf{0.000 \times 10^{0}}$ & \textbf{Exact horizon extinction ($b_0 : 2 \to 1$)} \\
+$6.0$ & $7.460 \times 10^{-4}$ & $\mathbf{0.000 \times 10^{0}}$ & \textbf{Exact horizon extinction} \\
+\bottomrule
+\end{tabular}
+\label{tab:cat-extinction}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% CLOSING COMPASS
+% ----------------------------------------------------------------------------
+\section{Closing Anti-Kool-Aid Compass: What Guides the Next Experiments}
+
+Walking slowly through Paths 2, 3, and 1 clarifies one overriding strategic rule for inventing experiments that can genuinely falsify Einstein GR or standard QFT:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Never confuse detector engineering with new physics:} In Path~1, choosing a compact Kraus operator $K_{\mathrm{Drop}}$ or a solvency-gated filter is \emph{great inferential engineering} (17.4$\times$ glitch immunity for continuous optomechanical / trapped-ion traces), and standard QM already permits compact detector apertures. It does \emph{not} by itself invalidate QFT or GR.
+  \item \textbf{Do not fight closed-system $\delta t = 0$ linearity or reify classical electron corkscrews:} Free wave packets (Path~2) and isolated single electrons (Path~3) live in the conserved-norm $\delta t = 0$ sector where linear Dirac/$\STA$ spinor fields and QED are tested to $12$--$15$ digits. Keeping Hestenes's real $\STA^+$ algebra and rotor clock while dropping classical helical paths keeps TOI 100\% aligned with double-slit, Aharonov--Bohm, Bell, and $10^{-18}\text{ m}$ scattering experiments.
+  \item \textbf{Aim falsification squarely at nature's own $\delta t \neq 0$ horizons:}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Local Rindler / Unruh horizons} (\repolink{paper/epistemic_time_ramsey_proposal_v4_1.tex}{paper/epistemic\_time\_ramsey\_proposal\_v4\_1.tex}): zero-free-parameter hard cutoff at $x = \hbar\omega_0/(k_B T_U) = 2$.
+    \item \emph{Gravitational macroscopic superpositions (BMV / levitated nanospheres):} deriving the full CPTP off-diagonal master equation $\rho_{LR}(T)$ to test smooth exponential decoherence against a sharp finite-separation horizon extinction cliff (the physical gravitational analogue of Table~\ref{tab:cat-extinction}).
+    \item \emph{Strong-field black-hole horizons:} regular de~Sitter core GW echoes and cold $T_H \to 0$ evaporation shutoff at the $\mathbb{Q}(\sqrt{21})$ remnant ($\frac{2GM_{\mathrm{crit}}}{r_H} \approx 0.8761$).
+  \end{itemize}
+\end{enumerate}
+
+\end{document}

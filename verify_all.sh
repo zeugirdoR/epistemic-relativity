@@ -46,6 +46,10 @@ python3 "$DIR/sym3_superspace/solve_7d_bkl_and_cosmology.py"
 python3 "$DIR/sym3_superspace/confront_real_data_sqrt10.py"
 
 echo ""
+echo "=== [9.5/10] Running Foundational TOI Ablation Dialog Verification Suite (Paths 2, 3, & 1) ==="
+python3 "$DIR/toi_ablation/verify_toi_ablation_dialog.py"
+
+echo ""
 echo "=== [10/10] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="
 if grep -rniE --exclude="verify_all.sh" --exclude="*.pdf" --exclude-dir=".git" "fish|jeffrey|(\brao\b)" "$DIR"; then
   echo "ERROR: Prohibited legacy terminology detected!"
