@@ -47,11 +47,12 @@ python3 "$DIR/sym3_superspace/solve_7d_bkl_and_cosmology.py"
 python3 "$DIR/sym3_superspace/confront_real_data_sqrt10.py"
 
 echo ""
-echo "=== [9.5/10] Running Foundational TOI Ablation, Bitstream-to-Ontology Agent, Tunneling, & antrefv4 Audit Suites ==="
+echo "=== [9.5/10] Running Foundational TOI Ablation, Bitstream-to-Ontology Agent, Tunneling, antrefv4 Audit, & Stage-1 Lienard-Wiechert Suites ==="
 python3 "$DIR/toi_ablation/verify_toi_ablation_dialog.py"
 python3 "$DIR/toi_ablation/bitstream_to_ontology_agent.py"
 python3 "$DIR/toi_ablation/verify_tunneling_compactification.py"
 python3 "$DIR/toi_ablation/audit_antrefv4.py"
+python3 "$DIR/toi_ablation/lienard_wiechert_mirror.py"
 
 echo ""
 echo "=== [10/10] Auditing Terminology Hygiene (Strict 'Information Metric' Enforcement) ==="

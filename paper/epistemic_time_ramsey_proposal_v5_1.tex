@@ -1,0 +1,437 @@
+% Self-contained LaTeX source (native pgfplots vector figures included).
+% Compile twice with:
+%   pdflatex -interaction=nonstopmode -halt-on-error epistemic_time_ramsey_proposal_v5_1.tex
+% No external figures, bibliography file, or custom fonts are required.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{violet}{HTML}{6A4C93}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{statbg}{HTML}{F4F6F9}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Classical Lienard-Wiechert Helicity Detailed Balance in Collinear E||B Mirrors and Falsification of Compact-Horizon Kernel A1 (Version 5.1)},
+  pdfauthor={Carlos C. Rodriguez},
+  pdfsubject={Stage 1 exact Lienard-Wiechert calculation of P_c = tanh(pi c B_z / E_z) with edge radiation, conducting-plate image dipoles, lab-frame Doppler band, coherent signal budget, and systematics},
+  pdfkeywords={Unruh effect, classical Maxwell electrodynamics, Lienard-Wiechert helicity, electrostatic mirror, Lloyd mirror image dipole, circular polarization, epistemic time}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Classical Li\'enard--Wiechert Helicity in $E_z \parallel B_z$ Mirrors \& Kernel \texttt{A1}}
+\fancyhead[R]{\small\sffamily\color{ink}Stage~1 Study \& Proposal \;|\; v5.1}
+\fancyfoot[L]{\small\color{ink}20 December 2026 \;|\; Version 5.1 (Minor Revision + Stage~1 LW Solver Responding to \texttt{antrefv5.pdf})}
+\fancyfoot[R]{\small\color{ink}\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 0.7pt minus 0.7pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[enumerate]{leftmargin=*,itemsep=2.2pt,topsep=2.5pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=2.0pt,topsep=2.2pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{6.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\sechead}[1]{\vspace{4.5pt}\goodbreak\noindent{\sffamily\large\bfseries\color{ink}#1}\par\nopagebreak\vspace{1.2pt}\noindent\textcolor{accent}{\rule{\linewidth}{0.55pt}}\par\nopagebreak\vspace{2.4pt}}
+\newcommand{\subhead}[1]{\vspace{2.5pt}\goodbreak\noindent{\sffamily\normalsize\bfseries\color{accent}#1}\par\nopagebreak\vspace{1.2pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\sffamily\small\color{accent}HARDWARE-FREE STAGE 1 CALCULATION \& EXPERIMENTAL PROPOSAL \;|\; VERSION 5.1 (RESPONDING TO \texttt{antrefv5.pdf})\par}
+\vspace{2.2pt}
+{\sffamily\LARGE\bfseries\color{ink}\raggedright Classical Li\'enard--Wiechert Helicity Detailed Balance in Collinear $E_z \parallel B_z$ Electrostatic Mirrors and Falsification of Compact-Horizon Kernel \texttt{Version~A1}\par}
+\vspace{3.0pt}
+{\large Full-angle, lab-band relativistic electrodynamics replacing Gaussian-window proxies, with exact edge radiation, conducting-plate image dipoles, coherent signal budget, and systematics\par}
+\vspace{3.0pt}
+{\small Carlos C.\ Rodr\'iguez\footnote{Department of Mathematics and Statistics, University at Albany, SUNY (\href{mailto:crod569@gmail.com}{\texttt{crod569@gmail.com}}). \emph{AI Assistance \& Independent Review Acknowledgment:} Relativistic Li\'enard--Wiechert coding, quadrature, Lean~4 scripting, and manuscript drafting were assisted by Antigravity (Google DeepMind); both major conceptual overhauls (v4.1 $\to$ v5.0 $\to$ v5.1) respond directly to the independent referee reports \texttt{antrefv4.pdf} and \texttt{antrefv5.pdf} by Claude (Anthropic).} \;|\; 20 December 2026 \;|\; Version 5.1\par}
+\vspace{4.0pt}
+
+\statusbox{\textbf{Scope, motivation, and Stage~1 milestone.}
+This paper does \textbf{not} test General Relativity. Following the staged roadmap recommended in the second-round referee report (\texttt{antrefv5.pdf}), Version~5.1 completes \textbf{Stage~1 (hardware-free)} by computing the \textbf{exact classical Li\'enard--Wiechert radiation} (\texttt{toi\_ablation/lienard\_wiechert\_mirror.py}) over all angles and laboratory frequencies ($0.50$--$15.0\text{ GHz}$, above the $R_{\mathrm{ap}} = 20\text{ cm}$ $\mathrm{TE}_{11}$ cutoff $0.439\text{ GHz}$) for finite hard-edged and smooth-fringe static electrostatic mirrors ($10\text{ MV}/25\text{ MV/m}$ and $15\text{ MV}/30\text{ MV/m}$ idealized design points).
+The calculation serves two independent purposes: (i)~it establishes a concrete, standalone classical-electrodynamics prediction of the Unruh-thermality helicity signature $P_c = \tanh(\pi c B_z/E_z)$ in finite mirror geometry with conducting boundaries (extending Unruh--Wald~\cite{unruhwald}, Higuchi--Matsas--Sudarsky~\cite{hms92}, and Cozzella \emph{et al.}~\cite{cozzella2017}); and (ii)~it sharply defines the classical-limit falsification of the zero-free-parameter modular-horizon truncation hypothesis \textbf{\texttt{Version~A1}} ($n_{\mathrm{Drop}}(u) = \frac{(2-u)^2}{u(4-u)}\mathbf{1}_{0<u<2}$), whose only internally consistent lab-frame formulation (\texttt{Fork~A1-ret}) requires modifying the classical retarded propagator along accelerated worldlines.}
+
+\vspace{2pt}
+\statusbox[statbg]{\textbf{Verification Status Box (What Is Computed vs.\ Not Yet Computed):}
+\begin{itemize}[leftmargin=1.2em,itemsep=1.2pt,topsep=1.5pt]
+ \item \textbf{Computed \& verified (Stage~1):} Exact cancellation-free relativistic Li\'enard--Wiechert azimuthal modes $m \in \{-1, 0, +1\}$ across $x \in [0.5, 4.0]$ ($10$ \& $15\text{ MV}$ design points, $0.50$--$15.0\text{ GHz}$); five solver self-checks (Larmor SI normalization to $0.015\%$, stationary $\tanh(1)$ to $4.4\times 10^{-8}$, $B_z \to -B_z$ reversal to $9\times 10^{-15}$, quadrature convergence to $5\times 10^{-8}$, exact conducting-plate tangential-$E_\phi$ cancellation to $0.0$); forward/backward edge cones; flat HV-plate image-dipole interference ($d = 0.5$--$20\text{ cm}$); stray $B_z$ drift dilution ($L_{\mathrm{drift}} = 0$--$100\text{ cm/side}$); exact 3D coherent bunch form-factor and space-charge-limited SNR budget; exact relativistic Frenet--Serret $(\kappa_1, \kappa_2, I_{\mathrm{FS}})$ perturbations; symbolic Rindler stress deficit ($64\ln 2 - 44 - \pi^4/15 = -6.13252$), Larmor expansion ($1/u - 3/4 + u/16$), FIRAS range ($x \in [1.20, 11.25]$), and Lean~4 algebraic sign identities (\texttt{LocalRindlerHorizon.lean}, Theorems~L1--L3~\cite{locallean}).
+ \item \textbf{Not yet computed (Stage~2+ / future work):} Full 3D finite-bore FDTD/PIC modeling of realistic ring electrodes, vacuum ports, and waveguide launchers; pulsed high-voltage diode field uniformity and pulse-shaping engineering; 6D beam phase-space / emittance tracking; and all strong-gravity \texttt{Version~B} targets (explicitly unreviewed future work).
+\end{itemize}}
+
+\sechead{1. Resolution of Second-Round Referee Concerns (\texttt{antrefv5.pdf})}
+
+Every technical issue raised in \texttt{antrefv5.pdf} (Claude, 20 December 2026; see full point-by-point replies in \texttt{response\_to\_antrefv5.md}) is resolved directly in Version~5.1:
+\begin{enumerate}
+ \item \textbf{Resolved the commutator contradiction (Concern~2.5):} Keeping the canonical field commutator antisymmetry fixed is \emph{incompatible} with predicting $P_c^{A1} = 1$ in the laboratory frame, because the commutator \emph{is} the retarded propagator $G_{\mathrm{ret}}$, which fixes classical far-field Stokes polarization uniquely to Maxwell's $\tanh(\pi c B_z/E_z)$. Section~2 now explicitly splits \texttt{Version~A1} into \texttt{Fork~A1-ret} (modifying classical retarded electrodynamics) vs.\ \texttt{Fork~A1-int} (leaving lab radiation strictly Maxwellian).
+ \item \textbf{Retired the free-space claim \& computed the conducting-plate image dipole (Concern~2.1):} At $x = 2$, the comoving wavelength $\lambda_c = (4\pi^2/x)(c^2/a) = 40.3\text{ cm}$ ($10\text{ MV}$) and $33.6\text{ cm}$ ($15\text{ MV}$) equals $L_{\mathrm{gap}}$ and $2R_{\mathrm{ap}}$. The apparatus tests \textbf{Maxwell-with-boundaries}, not unbounded free space. Stage~1 proves quantitatively that a flat conducting plate $0.5\text{ cm}$ behind turnaround biases broadband $[15^\circ, 85^\circ]$ $P_c(x=2)$ upward by $+4.44$ pts (and swings single-frequency $P_c(30^\circ)$ from $+0.99$ to $-0.47$), while recessing to $d \ge 10$--$20\text{ cm}$ collapses the broadband bias below $0.1$ pt.
+ \item \textbf{Restated receiver band in the laboratory frame with $\mathrm{TE}_{11}$ cutoff (Concern~2.2):} On-axis laboratory emission chirps across $\nu_c e^{\mp\eta_0}$ ($0.018$--$30.5\text{ GHz}$ at $10\text{ MV}$, $0.015$--$54.1\text{ GHz}$ at $15\text{ MV}$), while an $R_{\mathrm{ap}} = 20\text{ cm}$ circular vessel cuts off below $f_{\mathrm{TE}_{11}} = 0.439\text{ GHz}$. All Stage~1 predictions are computed explicitly in the above-cutoff laboratory band $0.50$--$15.0\text{ GHz}$.
+ \item \textbf{Relabeled the mirrors as idealized design points \& replaced the Gaussian proxy (Concerns~2.3--2.4):} Standard Tandem/Pelletron columns operate near $1.5\text{ MV/m}$ ($c^2/a = 34.1\text{ cm}$, $\lambda_c = 6.72\text{ m}$---boundary-dominated throughout). The $25$--$30\text{ MV/m}$ mirrors are relabeled as idealized design points (requiring a pulsed HV gap of $\ge 5$--$10\text{ ns}$ flat-top in hardware), and Table~1 replaces the heuristic Gaussian-window proxy (retained only at 2-digit indicative precision) with exact Stage~1 Li\'enard--Wiechert curves.
+ \item \textbf{Added signal budget, quantified systematics, missing citations, and unreviewed \texttt{Version~B} framing (Concerns~2.6--2.9):} Section~5 gives the exact coherent form-factor, space-charge-limited SNR, polarimeter and $m = 0$ isolation budget, full systematics table with exact Frenet--Serret tolerance ($\kappa_2/\kappa_1 \le 10^{-2}$), verified citations~\cite{unruhwald,hms92,cozzella2017}, and explicitly marks all \texttt{Version~B} gravity targets as unreviewed future work.
+\end{enumerate}
+
+\sechead{2. Theoretical Framing: Classical Unruh Helicity and the Commutator Fork of \texttt{Version~A1}}
+
+\subhead{Compact-Support Occupation Kernel and Larmor Limit}
+In the Theory of Ignorance (TOI)~\cite{rodriguez2026tracking,sfi}, replacing Shannon--Gibbs updating ($\nu \to 0$) with the self-dual ($\nu = \tfrac{1}{2}$) Escort Droplet maps $e^{-x}$ to $[1 - \nu c_1 x]_+^{1/\nu}$. Matching the low-energy thermodynamic slope $-\frac{\dd R}{\dd x}|_{x=0} = -1$ locks $c_1 \equiv 1$ and fixes the cutoff at $x = 1/\nu = 2$ with zero free parameters:
+\begin{align}
+ R_A(x) &= \left[1 - \frac{x}{2}\right]_+^2
+ \;\Longleftrightarrow\;
+ n_{\mathrm{Drop}}(u) = \frac{(2 - u)^2}{u(4 - u)}\,\mathbf{1}_{0 < u < 2}, \nonumber \\
+ n_{\mathrm{Drop}}(u) &= \frac{1}{u} - \frac{3}{4} + \frac{u}{16} + O(u^2)
+ \qquad\text{vs.}\qquad
+ n_{\mathrm{QED}}(u) = \frac{1}{e^u - 1} = \frac{1}{u} - \frac{1}{2} + \frac{u}{12} + O(u^2).
+ \label{eq:v51-kernel}
+\end{align}
+Standard QED fixes the free-space electric-field Wightman function along a uniform straight-line hyperbola ($\kappa_2 = \kappa_3 = 0$) to $G_{ij}^{\mathrm{EM,QED}}(\tau) \propto \sinh^{-4}(a(\tau - \iu 0^+)/2c)$, whose Fourier transform yields Planckian $n_{\mathrm{QED}}(u)$ uniquely. Replacing $n_{\mathrm{QED}}$ by $n_{\mathrm{Drop}}$ cannot arise from a modified global Minkowski state (the exact Rindler energy-density integral $\int_0^2 u^3 n_{\mathrm{Drop}}(u)\,\dd u = 64\ln 2 - 44 = 0.36142$ falls short of $\pi^4/15 = 6.49394$ by $-6.13252$, producing a Boulware-like $-\xi^{-4}$ horizon divergence).
+
+\subhead{Prior Literature and the Classical Maxwell Helicity Signature}
+For an electron accelerated along collinear uniform fields $\mathbf{E} = E_z\hat{\mathbf{z}}$, $\mathbf{B} = B_z\hat{\mathbf{z}}$ ($a = eE_z/m_e$, $\omega_c = eB_z/m_e$, $x = 2\pi c\omega_c/a = 2\pi c B_z/E_z$), axial angular momentum $J_z$ is conserved and boost-invariant. By the Unruh--Wald correspondence~\cite{unruhwald}, comoving Landau down-transitions ($n \to n - 1$, rate $n\Gamma_0(1 + n(x))$) emit laboratory photons with co-rotating axial angular momentum ($m = -1$ for clockwise gyration), whereas comoving up-transitions ($n \to n + 1$, rate $(n + 1)\Gamma_0 n(x)$) emit laboratory photons of \textbf{opposite} axial angular momentum ($m = +1$). This bridges the zero-energy Rindler bremsstrahlung equivalence of Higuchi, Matsas, and Sudarsky~\cite{hms92} and the collinear $E_z \parallel B_z$ classical-electrodynamics Unruh proposal of Cozzella, Landulfo, Matsas, and Vanzella~\cite{cozzella2017}: in the $n \gg 1$ classical limit ($E_\perp \sim 10\text{ eV}$, $n \sim 3 \times 10^6$), the azimuthal circular-polarization asymmetry $P_c := (N_{\mathrm{co}} - N_{\mathrm{ctr}})/(N_{\mathrm{co}} + N_{\mathrm{ctr}})$ becomes a pure $\hbar$-independent theorem of classical Maxwell electrodynamics:
+\begin{equation}
+ P_c^{\mathrm{Maxwell}}(x) = \frac{1 - e^{-x}}{1 + e^{-x}} = \tanh\!\left(\frac{x}{2}\right) = \tanh\!\left(\frac{\pi c B_z}{E_z}\right)
+ \qquad\text{vs.}\qquad
+ P_c^{A1}(x) = \frac{1 - [1 - x/2]_+^2}{1 + [1 - x/2]_+^2} = 1 \quad (x \ge 2).
+ \label{eq:v51-pc}
+\end{equation}
+
+\statusbox[warnbg]{\textbf{Resolving the commutator inconsistency (Concern~2.5 of \texttt{antrefv5.pdf}).}
+Version~5.0 defined \texttt{Version~A1} as abandoning observer-independence of the two-point Wightman function ``while keeping the canonical field commutator antisymmetry fixed.'' As the second-round referee proved, that statement is \textbf{internally inconsistent} in the laboratory frame: the canonical commutator $\iu\Delta(x,y) = [A(x), A(y)]$ \emph{is} the retarded propagator $G_{\mathrm{ret}}(x - y) = \iu\theta(x^0 - y^0)\Delta(x,y)$. The entire far-field radiation of a prescribed classical current $j^\mu(x)$---including its decomposition into positive-frequency inertial Minkowski modes of opposite rotation senses ($I_+ - I_-$ \emph{and} $I_+ + I_-$)---is fixed uniquely by $G_{\mathrm{ret}}$. Consequently, \texttt{Version~A1} must take one of two mutually exclusive forks:
+\begin{itemize}[leftmargin=1.2em,itemsep=1.2pt,topsep=1.5pt]
+ \item \textbf{\texttt{Fork~A1-ret} (modified retarded electrodynamics):} The retarded propagator / commutator itself is modified along accelerated worldlines so that counter-rotating radiation is suppressed to $P_c^{A1} = 1$ at $x \ge 2$. This is explicitly a modification of classical retarded electrodynamics ($\Box A^\mu = j^\mu$), directly testable via $P_c(x)$.
+ \item \textbf{\texttt{Fork~A1-int} (unmodified commutator):} $G_{\mathrm{ret}}$ stays Maxwell's, forcing classical $n \gg 1$ laboratory radiation to obey $P_c = \tanh(x/2)$ identically (breaking Unruh--Wald equivalence, or retreating to an ad-hoc $n = 0$-only rule that breaks Einstein $A/B$ linearity and has no derivation in TOI).
+\end{itemize}
+Hereafter \texttt{Version~A1} refers strictly to \texttt{Fork~A1-ret} in the recessed wide-angle limit; we keep our candid prior on standard Maxwell/QED above $99.99\%$. Two open theoretical obstructions noted in v5.0 also remain unresolved: (i)~the non-analytic discontinuity of $T_{\mathrm{loc}} \propto \sqrt{[I_{\mathrm{FS}}]_+}$ across $I_{\mathrm{FS}} = (e/mc^2)^2(E^2 - c^2 B^2) = 0$ (which exempts LEP/HERA circular storage rings~\cite{letaw,bellleinaas} without explaining Sokolov--Ternov); and (ii)~COBE/FIRAS CMB agreement with Planck out to $x \in [1.20, 11.25]$ ($< 50\text{ ppm}$)~\cite{firas}, leaving the separation of wedge KMS from ordinary Gibbs KMS unmotivated in algebraic QFT.}
+
+\sechead{3. Stage~1 Method: Exact Azimuthal Li\'enard--Wiechert Solver and Self-Validation}
+
+To replace the Gaussian-window proxy of v5.0 with actual finite-mirror electrodynamics, we solve the exact relativistic Lorentz-force equations in collinear $E_z \parallel B_z$ in dimensionless units $c = 1$, $a_E = eE_z/(m_e c) = 1$ (length unit $c^2/a$, time unit $c/a$, frequency unit $f_{\mathrm{unit}} = a/(2\pi c)$) and evaluate the exact Jackson Eq.~(14.65) far-field radiation amplitude in proper time $\tau$:
+\begin{equation}
+ \mathbf{A}(\omega, \mathbf{n}) \;=\; \int \frac{\mathbf{n} \times \Bigl[u^0(\mathbf{n} \times \dot{\mathbf{u}}) - (\mathbf{n} \times \mathbf{u})\dot{u}^0 - (\mathbf{u} \times \dot{\mathbf{u}})\Bigr]}{\bigl(u^0 - \mathbf{n}\cdot\mathbf{u}\bigr)^2}\,e^{\iu\omega (t(\tau) - \mathbf{n}\cdot\mathbf{r}(\tau))}\,\dd\tau,
+ \label{eq:v51-lw}
+\end{equation}
+where $u^\mu = (\gamma, \gamma\boldsymbol{\beta})$, dots denote $\dd/\dd\tau$, and $u^0 - n_z u_z$ is evaluated via the cancellation-free identity $(1 + u_x^2 + u_y^2 + \sin^2\theta\, u_z^2)/(u^0 + n_z u_z)$ whenever $n_z u_z \ge 0$. Because $\dot{u}^\mu \equiv 0$ outside the field region, Eq.~\eqref{eq:v51-lw} has exact compact support and automatically captures entry/exit edge radiation with no boundary-term truncation artifacts.
+
+\subhead{Key Stage~1 Structural Discovery: Azimuthal $m \in \{-1, 0, +1\}$ Mode Decomposition}
+A bare electron in $E_z \parallel B_z$ carries both its longitudinal acceleration $a_z = eE_z/m_e$ and its transverse gyration $a_\perp = \omega_c v_\perp$, with $a_z/a_\perp \approx 500$ at $E_\perp = 10\text{ eV}$ ($\beta_\perp = 6.26 \times 10^{-3}$). Consequently, raw off-axis radiation is dominated by linearly polarized longitudinal bremsstrahlung ($10^4\times$ larger than cyclotron emission), while a single off-axis Stokes polarimeter also sees geometric ellipse foreshortening ($P_c^{\mathrm{rest}}(\theta) = 2\cos\theta/(1 + \cos^2\theta)$). Expanding $\mathbf{A}(\omega, \theta, \phi) = \sum_m \mathbf{A}_m(\omega, \theta)\,e^{\iu m\phi}$ separates all three physical channels by exact axial symmetry:
+\begin{equation}
+ \frac{\dd^2 N_m}{\dd(\ln\omega)\,\dd(\cos\theta)} = \frac{\alpha_{\mathrm{fs}}}{2\pi}\bigl|\mathbf{A}_m(\omega,\theta)\bigr|^2,
+ \qquad
+ \frac{\dd^2 E_m}{\dd\omega\,\dd(\cos\theta)} = \frac{\alpha_{\mathrm{fs}}\hbar}{2\pi}\bigl|\mathbf{A}_m(\omega,\theta)\bigr|^2,
+ \label{eq:v51-modes}
+\end{equation}
+where \textbf{$m = 0$} isolates 100\% of the axisymmetric longitudinal monopole bremsstrahlung, \textbf{$m = -1$} isolates co-rotating cyclotron dipole photons ($\Delta J_z = -1$, $N_{\mathrm{co}}$), and \textbf{$m = +1$} isolates counter-rotating photons ($\Delta J_z = +1$, $N_{\mathrm{ctr}}$). To model a flat conducting HV electrode at $z = z_{\mathrm{plate}} = z_{\mathrm{turn}} - d_{\mathrm{plate}}$, we add the exact relativistic image trajectory $q_{\mathrm{img}} = -q$, $z_{\mathrm{img}}(\tau) = 2z_{\mathrm{plate}} - z(\tau)$, $(x_{\mathrm{img}}, y_{\mathrm{img}}) = (x, y)$, which enforces $\mathbf{E}_\perp(z = z_{\mathrm{plate}}) \equiv 0$ identically at all frequencies and retarded times.
+
+\textbf{Five automated solver self-validation checks} (\texttt{toi\_ablation/lienard\_wiechert\_mirror.py}, all passing):
+(1)~pure circular Larmor SI photon count ($10$ cycles, $\beta_\perp = 0.01$): $3.05715 \times 10^{-5}$ vs.\ exact $(2/3)\alpha_{\mathrm{fs}}\beta_\perp^2 T = 3.05671 \times 10^{-5}$ ($0.015\%$ error);
+(2)~long smooth hyperbola ($\eta_0 = 8$, $\theta = 90^\circ$, $x = 2$): $P_c = 0.76159420$ vs.\ exact $\tanh(1) = 0.76159416$ ($4.4 \times 10^{-8}$ error);
+(3)~$B_z \to -B_z$ helicity reversal: $+0.7633028$ vs.\ $-0.7633028$ ($9 \times 10^{-15}$ sum residual);
+(4)~quadrature convergence: $n_\phi = 6$ vs.\ $12$ relative difference $9.5 \times 10^{-11}$, $n_\tau = 8001$ vs.\ $16001$ relative difference $5.2 \times 10^{-8}$;
+(5)~conducting-plate image tangential $E_\phi$ cancellation at $\theta = 90^\circ$: $0.0$ (exact machine precision).
+
+\sechead{4. Exact Stage~1 Mirror Results: $10$ \& $15\text{ MV}$ Design Points vs.\ Boundaries}
+
+\textbf{Design points vs.\ existing Tandem hardware (Concern~2.3):} Existing DC Tandem/Pelletron accelerators sustain $10$--$25\text{ MV}$ across multi-meter columns at $E_z \approx 1.5\text{ MV/m}$, giving $L_{\mathrm{gap}} = 6.67\text{ m}$, $c^2/a = 34.1\text{ cm}$, and $\lambda_c(x=2) = 6.72\text{ m}$---boundary-dominated throughout. We therefore explicitly label the two high-gradient cases below as \textbf{idealized static-mirror design points} (hardware realization of $25$--$30\text{ MV/m}$ over $40$--$50\text{ cm}$ would require a pulsed high-voltage gap with flat-top $\ge 5$--$10\text{ ns} \gg \Delta t_{\mathrm{pass}} \approx 2.7\text{ ns}$ and $< 1\%$ field uniformity, plus an open $R_{\mathrm{ap}} = 20\text{ cm}$ vessel whose lowest $\mathrm{TE}_{11}$ cutoff is $f_{\mathrm{TE}_{11}} = 0.439\text{ GHz}$):
+\begin{itemize}
+ \item \textbf{$10\text{ MV}$ Design Point} ($E_z = 25\text{ MV/m}$, $L_{\mathrm{gap}} = 40\text{ cm}$): $c^2/a = 2.04\text{ cm}$, $\gamma_0 = 20.57$, $\eta_0 = 3.716$, $\Delta\eta = 7.43$, $f_{\mathrm{unit}} = 2.334\text{ GHz}$. At $x = 2$: $\nu_c = 0.743\text{ GHz}$, $\lambda_c = 40.3\text{ cm}$ ($L_{\mathrm{gap}}/\lambda_c = 0.99$, $R_{\mathrm{ap}}/\lambda_c = 0.50$), on-axis lab band $0.018$--$30.5\text{ GHz}$.
+ \item \textbf{$15\text{ MV}$ Design Point} ($E_z = 30\text{ MV/m}$, $L_{\mathrm{gap}} = 50\text{ cm}$): $c^2/a = 1.70\text{ cm}$, $\gamma_0 = 30.35$, $\eta_0 = 4.106$, $\Delta\eta = 8.21$, $f_{\mathrm{unit}} = 2.801\text{ GHz}$. At $x = 2$: $\nu_c = 0.892\text{ GHz}$, $\lambda_c = 33.6\text{ cm}$ ($L_{\mathrm{gap}}/\lambda_c = 1.49$, $R_{\mathrm{ap}}/\lambda_c = 0.60$), on-axis lab band $0.015$--$54.1\text{ GHz}$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{\textbf{Stage~1 exact classical Li\'enard--Wiechert $P_c(x)$ predictions in the above-cutoff laboratory band ($0.50$--$15.0\text{ GHz}$, $f_{\mathrm{TE}_{11}} = 0.439\text{ GHz}$, $E_\perp = 10\text{ eV}$) for the $10\text{ MV}$ and $15\text{ MV}$ idealized design points.}
+Columns show comoving $\lambda_c$, gap-to-wavelength ratio $L_{\mathrm{gap}}/\lambda_c$, full on-axis Doppler band $\nu_c e^{\mp\eta_0}$, stationary $\tanh(x/2)$ and $P_c^{A1}$, the 2-digit indicative Gaussian-window proxy of v5.0 (\texttt{G-QED}/\texttt{G-A1}, heuristic $\eta = \Delta\eta/3.6428$), and the \textbf{actual hard-edged Li\'enard--Wiechert predictions}: full $4\pi$ (\texttt{LW~$4\pi$}), wide-angle edge-excluded $[15^\circ, 165^\circ]$ (\texttt{LW~Wide}), and forward hemisphere $[15^\circ, 85^\circ]$ with a flush conducting HV plate $0.5\text{ cm}$ behind turnaround (\texttt{LW~Plate}).}
+\label{tab:v51-lw}
+\vspace{2pt}
+\begin{tabular}{@{}c|cccc|cc|cc|ccc@{}}
+\toprule
+ & & & & & \multicolumn{2}{c|}{\textbf{Stationary}} & \multicolumn{2}{c|}{\textbf{Gauss Proxy}} & \multicolumn{3}{c}{\textbf{Exact Stage~1 LW ($0.5$--$15\text{ GHz}$)}} \\
+$x$ & $B_z$ (mT) & $\lambda_c$ (cm) & $L/\lambda_c$ & Lab (GHz) & $\tanh(\tfrac{x}{2})$ & $P_c^{A1}$ & \texttt{G-QED} & \texttt{G-A1} & \texttt{LW~$4\pi$} & \texttt{LW~Wide} & \texttt{LW~Plate} \\
+\midrule
+\multicolumn{12}{@{}l}{\textbf{$10\text{ MV}$ Design Point} ($E_z = 25\text{ MV/m}$, $L_{\mathrm{gap}} = 40\text{ cm}$, $c^2/a = 2.04\text{ cm}$, $\Delta\eta = 7.43$, indicative $\eta_G = 2.04$)} \\
+$0.5$ & $6.64$  & $161.4$ & $0.25$ & $0.005$--$7.6$  & $0.2449$ & $0.2800$ & $0.21$ & $0.25$ & $0.2424$ & $0.2439$ & $0.2793$ \\
+$1.0$ & $13.27$ & $80.7$  & $0.50$ & $0.009$--$15.3$ & $0.4621$ & $0.6000$ & $0.41$ & $0.47$ & $0.4513$ & $0.4604$ & $0.5149$ \\
+$1.5$ & $19.91$ & $53.8$  & $0.74$ & $0.014$--$22.9$ & $0.6351$ & $0.8824$ & $0.57$ & $0.64$ & $0.6089$ & $0.6330$ & $0.6879$ \\
+$\mathbf{2.0}$ & $\mathbf{26.54}$ & $\mathbf{40.3}$ & $\mathbf{0.99}$ & $\mathbf{0.018\text{--}30.5}$ & $\mathbf{0.7616}$ & $\mathbf{1.0000}$ & $\mathbf{0.70}$ & $\mathbf{0.77}$ & $\mathbf{0.7154}$ & $\mathbf{0.7593}$ & $\mathbf{0.8035}$ \\
+$2.5$ & $33.18$ & $32.3$  & $1.24$ & $0.023$--$38.2$ & $0.8483$ & $1.0000$ & $0.80$ & $0.86$ & $0.7813$ & $0.8459$ & $0.8767$ \\
+$3.0$ & $39.82$ & $26.9$  & $1.49$ & $0.027$--$45.8$ & $0.9051$ & $1.0000$ & $0.86$ & $0.92$ & $0.8191$ & $0.9027$ & $0.9219$ \\
+$4.0$ & $53.09$ & $20.2$  & $1.98$ & $0.036$--$61.1$ & $0.9640$ & $1.0000$ & $0.94$ & $0.98$ & $0.8485$ & $0.9614$ & $0.9669$ \\
+\midrule
+\multicolumn{12}{@{}l}{\textbf{$15\text{ MV}$ Design Point} ($E_z = 30\text{ MV/m}$, $L_{\mathrm{gap}} = 50\text{ cm}$, $c^2/a = 1.70\text{ cm}$, $\Delta\eta = 8.21$, indicative $\eta_G = 2.25$)} \\
+$0.5$ & $7.96$  & $134.5$ & $0.37$ & $0.004$--$13.5$  & $0.2449$ & $0.2800$ & $0.22$ & $0.26$ & $0.2453$ & $0.2445$ & $0.2759$ \\
+$1.0$ & $15.93$ & $67.2$  & $0.74$ & $0.007$--$27.1$  & $0.4621$ & $0.6000$ & $0.42$ & $0.48$ & $0.4546$ & $0.4614$ & $0.5097$ \\
+$1.5$ & $23.89$ & $44.8$  & $1.12$ & $0.011$--$40.6$  & $0.6351$ & $0.8824$ & $0.58$ & $0.66$ & $0.6098$ & $0.6342$ & $0.6826$ \\
+$\mathbf{2.0}$ & $\mathbf{31.85}$ & $\mathbf{33.6}$ & $\mathbf{1.49}$ & $\mathbf{0.015\text{--}54.1}$ & $\mathbf{0.7616}$ & $\mathbf{1.0000}$ & $\mathbf{0.71}$ & $\mathbf{0.79}$ & $\mathbf{0.7122}$ & $\mathbf{0.7605}$ & $\mathbf{0.7991}$ \\
+$2.5$ & $39.82$ & $26.9$  & $1.86$ & $0.018$--$67.6$  & $0.8483$ & $1.0000$ & $0.81$ & $0.88$ & $0.7737$ & $0.8472$ & $0.8736$ \\
+$3.0$ & $47.78$ & $22.4$  & $2.23$ & $0.022$--$81.2$  & $0.9051$ & $1.0000$ & $0.87$ & $0.93$ & $0.8077$ & $0.9041$ & $0.9202$ \\
+$4.0$ & $63.71$ & $16.8$  & $2.97$ & $0.029$--$108.2$ & $0.9640$ & $1.0000$ & $0.95$ & $0.98$ & $0.8319$ & $0.9629$ & $0.9675$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:v51-lw} and Figures~\ref{fig:v51-curves}--\ref{fig:v51-lloyd} expose three major physical phenomena invisible to the Gaussian-window proxy:
+\begin{enumerate}
+ \item \textbf{Forward/backward $1/\gamma_0$ edge-radiation ceiling in \texttt{LW~$4\pi$}:} When a bare electron exits the mirror at $\tau = +\eta_0$ with nonzero transverse velocity $u_\perp(\eta_0)$, the boundary term $[\mathbf{u}_\perp/(u^0 - \mathbf{n}\cdot\mathbf{u})]_{\pm\eta_0}$ injects an $x$-independent linearly polarized blast ($\propto \beta_\perp e^{+\eta_0}$) inside the $\theta \lesssim 1/\gamma_0$ ($2.8^\circ$ at $10\text{ MV}$) cone, crushing $P_c(\theta)$ to $0.07$--$0.30$ (Fig.~\ref{fig:v51-curves}b). Integrating over $4\pi$ therefore \textbf{caps \texttt{LW~$4\pi$} near $0.85$ at $x = 4$} (and actually drops to $0.832$ at $15\text{ MV}$, below the $10\text{ MV}$ value!). Smoothing the edge ramp ($\mathrm{tanh}$ fringe width $w_f = 0.25$) changes \texttt{LW~$4\pi$} by less than $0.001$ ($0.7154 \to 0.7163$), proving that the edge blast is set by the asymptotic free-streaming exit velocity $\mathbf{u}_\perp(\pm\infty)$ rather than ramp sharpness alone.
+ \item \textbf{Exact Unruh--Maxwell plateau at wide angles (\texttt{LW~Wide}, $\theta \in [15^\circ, 165^\circ]$):} At polar angle $\theta$, the radiation integral is localized near the saddle proper time $\tau_* = \ln\cot(\theta/2)$ with width $\Delta\tau \sim O(1)$. For $\theta \in [15^\circ, 165^\circ]$ ($|\tau_*| \le 2.03$, well inside the constant-$a$ flat-top $|\tau| \le 3.72$), the edge term is exponentially suppressed as $e^{-\eta_0}$, while \textbf{$76\%$ of the $4\pi$ cyclotron photons are retained} ($N_{\mathrm{co}} = 2.88 \times 10^{-6}/e^-$ vs.\ $3.78 \times 10^{-6}/e^-$). Across the entire sweep $x \in [0.5, 4.0]$, \texttt{LW~Wide} locks onto stationary $\tanh(x/2)$ to within \textbf{$< 0.003$} ($0.7593$ vs.\ $0.7616$ at $10\text{ MV}$, $0.7605$ at $15\text{ MV}$; hard and smooth edges agree to $0.0000$!). The curved Gaussian proxy ($0.70$) underestimated wide-angle static-mirror $P_c$ by nearly $6$ points because a Gaussian window never holds $a(\tau)$ constant across turnaround.
+ \item \textbf{Sub-wavelength conducting-plate Lloyd's-mirror fringes (\texttt{LW~Plate}) \& entrance transition radiation:} Placing a flat conducting HV plate $d = 0.5\text{ cm}$ ($0.25\,c^2/a \ll \lambda_c$) behind the turning point superimposes the opposite-transverse-current image trajectory, generating violent frequency-dependent interference fringes that swing $P_c(30^\circ, f)$ from $+0.993$ ($15\text{ GHz}$) down to \textbf{$-0.466$ (sign reversal!) at $7\text{ GHz}$} (Fig.~\ref{fig:v51-lloyd}) and bias broadband $[15^\circ, 85^\circ]$ $P_c(x = 2)$ upward by \textbf{$+4.44$ points} ($0.7591 \to 0.8035$)---falsely mimicking an excess toward \texttt{Version~A1} if left unmodeled! Recessing the turning point to $d = 10$--$20\text{ cm}$ (e.g., an open-bore ring / retarding-well geometry) averages the broadband fringes back to $0.7580$--$0.7588$ ($< 0.1$ pt bias) while doubling collected forward power ($2.70 \times 10^{-6}$ vs.\ $1.38 \times 10^{-6}/e^-$). Conversely, closing the entrance plane $z = 0$ with an unbroken conducting sheet (two-plate cavity cross-check against \texttt{lw\_mirror/mirror.py} after correcting its line-70 $\dd N/\dd\omega$ vs.\ $\dd(\ln\omega)$ factor, where free-space $0.5$--$15\text{ GHz}$ agrees to all four digits: $P_c = 0.7154$ vs.\ $0.7154$) injects massive $\gamma_0 = 20.6$ Ginzburg--Frank transition radiation ($N_\pm \sim 2\times 10^{-5}$--$10^{-4}/e^-$), crushing $P_c$ down to $+0.176$ ($0.5$--$15\text{ GHz}$) and $-0.045$ (full Doppler band) even when $L = 2 z_{\mathrm{turn}}$---proving that an open beam aperture (no foils or grids at $z = 0$) and Stage~2 3D FDTD/PIC modeling are mandatory.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=v51a,
+  width=0.43\linewidth,
+  height=4.8cm,
+  xlabel={Horizon ratio $x = 2\pi c B_z / E_z$},
+  ylabel={Helicity asymmetry $P_c(x)$},
+  xmin=0.4, xmax=4.1,
+  ymin=0.18, ymax=1.04,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.4pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) $10\text{ MV}$ Design Point: Exact LW vs.\ Proxies}
+]
+  \addplot[ink, dotted, thick, forget plot] coordinates {(2.0,0.18) (2.0,1.04)};
+  \addplot[accent, thick, dotted] coordinates {
+    (0.5,0.2800) (1.0,0.6000) (1.5,0.8824) (2.0,1.0000) (2.5,1.0000) (3.0,1.0000) (4.0,1.0000)
+  };
+  \addlegendentry{Stationary \texttt{A1} ($\eta \rightarrow \infty$)}
+  \addplot[violet, very thick, dashdotted] coordinates {
+    (0.5,0.2793) (1.0,0.5149) (1.5,0.6879) (2.0,0.8035) (2.5,0.8767) (3.0,0.9219) (4.0,0.9669)
+  };
+  \addlegendentry{\texttt{LW~Plate} ($d=0.5\text{ cm}$)}
+  \addplot[crimson, very thick] coordinates {
+    (0.5,0.2439) (1.0,0.4604) (1.5,0.6330) (2.0,0.7593) (2.5,0.8459) (3.0,0.9027) (4.0,0.9614)
+  };
+  \addlegendentry{\texttt{LW~Wide} $[15^\circ,165^\circ]$ ($\approx\tanh\tfrac{x}{2}$)}
+  \addplot[amber, very thick, dashed] coordinates {
+    (0.5,0.2424) (1.0,0.4513) (1.5,0.6089) (2.0,0.7154) (2.5,0.7813) (3.0,0.8191) (4.0,0.8485)
+  };
+  \addlegendentry{\texttt{LW~$4\pi$} (edge-capped)}
+  \addplot[gray!75!black, thick, densely dotted] coordinates {
+    (0.5,0.2145) (1.0,0.4102) (1.5,0.5743) (2.0,0.7026) (2.5,0.7973) (3.0,0.8643) (4.0,0.9414)
+  };
+  \addlegendentry{Gauss proxy ($\eta_G=2.04$)}
+\end{axis}
+\begin{axis}[
+  at={(v51a.east)}, anchor=west, xshift=1.85cm,
+  width=0.43\linewidth,
+  height=4.8cm,
+  xlabel={Polar angle $\theta$ (deg) from $+z$ beam axis},
+  ylabel={Band-integrated $P_c(\theta)$ ($0.5$--$15\text{ GHz}$)},
+  xmin=0, xmax=92,
+  ymin=0.0, ymax=0.95,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.4pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Angular Profile at $10\text{ MV}$, $x = 2.0$}
+]
+  \addplot[ink, dotted, thick] coordinates {(0,0.7616) (92,0.7616)};
+  \addlegendentry{Stationary $\tanh(1) = 0.7616$}
+  \addplot[crimson, very thick] coordinates {
+    (0.5,0.0789) (1.0,0.0723) (2.0,0.1030) (3.0,0.3004) (5.0,0.6489) (8.0,0.7223)
+    (12.0,0.7260) (15.0,0.7472) (20.0,0.7555) (30.0,0.7587) (45.0,0.7605)
+    (60.0,0.7615) (75.0,0.7617) (85.0,0.7617) (90.0,0.7617)
+  };
+  \addlegendentry{Free hard-edged mirror}
+  \addplot[violet, very thick, dashed] coordinates {
+    (0.5,0.4165) (1.0,0.4088) (2.0,0.4328) (3.0,0.6052) (5.0,0.8280) (8.0,0.8091)
+    (12.0,0.7660) (15.0,0.7691) (20.0,0.7696) (30.0,0.7974) (45.0,0.8548)
+    (60.0,0.8266) (75.0,0.7799) (85.0,0.7637)
+  };
+  \addlegendentry{With HV plate ($d = 0.5\text{ cm}$)}
+  \addplot[amber, thin, dotted, forget plot] coordinates {(15.0,0.0) (15.0,0.95)};
+  \node[anchor=north west, font=\scriptsize, color=amber] at (axis cs:16.0, 0.65) {$\theta_{\min}=15^\circ$};
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Exact Stage~1 Li\'enard--Wiechert predictions for the $10\text{ MV}$ design point ($0.50$--$15.0\text{ GHz}$ lab band).}
+\emph{(a)}~Across $x \in [0.5, 4.0]$, \texttt{LW~Wide} ($[15^\circ,165^\circ]$) matches stationary $\tanh(x/2)$ to $< 0.003$, \texttt{LW~$4\pi$} saturates near $0.85$ due to exit/entry edge cones, and a flush HV plate ($d = 0.5\text{ cm}$) biases $P_c$ upward by $+3.5$ to $+5.5$ pts.
+\emph{(b)}~Polar-angle profile at $x = 2.0$ showing the $1/\gamma_0 = 2.8^\circ$ edge-radiation collapse, the flat $15^\circ$--$90^\circ$ Unruh--Maxwell plateau ($0.7617$), and the $+9.4$ pt plate distortion near $45^\circ$.}
+\label{fig:v51-curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\linewidth,
+  height=4.4cm,
+  xmode=log,
+  xlabel={Laboratory frequency $f$ (GHz) at $\theta = 30^\circ$, $10\text{ MV}$ mirror, $x = 2.0$},
+  ylabel={Frequency-resolved $P_c(f)$},
+  xmin=0.14, xmax=33,
+  ymin=-0.62, ymax=1.12,
+  xtick={0.2,0.5,1,2,5,10,20,30},
+  xticklabels={0.2,0.5,1,2,5,10,20,30},
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.95, inner sep=1.4pt}
+]
+  \fill[gray!14] (axis cs:0.14,-0.62) rectangle (axis cs:0.439,1.12);
+  \addplot[ink, dashed, thick, forget plot] coordinates {(0.439,-0.62) (0.439,1.12)};
+  \addplot[ink, dotted, thick] coordinates {(0.14,0.7616) (33,0.7616)};
+  \addlegendentry{Stationary $\tanh(1) = 0.7616$}
+  \addplot[crimson, very thick, mark=*, mark size=1.4pt] coordinates {
+    (0.15,0.8059) (0.25,0.8904) (0.40,0.8409) (0.50,0.8049) (0.743,0.7521)
+    (1.0,0.7280) (1.5,0.7226) (2.0,0.7360) (3.0,0.7643) (4.0,0.7724)
+    (5.0,0.7644) (7.0,0.7556) (10.0,0.7644) (15.0,0.7677) (20.0,0.7761) (30.0,0.8289)
+  };
+  \addlegendentry{Free mirror ($\approx 0.76$)}
+  \addplot[violet, very thick, dashed, mark=square*, mark size=1.4pt] coordinates {
+    (0.15,0.8817) (0.25,0.8234) (0.40,0.7599) (0.50,0.7490) (0.743,0.7591)
+    (1.0,0.7852) (1.5,0.8407) (2.0,0.8861) (3.0,0.9443) (4.0,0.9717)
+    (5.0,0.9303) (7.0,-0.4656) (10.0,0.6016) (15.0,0.9926) (20.0,0.3002) (30.0,-0.3786)
+  };
+  \addlegendentry{HV plate $d=0.5\text{ cm}$ ($+0.99$ to $-0.47$)}
+  \node[anchor=center, font=\scriptsize, color=ink] at (axis cs:0.245, 0.44) {$\mathrm{TE}_{11}$ cutoff};
+  \node[anchor=center, font=\scriptsize, color=ink] at (axis cs:0.245, 0.26) {$0.439\text{ GHz}$};
+\end{axis}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{\textbf{Laboratory-frame frequency spectrum $P_c(f)$ at $\theta = 30^\circ$ ($10\text{ MV}$ design point, $x = 2.0$).}
+Shaded region ($f < 0.439\text{ GHz}$) is cut off in an $R_{\mathrm{ap}} = 20\text{ cm}$ cylindrical vessel. Above cutoff, free-space hard-edged emission tracks $\tanh(1) = 0.7616$ smoothly across $0.7$--$20\text{ GHz}$, whereas a flat conducting HV plate at $d = 0.5\text{ cm}$ produces dramatic Lloyd's-mirror phase-shift interference reversing the helicity sign to $-0.466$ at $7\text{ GHz}$ and $-0.379$ at $30\text{ GHz}$.}
+\label{fig:v51-lloyd}
+\end{figure}
+
+\sechead{5. Signal Budget, Laboratory Coherence Condition, and Quantified Systematics}
+
+\subhead{Exact Coherent Signal Budget and Space-Charge Cap (Concerns~2.6 \& 2.7.3)}
+In the wide-angle $0.50$--$15.0\text{ GHz}$ band at $x = 2.0$ ($10\text{ MV}$, $E_\perp = 10\text{ eV}$), the single-electron yields are $N_{\mathrm{co}} = 2.88 \times 10^{-6}$ ($E_{\mathrm{co}}^{(1)} = 9.56 \times 10^{-30}\text{ J}$) and $N_{\mathrm{ctr}} = 3.95 \times 10^{-7}$ ($E_{\mathrm{ctr}}^{(1)} = 1.30 \times 10^{-30}\text{ J}$). Incoherent microwave detection is impossible; coherent bunch emission ($\propto N^2$) is mandatory. Because a static mirror is time-translation invariant, an electron bunch with injection arrival-time spread $\sigma_t$ ($c\sigma_t = \sigma_z^{\mathrm{in}}$) and transverse radius $\sigma_r$ carries the exact 3D coherent form factor
+\begin{equation}
+ |F(\omega, \theta)|^2 \;=\; \exp\!\left(-\omega^2 \sigma_t^2 - \frac{\omega^2 \sigma_r^2 \sin^2\theta}{c^2}\right).
+ \label{eq:v51-coh}
+\end{equation}
+Thus coherence across the upper laboratory band ($f \sim 8$--$26\text{ GHz}$) requires \textbf{sub-centimeter} bunches ($\sigma_t \lesssim 5$--$15\text{ ps}$, $c\sigma_t = 1.5$--$4.5\text{ mm}$, $\sigma_r \le 2$--$5\text{ mm}$), not the turnaround-only $10$--$20\text{ cm}$ scale of v5.0. Simultaneously, at the turning point ($v_z = 0$), the pancake space-charge field $E_{\mathrm{sc}} \approx N e / (4\pi\varepsilon_0 \sigma_r^2)$ must satisfy $E_{\mathrm{sc}} \le 5 \times 10^{-4} E_z$ so that transverse space-charge kicks over $\Delta t_{\mathrm{turn}} \sim c/a = 68\text{ ps}$ remain $< 0.1\,\beta_\perp$ and preserve both $a(\tau)$ and the $10\text{ eV}$ cyclotron orbit. Table~\ref{tab:v51-budget} integrates Eq.~\eqref{eq:v51-coh} directly against the exact Stage~1 Li\'enard--Wiechert spectrum at $Q_{\mathrm{safe}}$ with conservative collection efficiency $\eta_{\mathrm{det}} = 0.10$ and $T_{\mathrm{sys}} = 100\text{ K}$ receiver noise over $BT = 10$ temporal modes ($E_{\mathrm{noise}} = k_B T_{\mathrm{sys}} BT = 1.38 \times 10^{-20}\text{ J}$).
+
+\textbf{Polarimeter and $m = 0$ isolation budget:} Cross-polarization leakage $\varepsilon$ between $m = -1$ and $m = +1$ gives $P_c^{\mathrm{meas}} = (1 - 2\varepsilon)P_c$, so $-25$ to $-30\text{ dB}$ isolation limits bias to $0.15$--$0.5$ pts. Crucially, Stage~1 uncovers a much stricter isolation requirement: $m = 0$ longitudinal bremsstrahlung ($N_{m=0} = 3.20 \times 10^{-2}/e^-$ in $[15^\circ, 165^\circ]$) exceeds $N_{\mathrm{co}}$ by \textbf{$1.1 \times 10^4$}. Rejecting $m = 0$ leakage below $0.5\%$ of $N_{\mathrm{ctr}}$ therefore requires \textbf{$> 55$--$60\text{ dB}$ common-mode $m = 0$ rejection}, achieved jointly by an azimuthally symmetric phased-antenna ring ($N \ge 4$ elements weighted by $e^{\pm\iu\phi_k}$) or $\mathrm{TE}_{11}$ orthomode coupler \emph{and} kick-ON minus kick-OFF ($E_\perp = 0$) baseline subtraction.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\caption{\textbf{Exact Stage~1 space-charge-limited coherent signal budget ($10\text{ MV}$, $x = 2.0$, wide-angle $[15^\circ,165^\circ]$, $0.50$--$15.0\text{ GHz}$).}
+Bunch charge is capped at $E_{\mathrm{sc}} \le 5 \times 10^{-4} E_z$ to preserve the $10\text{ eV}$ orbit at turnaround; $\eta_{\mathrm{det}} = 0.10$, $E_{\mathrm{noise}} = 1.38 \times 10^{-20}\text{ J}$ ($T_{\mathrm{sys}} = 100\text{ K}$, $BT = 10$).}
+\label{tab:v51-budget}
+\vspace{2pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\sigma_t$ (ps) & $\sigma_r$ (mm) & $\sigma_z^{\mathrm{in}}$ / $\Delta z_{\mathrm{turn}}$ (mm) & $Q_{\mathrm{safe}}$ (pC) & $P_c^{\mathrm{coh}}(E)$ & $E_{\mathrm{co}}^{\mathrm{shot}}$ (J) & $E_{\mathrm{ctr}}^{\mathrm{shot}}$ (J) & $\mathrm{SNR}_{\mathrm{ctr}}$ (1-shot) \\
+\midrule
+$5.0$  & $2.0$  & $1.5$ / $0.05$  & $5.56$   & $0.7604$ & $1.05 \times 10^{-15}$ & $1.43 \times 10^{-16}$ & $1.0 \times 10^4$ \\
+$\mathbf{10.0}$ & $\mathbf{3.0}$ & $\mathbf{3.0\text{ / }0.22}$ & $\mathbf{12.52}$ & $\mathbf{0.7600}$ & $\mathbf{4.38 \times 10^{-15}}$ & $\mathbf{5.97 \times 10^{-16}}$ & $\mathbf{4.3 \times 10^4}$ \\
+$15.0$ & $5.0$  & $4.5$ / $0.49$  & $34.77$  & $0.7592$ & $2.47 \times 10^{-14}$ & $3.39 \times 10^{-15}$ & $2.5 \times 10^5$ \\
+$50.0$ & $10.0$ & $15.0$ / $4.91$ & $139.08$ & $0.7570$ & $7.69 \times 10^{-14}$ & $1.06 \times 10^{-14}$ & $7.7 \times 10^5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\caption{\textbf{Quantified Stage~1 systematics budget ($10\text{ MV}$ design point, $x = 2.0$, $0.50$--$15.0\text{ GHz}$, reference $P_c^{\mathrm{wide}} = 0.7593$).} Directly addresses Concerns~2.1 and~2.7(1)--(4) of \texttt{antrefv5.pdf}.}
+\label{tab:v51-sys}
+\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}Y@{}}
+\toprule
+\textbf{Systematic} & \textbf{Stage~1 Computed Magnitude} & \textbf{Mitigation / Domain Tolerance} \\
+\midrule
+1. Edge radiation (2.7.1) & Forward $0$--$10^\circ$: $P_c = 0.499$; full $4\pi$: $0.7154$ (hard) vs.\ $0.7163$ (smooth); wide $[15^\circ,165^\circ]$: $0.7593$ (both). & Exclude $\theta < 15^\circ$ and $\theta > 165^\circ$ beam cones; retains $76\%$ of $4\pi$ yield and recovers $\tanh(x/2)$ to $< 0.003$. \\
+2. HV-plate image (2.1) & $[15^\circ,85^\circ]$ $P_c$: $+0.8035$ ($d=0.5\text{ cm}$, $+4.44$ pts), $+0.7717$ ($2\text{ cm}$), $+0.7421$ ($5\text{ cm}$), $+0.7588$ ($20\text{ cm}$). & Recess turnaround $d \ge 10$--$20\text{ cm}$ behind open-bore ring electrode ($< 0.1$ pt broadband bias); pre-compute exact 3D FDTD/PIC chamber. \\
+3. Stray $B_z$ drift (2.7.2) & $L_{\mathrm{drift}} = 0 \to 100\text{ cm/side}$: $P_c(4\pi)$ shifts $+0.7154 \to +0.7250$ ($+0.96$ pts); $P_c(\text{wide})$ shifts $+0.7593 \to +0.7596$ ($+0.03$ pts). & Coasting $\gamma_0 = 20.6$ cyclotron radiation is beamed into $1/\gamma_0 = 2.8^\circ$; wide-angle $[15^\circ,165^\circ]$ detection suppresses drift dilution $30\times$. \\
+4. Space charge (2.7.3) & At $E_{\mathrm{sc}} \le 5 \times 10^{-4} E_z$, $Q_{\mathrm{safe}} = 5.6$--$139\text{ pC}$ for $\sigma_r = 2$--$10\text{ mm}$; coherent $P_c(E) = 0.757$--$0.760$. & Cap charge at $Q_{\mathrm{safe}}$; still achieves single-shot $\mathrm{SNR} > 10^4$ via $N^2$ coherence (Table~\ref{tab:v51-budget}). \\
+5. Alignment \& $\kappa_2$ (2.7.4) & Exact FS at $10\text{ eV}$: $\kappa_2/\kappa_1 = 0.00689$ ($x=2, 0^\circ$), $0.00879$ ($x=4, 0^\circ$), $0.00743$ ($0.5^\circ$ tilt), $0.0131$ ($2^\circ$ tilt); $I_{\mathrm{FS}}/a_E^2 \ge 0.99987$. & State explicit straight-line tolerance $\kappa_2/\kappa_1 \le 10^{-2}$ ($E_\perp \lesssim 10\text{ eV}$, $E_z$--$B_z$ alignment $< 1^\circ$). \\
+6. $m = 0$ brems.\ (new) & $N_{m=0}/N_{\mathrm{co}} = 1.1 \times 10^4$ in $[15^\circ, 165^\circ]$ ($7.9 \times 10^4$ at $3^\circ$). & Azimuthal $m = \pm 1$ phased array / $\mathrm{TE}_{11}$ coupler + kick-ON/OFF subtraction ($> 55$--$60\text{ dB}$ $m = 0$ rejection). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\sechead{6. Staged Roadmap, Pre-Registered Decision Rule, and Unreviewed Future Work}
+
+Following Section~3 of \texttt{antrefv5.pdf}, we separate the program into three clean stages:
+\begin{enumerate}
+ \item \textbf{Stage~1 (Complete, hardware-free):} Exact relativistic Li\'enard--Wiechert $m \in \{-1, 0, +1\}$ computation for finite hard-edged and smooth electrostatic mirrors with conducting-plate image dipoles, lab-band $\mathrm{TE}_{11}$ cutoffs, drift dilution, and coherent bunch budgets (this manuscript and script \texttt{lienard\_wiechert\_mirror.py} in \texttt{toi\_ablation/}). Because both parties agree classical Maxwell governs lab radiation, building hardware is not required to dispose of \texttt{Fork~A1-ret}.
+ \item \textbf{Stage~2 (Full-chamber 3D Maxwell/PIC):} Before any hardware commitment, compute the full as-built 3D finite-bore FDTD/PIC prediction (ring electrodes, vacuum ports, pulsed-HV fringe ramps, and 6D bunch emittance) across $\ge 5$ values of $x \in [0.5, 4.0]$ varied by $B_z$ alone at fixed $E_z$.
+ \item \textbf{Stage~3 (Optional pulsed-HV experiment---motivated as a classical Unruh signature):} If executed, the measurement is motivated primarily as a first direct laboratory measurement of the classical Unruh-thermality helicity law $P_c = \tanh(\pi c B_z/E_z)$ in a recessed wide-angle mirror, rather than expecting a departure from Maxwell. Pre-registered decision rule: \texttt{Fork~A1-ret} is falsified if measured $P_c(x)$ matches the pre-published Stage~2 Maxwell curve within stated uncertainties and rejects \texttt{A1-ret} by $> 5\sigma$ at $\ge 2$ values of $x$; claiming any departure from Maxwell requires the mirror-image $> 5\sigma$ condition, replication at a second $(E_z, B_z)$ pair with identical $x$, and verified helicity inversion under $B_z \to -B_z$.
+\end{enumerate}
+
+\textbf{Unreviewed future work (\texttt{Version~B}, Concern~2.9):} With modular-scale \texttt{Version~A1} excluded by classical retarded electrodynamics, any physical role for the $\nu = \tfrac{1}{2}$ compact-support Droplet shifts to strong-gravity and nonlinear horizon regimes (\texttt{Version~B}), such as regular black-hole core echoes, $O(\tau_H^4)$ quadratic-gravity mass ratios ($m_2/m_0 = \sqrt{10}$), or gravitational-superposition fission once a complete CPTP off-diagonal master equation $\rho_{LR}(T)$ exists. We state explicitly that none of these \texttt{Version~B} targets was reviewed in \texttt{antrefv4.pdf} or \texttt{antrefv5.pdf}; they are named strictly as unreviewed future work, not established alternatives.
+
+\vspace{1.5pt}
+\begingroup
+\footnotesize\raggedright
+\renewcommand{\refname}{}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1.1pt}\setlength{\parskip}{0pt}
+\vspace{-1.6em}
+\bibitem{unruhwald}
+W.\ G.\ Unruh \& R.\ M.\ Wald, ``What happens when an accelerating observer detects a Rindler particle,'' \emph{Phys.\ Rev.\ D} \textbf{29}, 1047--1056 (1984).
+
+\bibitem{hms92}
+A.\ Higuchi, G.\ E.\ A.\ Matsas, \& D.\ Sudarsky, ``Bremsstrahlung and zero-energy Rindler photons,'' \emph{Phys.\ Rev.\ D} \textbf{45}, R3308(R) (1992); ``Bremsstrahlung and Fulling--Davies--Unruh thermal bath,'' \emph{Phys.\ Rev.\ D} \textbf{46}, 3450--3457 (1992).
+
+\bibitem{cozzella2017}
+G.\ Cozzella, A.\ G.\ S.\ Landulfo, G.\ E.\ A.\ Matsas, \& D.\ A.\ T.\ Vanzella, ``Proposal for Observing the Unruh Effect using Classical Electrodynamics,'' \emph{Phys.\ Rev.\ Lett.} \textbf{118}, 161102 (2017), \href{https://arxiv.org/abs/1701.03446}{arXiv:1701.03446}.
+
+\bibitem{rodriguez2026tracking}
+C.\ C.\ Rodr\'iguez, \emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions}, \href{https://arxiv.org/abs/2603.13613}{arXiv:2603.13613} (2026).
+
+\bibitem{sfi}
+C.\ C.\ Rodr\'iguez, \emph{There Is No Time, Only Uncertainty: Emergent Lorentzian Spacetime, Static Causal Horizons, and the Hilbert Action from Unnormalized Bounded Ignorance}, repository \href{https://github.com/zeugirdoR/spacetime-from-ignorance}{\texttt{zeugirdoR/spacetime-from-ignorance}} (2026).
+
+\bibitem{locallean}
+C.\ C.\ Rodr\'iguez, \emph{LocalRindlerHorizon.lean} (Theorems L1--L3: integer algebraic and sign identities machine-checked in bare-kernel Lean~4.36.0) and \texttt{toi\_ablation/lienard\_wiechert\_mirror.py}, repository \href{https://github.com/zeugirdoR/epistemic-relativity}{\texttt{zeugirdoR/epistemic-relativity}} (2026).
+
+\bibitem{antref}
+Claude (Anthropic), \emph{Referee Reports on Versions 4.1 and 5.0}, \texttt{paper/antrefv4.pdf} (19 December 2026) and \texttt{paper/antrefv5.pdf} (20 December 2026).
+
+\bibitem{letaw}
+J.\ R.\ Letaw, ``Stationary world lines and the vacuum excitation of noninertial detectors,'' \emph{Phys.\ Rev.\ D} \textbf{23}, 1709 (1981).
+
+\bibitem{bellleinaas}
+J.\ S.\ Bell \& J.\ M.\ Leinaas, ``The Unruh effect and quantum fluctuations of electrons in storage rings,'' \emph{Nucl.\ Phys.\ B} \textbf{284}, 488--508 (1987).
+
+\bibitem{firas}
+D.\ J.\ Fixsen \emph{et al.}, ``The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set,'' \emph{Astrophys.\ J.} \textbf{473}, 576 (1996); D.\ J.\ Fixsen, \emph{Astrophys.\ J.} \textbf{707}, 916 (2009).
+\end{thebibliography}
+\endgroup
+
+\end{document}
