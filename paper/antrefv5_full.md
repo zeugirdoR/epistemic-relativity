@@ -7,6 +7,7 @@
 `toi_ablation/audit_antrefv4.py`, `toi_ablation/antrefv4_audit_report.json`  
 **Previous report:** `paper/antrefv4.md` (19 December 2026), cited below as R1  
 **Referee:** Claude (Anthropic), 20 December 2026  
+**Addendum:** Appendix D, added 22 December 2026 (a termination-proof Maxwell baseline and the sharpest available test)  
 **Recommendation:** Major revision. The author accepted every point of R1 and the manuscript is much improved. Three problems remain. (1) Version A1, with the commitments now stated for it, already implies the Maxwell result for the proposed measurement, so there is nothing left for the apparatus to decide. (2) Table 1 is not the Maxwell prediction for the mirror; a direct integration gives values from 0.04 to 0.77 at x = 2 depending on how the trajectory ends, and the author's own audit file contains one of these values without reporting it. (3) The mirror is neither free space nor an existing facility. I recommend closing A1 on paper and, if an experiment is still wanted, recasting it as described in Section 4.
 
 ---
@@ -148,7 +149,7 @@ The response says every calculation in R1 was "independently verified" by `audit
 - the longitudinal-acceleration background and the receiver mode purity needed to reject it;
 - a yield, a coherence budget and a space-charge budget.
 
-One result from 3.2 is useful for the design. With B_z uniform well beyond the gap on the detector side, and the band chosen below f_c, a hard-edged E_z costs almost nothing: at f/f_c = 0.3 and x = 2 I obtain P_c = 0.766 (10 MV) and 0.762 (15 MV), against the ideal 0.762. The price is solenoid length. After the gap the electron advances γ₀β₀λ_c ≈ 8 m per gyration, and the field must stay uniform over several gyrations or end adiabatically.
+One result from 3.2 is useful for the design. With B_z uniform well beyond the gap on the detector side, and the band chosen below f_c, a hard-edged E_z costs almost nothing: at f/f_c = 0.3 and x = 2 I obtain P_c = 0.766 (10 MV) and 0.762 (15 MV), against the ideal 0.762. The price is solenoid length. After the gap the electron advances γ₀β₀λ_c ≈ 8 m per gyration, and the field must stay uniform over several gyrations or end adiabatically. *[Superseded 22 December: this understates the requirement, and an adiabatic ending does not help. See Appendix D.3.]*
 
 **Step 3. Keep the calibrations.** The B_z → −B_z reversal is already in the decision rule. Add a run with E_z = 0, where the bunch drifts through B_z and emits pure cyclotron radiation with P_c = 1 under any hypothesis. This measures polarimeter cross-talk in place.
 
@@ -282,3 +283,93 @@ Output: κ₂/κ₁ = 2.0 × 10⁻³ to 8.9 × 10⁻³; κ₃/κ₁ = 0.0796, 0.
 2. **Aperture criterion (R1, 3.4 and 4.6).** R1 asked for clear aperture much larger than c²/a. That is necessary, not sufficient. The relevant scale for the radiated field is λ_c ≈ 20 c²/a at x = 2, and R1 did not consider the electrodes that a static mirror requires.
 3. **Prior work (R1, Section 4).** R1 presented the classical-limit argument without citing Higuchi–Matsas–Sudarsky or Cozzella et al.
 4. **Landau number (R1, 4.4).** "n is 10⁴–10⁶ for eV-scale transverse energy" holds for fields near 0.1 T, not for the 40 T of v4.1, where n is of order 10²–10³.
+
+## Appendix D. Addendum of 22 December 2026: the sharpest available test
+
+After the report was delivered the author asked whether any configuration exists in which the standard prediction is sharp and the droplet's is clearly different. This appendix gives the computation. It does not review Version 5.1 or `response_to_antrefv5.md` (commits `cb30505`, `d8dae23`), apart from the one spot check in D.4. The script is `toi_ablation/helicity_baseline_uniform_B.py`. Lengths d are in units of c²/a ≈ 2.04 cm.
+
+### D.1 On axis, with uniform B_z beyond the gap, the Maxwell value does not depend on the field edge
+
+I repeated the direct integration of A.1 with the charge gyrating freely before and after the gap, and with E_z(z) given a smooth tanh edge of width d in place of a hard edge. The trajectory is integrated numerically; the free-gyration sections are closed-form. Values are the on-axis Maxwell P_c at x = 2, as a range over f/f_c = 0.3 to 3.
+
+| Edge width d | 0.05 (1 mm) | 2 (4 cm) | 5 (10 cm) | 10 (20 cm) |
+|---|---|---|---|---|
+| 10 MV | 0.756–0.775 | 0.757–0.775 | 0.758–0.776 | 0.767–0.787 |
+| 25 MV | 0.758–0.760 | 0.758–0.760 | 0.758–0.760 | 0.758–0.760 |
+
+The ideal value is tanh(1) = 0.762. At 10 MV the widest edge reduces the field at the turning point by 2%, which accounts for the last column. The voltage sets how clean the band is. For d = 2 the range at x = 2 is 0.84–0.97 at 1 MV, 0.72–0.85 at 3 MV, 0.72–0.81 at 5 MV, 0.757–0.775 at 10 MV and 0.758–0.760 at 25 MV. About 10 MV is the minimum.
+
+### D.2 The droplet value in the same configuration
+
+A1 gives no field equation, so it has no derived value for a finite apparatus (3.2, last paragraph). The sharpest statement it can make is a postulate: the droplet ratio R_A = [1 − x/2]²₊ holds locally, so that no wrong-sense photon is emitted once x ≥ 2. I use that here. Maxwell ranges are for edge width d = 5 and f/f_c = 0.3 to 3.
+
+| x | Maxwell, 10 MV | Maxwell, 25 MV | tanh(x/2) | Droplet, local rule | Gap (25 MV) |
+|---|---|---|---|---|---|
+| 0.5 | 0.24–0.37 | 0.23–0.29 | 0.245 | 0.280 | none |
+| 1.0 | 0.43–0.54 | 0.46–0.49 | 0.462 | 0.600 | +0.11 |
+| 1.5 | 0.62–0.68 | 0.63–0.65 | 0.635 | 0.882 | +0.24 |
+| 1.75 | 0.70–0.73 | 0.70–0.71 | 0.704 | 0.969 | +0.26 |
+| 2.0 | 0.76–0.78 | 0.758–0.760 | 0.762 | 1.000 | +0.24 |
+| 2.5 | 0.84–0.85 | 0.84–0.85 | 0.848 | 1.000 | +0.15 |
+| 3.0 | 0.90–0.90 | 0.90–0.90 | 0.905 | 1.000 | +0.10 |
+| 4.0 | 0.95–0.96 | 0.96–0.96 | 0.964 | 1.000 | +0.04 |
+
+The gap is 0.24 at x = 2, against the 0.07 of Table 1. A scan of B_z at fixed E_z from x = 1.5 to 3 separates the two curves by their shape: tanh(x/2) is smooth, the droplet curve reaches 1 at x = 2 and stays there. Below x ≈ 1 the two cannot be told apart.
+
+This is the clearest statement of what would falsify Maxwell electrodynamics here: a rotation-sense polarisation above about 0.9 at x = 2, in a geometry for which the as-built Maxwell value has been computed to be 0.76. It does not change Section 3.1. The 0.76 is an integral of Maxwell's equations for a prescribed current. The 1.00 follows from no stated law, and the commitments of A1 as written in v5.0 give 0.76. For the droplet to predict 1.00 the author must state which lab-frame equation changes.
+
+### D.3 The on-axis version cannot be built at a reasonable length
+
+The clean on-axis value is the contribution of the gap and its two junctions with the free gyration. Whatever ends the outgoing gyration radiates into the same forward direction, and on axis it cannot be separated from the gap. Maxwell P_c at x = 2, 10 MV, when the outgoing gyration ends a distance D after the gap:
+
+| f = f_c (uniform B for ever: 0.758) | D = 2 m | 10 m | 50 m | 100 m | 400 m |
+|---|---|---|---|---|---|
+| Beam removed at D | 0.47 | 0.46 | −0.16 | −0.68 | 0.55 |
+| B_z ends abruptly at D | 0.10 | 0.10 | 0.04 | 0.02 | 0.07 |
+| B_z tapers to zero over 20 m at D | 0.41 | 0.58 | 0.43 | 0.43 | 0.74 |
+
+| f = 3 f_c (uniform B for ever: 0.775) | D = 2 m | 10 m | 50 m | 100 m | 400 m |
+|---|---|---|---|---|---|
+| Beam removed at D | 0.50 | 0.41 | 0.26 | 0.78 | 0.43 |
+| B_z ends abruptly at D | 0.28 | 0.24 | 0.12 | 0.21 | 0.00 |
+| B_z tapers to zero over 20 m at D | 0.84 | 0.95 | 0.97 | 0.90 | 0.89 |
+
+1. **The termination term does not decay with distance.** Its amplitude is comparable to the signal at any D. With the beam removed near D = 100 m, the value at f = f_c swings between −0.78 and +0.94 as D changes by one gyration pitch (8.3 m).
+2. **It can be removed only in time.** The termination radiation arrives later than the gap radiation by D/(2γ₀²c). One period of delay at 3 f_c needs D = 2γ₀²c/f ≈ 114 m. A clean gate needs several periods, so several hundred metres of uniform field with nothing in the beam path.
+3. **An adiabatic ending does not help.** As B_z falls, the Doppler-shifted cyclotron frequency of the coasting electron sweeps down through the observed band and radiates there in the cyclotron sense. The taper rows show the result.
+4. **The acceptance is narrow.** To first order in v⊥, the line-of-sight helicity at x = 2, 10 MV is 0.758, 0.761, 0.768, 0.818, 0.927 at 0°, 1°, 2°, 5°, 10° for f = f_c, and then changes sign by 20°. Finite acceptance raises the value towards the droplet's.
+
+Two statements in Section 4, Step 2 are therefore corrected. "Uniform over several gyrations" understates the requirement by more than an order of magnitude, and "or end adiabatically" is wrong. The on-axis extended-solenoid option is a clean limit, not a design.
+
+### D.4 At wide angles the rotation-sense ratio is clean without the long solenoid
+
+The ladder ratio counts photons by rotation sense about the beam axis, which away from the axis is the azimuthal harmonic of the field, not the line-of-sight helicity (3.4, point 2). Termination radiation from the coasting beam is confined to a cone of order 1/γ₀ about the axis. I integrated the two rotation-sense photon numbers over polar angle and over the lab band 0.5–15 GHz, with the first-order amplitude of D.3 and uniform B_z everywhere, for the 10 MV mirror.
+
+| x | Polar range | Edge width d | Rotation-sense P_c | tanh(x/2) |
+|---|---|---|---|---|
+| 1.0 | 25°–155° | 0.05 | 0.4613 | 0.4621 |
+| 1.0 | 25°–155° | 5 | 0.4615 | 0.4621 |
+| 1.5 | 30°–150° | 2 | 0.6345 | 0.6351 |
+| 2.0 | 25°–155° | 0.05 | 0.7609 | 0.7616 |
+| 2.0 | 25°–155° | 5 | 0.7611 | 0.7616 |
+| 2.0 | 30°–150° | 2 | 0.7611 | 0.7616 |
+| 3.0 | 30°–150° | 2 | 0.9049 | 0.9051 |
+
+These agree with tanh(x/2) to about 0.001 and do not depend on the field edge. Version 5.1 reports 0.7593 to 0.7596 at x = 2 for 15°–165° from its own solver, with B_z confined to the gap or extended by up to 1 m. The two calculations are independent and use different treatments of the field outside the gap. I take this as support for the wide-angle readout of v5.1 as the practical form of the test, and as a check on my off-axis formula. The angular range has to keep the coasting cyclotron line, at f = f_c/(γ₀ − cos θ · sinh η₀), out of the band; at x = 3 the range 25°–155° does not, and gives 0.920 in place of 0.905.
+
+The same table as D.2 then applies with the Maxwell column replaced by tanh(x/2) ± 0.003: Maxwell 0.76, droplet local rule 1.00 at x = 2.
+
+### D.5 What remains between this and a decisive test
+
+1. **Boundaries.** All of the above is free space. The gap is one comoving wavelength long at x = 2 (3.3). Version 5.1 reports that a conducting plate 0.5 cm behind the turning point raises the 15°–85° value by 4.4 points, towards the droplet's. The as-built value needs the full boundary calculation.
+2. **The axisymmetric background.** Radiation from the longitudinal acceleration is about 10⁴ times stronger than the signal (3.4, point 3). It carries no rotation sense, so it is removed by the azimuthal decomposition, to the accuracy of the receiver array.
+3. **The apparatus.** A 25 MV/m field over 40 cm at 10 MV has not been built (3.3), and D.1 shows that lower voltages do not give a clean band on axis. I did not repeat the voltage scan at wide angles.
+4. **The hypothesis.** D.2: the droplet value is a postulate until a lab-frame law is stated.
+
+### D.6 What was and was not checked in this appendix
+
+- **Checked by computation:** D.1 and D.2 (converged to 10⁻¹⁰ between 10⁶ and 4 × 10⁶ grid points; the hard-edge limit reproduces the "B_everywhere" row of A.1); the termination tables of D.3; the off-axis values; the wide-angle integrals of D.4 on a grid of 20–24 angles by 120–160 frequencies, which undersamples the interference fringes at the top of the band; the agreement between different grids and ranges suggests an accuracy of about 0.001.
+- **Argued, not computed:** the time-gating length in D.3; the statement that termination radiation is confined to the 1/γ₀ cone.
+- **Not independently checked:** the first-order off-axis amplitude. It reduces to the on-axis result at θ = 0 and reproduces tanh(x/2) at wide angles, which is evidence but not a proof.
+- **Not examined:** Version 5.1 and its solver, beyond comparing the one number in D.4; boundaries; the taper model in D.3 assumes v⊥ ∝ √B_z and ignores the change in pitch.
+
