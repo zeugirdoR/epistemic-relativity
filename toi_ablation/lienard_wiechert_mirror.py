@@ -566,24 +566,35 @@ def frenet_serret_exact(E_MVm: float, x: float, E_perp_eV: float, tilt_deg: floa
     u = np.array([gp, gp * bp, 0.0, 0.0])
     a1 = F_op(u)
     a2 = F_op(a1)
+    a3 = F_op(a2)
     k1_sq = -mink_dot(a1, a1)
     k1 = math.sqrt(max(0.0, k1_sq))
     # Frenet-Serret: e1 = a1 / k1; de1/ds = (a2 / k1) - (dk1/ds / k1) e1
-    # Note: dk1/ds = -(a1 . a2) / k1
     dk1_ds = -mink_dot(a1, a2) / k1
-    de1_ds = a2 / k1 - (dk1_ds / k1) * (a1 / k1)
+    e1 = a1 / k1
+    de1_ds = a2 / k1 - (dk1_ds / k1) * e1
     # de1/ds = k1 * u + k2 * e2  =>  k2^2 = -(de1_ds - k1*u)^2
-    perp = de1_ds - k1 * u
-    k2_sq = max(0.0, -mink_dot(perp, perp))
+    perp2 = de1_ds - k1 * u
+    k2_sq = max(0.0, -mink_dot(perp2, perp2))
     k2 = math.sqrt(k2_sq)
+    # Third curvature kappa_3 (exact for constant F^mu_nu when dk1/ds = dk2/ds = 0; general local formula at tilt=0)
+    if k2 > 1e-15:
+        perp3 = (a3 / k1 - k1 * a1) / k2 + k2 * e1 if abs(dk1_ds) < 1e-12 else np.zeros(4)
+        k3_sq = max(0.0, -mink_dot(perp3, perp3)) if abs(dk1_ds) < 1e-12 else float("nan")
+        k3 = math.sqrt(k3_sq) if not math.isnan(k3_sq) else float("nan")
+    else:
+        k3_sq, k3 = 0.0, 0.0
     I_FS = k1_sq - k2_sq
+    I_FS_4d = k1_sq - k2_sq - (k3_sq if not math.isnan(k3_sq) else 0.0)
     return {
         "x": x,
         "E_perp_eV": E_perp_eV,
         "tilt_deg": tilt_deg,
         "kappa1_over_aE": k1 / aE,
         "kappa2_over_kappa1": k2 / k1,
+        "kappa3_over_kappa1": (k3 / k1) if not math.isnan(k3) else None,
         "I_FS_over_aE2": I_FS / (aE**2),
+        "I_FS_4d_over_aE2": (I_FS_4d / (aE**2)) if not math.isnan(k3) else None,
     }
 
 
@@ -913,7 +924,15 @@ def main() -> None:
         E_ctr_shot_J = eta_det * (N_safe**2) * (E_ctr_coh_d * E_unit_J)
         snr_ctr_1shot = E_ctr_shot_J / E_noise_J
         dz_in_mm = C_LIGHT * st_s * 1e3
-        dz_turn_mm = (C_LIGHT**2 / p10["a_m_s2"]) * (math.sqrt(1.0 + (p10["a_m_s2"] * st_s / C_LIGHT) ** 2) - 1.0) * 1e3
+        dz_turn_m = (C_LIGHT**2 / p10["a_m_s2"]) * (math.sqrt(1.0 + (p10["a_m_s2"] * st_s / C_LIGHT) ** 2) - 1.0)
+        dz_turn_mm = dz_turn_m * 1e3
+        V_sc_V = (N_safe * E_CHG) / (4.0 * math.pi * EPS0 * sr_m)
+        V_eff_m3 = ((2.0 * math.pi) ** 1.5) * (sr_m**2) * max(dz_turn_m, 1e-5)
+        wp_sq = (N_safe / V_eff_m3) * (E_CHG**2) / (EPS0 * M_E)
+        wc_x2 = 2.0 * math.pi * p10["nu_c_x2_GHz"] * 1e9
+        wc_x05 = 0.25 * wc_x2
+        brillouin_x2 = wp_sq / (0.5 * wc_x2**2)
+        brillouin_x05 = wp_sq / (0.5 * wc_x05**2)
         row = {
             "sigma_t_ps": sigma_t_ps,
             "sigma_r_mm": sigma_r_mm,
@@ -921,6 +940,9 @@ def main() -> None:
             "dz_turn_mm": dz_turn_mm,
             "N_safe": N_safe,
             "Q_safe_pC": Q_safe_pC,
+            "V_sc_static_V": V_sc_V,
+            "brillouin_ratio_x2": brillouin_x2,
+            "brillouin_ratio_x05": brillouin_x05,
             "N_co_1e": N_co_1e,
             "N_ctr_1e": N_ctr_1e,
             "N_co_coh_1e_eff": N_co_coh,
@@ -935,7 +957,8 @@ def main() -> None:
         }
         signal_budget.append(row)
         print(
-            f"  sigma_t={sigma_t_ps:4.1f}ps, sigma_r={sigma_r_mm:4.1f}mm (Q_safe={Q_safe_pC:6.2f}pC): "
+            f"  sigma_t={sigma_t_ps:4.1f}ps, sigma_r={sigma_r_mm:4.1f}mm (Q_safe={Q_safe_pC:6.2f}pC, V_sc={V_sc_V:5.1f}V, "
+            f"Bril@x2={brillouin_x2:.2f}, @x0.5={brillouin_x05:.1f}): "
             f"Pc_E_coh={Pc_E_coh:.4f}, E_ctr_shot={E_ctr_shot_J:.2e} J, SNR_1shot={snr_ctr_1shot:.1e}"
         )
 

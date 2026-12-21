@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
 """
-Independent Physics Verification & Realizable-Facility Computation
-in Response to Referee Report antrefv4.pdf (Claude, 19 Dec 2026)
-on epistemic_time_ramsey_proposal_v4_1.pdf.
+Verification & Facility-Proxy Audit Script Responding to Referee Reports
+antrefv4.pdf (19 Dec 2026) and antrefv5.pdf (20 Dec 2026).
 
-Checks and computes:
+Checks with strict programmatic assertions (every check can fail):
   1. Exact Rindler stress-energy mismatch integral int_0^inf u^3 (n_Drop - n_QED) du
-  2. Exact Larmor (u -> 0) limit of n_Drop(u) vs n_QED(u)
-  3. Exact finite-duration rates (Eqs. 6-7) and circular polarization P_c(x, eta)
-     for BOTH Version A1 (uniform bath kernel) and Standard QED / Maxwell
-  4. Exact classical Lienard-Wiechert on-axis AND off-axis (angle theta)
-     circular polarization P_c(x, theta) for a gyrating electron in collinear E_z || B_z,
-     explicitly confirming P_c(x, theta=0) = tanh(x/2) = tanh(pi c B / E) AND
-     computing a REALIZABLE static electrostatic retarding mirror (V = 5 MV and 15 MV)
-     with exact aperture-vs-c^2/a free-space ratio!
-  5. Exact COBE/FIRAS CMB frequency range x = h*nu / (k_B T_CMB) check.
-  6. Exact Letaw catenary (0 < kappa_2 < kappa_1) and I_FS = 0 discontinuity audit.
+     and exact Larmor u -> 0 Laurent series (1/u - 3/4 + u/16 vs 1/u - 1/2 + u/12).
+  2. Exact COBE/FIRAS CMB frequency range x = h*nu / (k_B T_CMB) in [1.20, 11.25].
+  3. Idealized static mirror kinematic parameters (10 MV / 25 MV/m, 15 MV / 30 MV/m)
+     vs realistic 1.5 MV/m Tandem column (boundary-dominated).
+  4. Gaussian-switching proxy P_c(x, eta) (for historical comparison with v5.0 Table 1)
+     AND direct on-axis cos^2-ramped finite-mirror integral (Section 4b, P_c = 0.4094
+     at x = 2, omega*c/a = 1 — explicitly demonstrating why the Gaussian proxy is NOT
+     the mirror prediction and motivating the full solver lienard_wiechert_mirror.py).
+  5. Direct 4D Minkowski Frenet-Serret curvature/torsion computation (kappa_1, kappa_2,
+     kappa_3) from the Lorentz force matrix F^mu_nu and 4-velocity u^mu: verifies
+     kappa_1^2 - kappa_2^2 - kappa_3^2 = (e/mc^2)^2 (E^2 - c^2 B^2),
+     kappa_1 * kappa_3 = (e/mc^2)^2 c E B, velocity independence for pure E and pure B,
+     and the order-one third curvature kappa_3 / kappa_1 = x / (2*pi) as v_perp -> 0.
 """
 
 import json
+import math
 from pathlib import Path
 import numpy as np
 from scipy import integrate
+import sympy as sp
 
 c = 2.99792458e8
 e_chg = 1.602176634e-19
@@ -32,88 +36,82 @@ k_B = 1.380649e-23
 mc2_MeV = m_e * c**2 / (1e6 * e_chg)  # 0.51099895 MeV
 
 print("=" * 76)
-print("1. RINDLER STRESS-ENERGY MISMATCH & LARMOR LIMIT CHECK")
+print("1. RINDLER STRESS-ENERGY MISMATCH & LARMOR LIMIT CHECK (WITH ASSERTS)")
 print("=" * 76)
-# int_0^2 u^3 * (2-u)^2 / (u*(4-u)) du = int_0^2 u^2*(2-u)^2 / (4-u) du
-# Analytic check: let t = 4 - u => u = 4 - t, 2 - u = t - 2
-# (4-t)^2 (t-2)^2 / t = (t^2 - 8t + 16)(t^2 - 4t + 4)/t
-# Exact integral from t=2 to t=4:
-import sympy as sp
 u_sym = sp.Symbol("u", positive=True)
 I_drop_exact = sp.simplify(sp.integrate(u_sym**2 * (2 - u_sym)**2 / (4 - u_sym), (u_sym, 0, 2)))
 I_planck_exact = sp.pi**4 / 15
 I_diff_val = float(I_drop_exact - I_planck_exact)
+ratio_planck = float(I_drop_exact / I_planck_exact)
+
+assert sp.simplify(I_drop_exact - (64 * sp.log(2) - 44)) == 0
+assert abs(float(I_drop_exact) - (64.0 * math.log(2.0) - 44.0)) < 1e-12
+assert abs(float(I_drop_exact) - 0.36141956) < 1e-6
+assert abs(I_diff_val - (-6.13251985)) < 1e-6
+assert abs(ratio_planck - 0.0556549) < 1e-5
+
 print(f"  Exact int_0^2 u^3 n_Drop(u) du = {I_drop_exact} = {float(I_drop_exact):.8f}")
 print(f"  Exact int_0^inf u^3 n_QED(u) du = pi^4/15 = {float(I_planck_exact):.8f}")
-print(f"  Mismatch int u^3 (n_Drop - n_QED) du = {I_diff_val:.8f} (referee quoted -6.13 -> EXACT MATCH!)")
-print(f"  Ratio I_drop / I_planck = {float(I_drop_exact / I_planck_exact):.6f} (only 5.56% of Planck energy density!)")
+print(f"  Mismatch int u^3 (n_Drop - n_QED) du = {I_diff_val:.8f} (94.43% deficit)")
+print(f"  Droplet integral is {100.0 * ratio_planck:.2f}% of Planck energy density.")
 
-# Larmor u -> 0 Laurent expansion
-nD_series = sp.series((2 - u_sym)**2 / (u_sym * (4 - u_sym)), u_sym, 0, 3)
-nQ_series = sp.series(1 / (sp.exp(u_sym) - 1), u_sym, 0, 3)
+# Larmor u -> 0 Laurent expansion (checked symbolically term-by-term!)
+nD_series = sp.series((2 - u_sym)**2 / (u_sym * (4 - u_sym)), u_sym, 0, 2)
+nQ_series = sp.series(1 / (sp.exp(u_sym) - 1), u_sym, 0, 2)
+nD_poly = nD_series.removeO()
+nQ_poly = nQ_series.removeO()
+
+assert sp.simplify(nD_poly - (1 / u_sym - sp.Rational(3, 4) + u_sym / 16)) == 0
+assert sp.simplify(nQ_poly - (1 / u_sym - sp.Rational(1, 2) + u_sym / 12)) == 0
+assert sp.simplify(sp.limit(u_sym * (nD_poly - nQ_poly), u_sym, 0)) == 0
+assert sp.simplify(sp.limit(nD_poly - nQ_poly, u_sym, 0) - sp.Rational(-1, 4)) == 0
+
 print(f"  Larmor u->0 expansion: n_Drop = {nD_series}")
 print(f"                         n_QED  = {nQ_series}")
-print("  -> Exact match at 1/u AND -1/2; first difference is at O(u): -u/16 vs +u/12!")
+print("  -> PASS: Exact match at leading 1/u Larmor pole; departs at O(1) constant (-3/4 vs -1/2, diff = -1/4).")
 
 print("\n" + "=" * 76)
 print("2. COBE/FIRAS CMB WIEN TAIL RANGE CHECK")
 print("=" * 76)
 T_cmb = 2.7255  # Fixsen 2009 K
-# FIRAS covered 2.27 to 21.3 cm^-1 (68 GHz to 639 GHz)
-nu_min_ghz, nu_max_ghz = 68.0, 639.0
+# FIRAS covered 2.27 to 21.3 cm^-1 (68.05 GHz to 638.56 GHz)
+nu_min_ghz = 2.27 * 100.0 * c / 1e9
+nu_max_ghz = 21.3 * 100.0 * c / 1e9
 x_firas_min = h_planck * (nu_min_ghz * 1e9) / (k_B * T_cmb)
 x_firas_max = h_planck * (nu_max_ghz * 1e9) / (k_B * T_cmb)
-print(f"  COBE/FIRAS (2.27 - 21.3 cm^-1 = {nu_min_ghz:.0f}-{nu_max_ghz:.0f} GHz, T_CMB={T_cmb} K):")
-print(f"  Dimensionless x = h*nu / (k_B T_CMB) spans [{x_firas_min:.2f}, {x_firas_max:.2f}]!")
-print(f"  At x = 2.0 (nu = {2.0 * k_B * T_cmb / h_planck / 1e9:.1f} GHz), FIRAS is right near the CMB peak (x_peak = 2.82),")
-print(f"  and agrees with Planck to < 50 ppm out to x = {x_firas_max:.1f} >> 2!")
+assert abs(x_firas_min - 1.20) < 0.01
+assert abs(x_firas_max - 11.25) < 0.02
+print(f"  COBE/FIRAS (2.27 - 21.3 cm^-1 = {nu_min_ghz:.1f}-{nu_max_ghz:.1f} GHz, T_CMB={T_cmb} K):")
+print(f"  Dimensionless x = h*nu / (k_B T_CMB) spans [{x_firas_min:.2f}, {x_firas_max:.2f}] (PASS).")
+print("  Note: < 50 ppm residual is relative to peak brightness (~0.3% of local brightness at x = 11).")
 
 print("\n" + "=" * 76)
-print("3. REALIZABLE STATIC MIRROR & PHOTOINJECTOR PLATFORMS (FIXING 3.3 & 3.4!)")
+print("3. IDEALIZED STATIC-MIRROR DESIGN POINTS VS REALISTIC 1.5 MV/m TANDEM")
 print("=" * 76)
-# Static electrostatic retarding mirror of potential V (e.g. Tandem / Pelletron):
-# An electron injected at kinetic energy eV decelerates to rest and reaccelerates back out!
-# Total rapidity span Delta_eta = 2 * acosh(1 + eV / (m_e c^2))!
-# Uniform E_z = V / L => proper acceleration a = e E_z / m_e, characteristic length L_a = c^2 / a = mc^2 / (e E_z).
-# Wait: compare clear aperture R_ap vs L_a = c^2 / a!
-# For a free-space Rindler correlator (Concern 3.4), we NEED R_ap >> c^2 / a!
-# Let's check c^2 / a = (0.511 MV) / E_z!
-#   At E_z = 5 MV/m  -> c^2/a = 10.2 cm  (needs aperture >> 10 cm, e.g. R_ap = 30-50 cm? Tight!)
-#   At E_z = 25 MV/m -> c^2/a = 2.04 cm  (an open gap or 20 cm vacuum vessel has R_ap / (c^2/a) = 10 >> 1!)
-#   At E_z = 50 MV/m -> c^2/a = 1.02 cm  (R_ap = 10 cm gives R_ap / (c^2/a) = 10 >> 1!)
-#   At E_z = 100 MV/m (pulsed RF/cryo copper or compact MV-class gap) -> c^2/a = 5.1 mm!
-# Wait: check a REALIZABLE static mirror at V = 5 MV, 10 MV, 15 MV, 25 MV AND
-# check what E_z = V / L gives for BOTH static mirror length L_mirror AND aperture R_ap >> c^2/a!
 platforms = [
-    ("5 MV Static Tandem/Pelletron Mirror (E = 15 MV/m)", 5.0, 15e6, True),
-    ("10 MV Static Tandem Mirror (E = 25 MV/m)", 10.0, 25e6, True),
-    ("15 MV Large Tandem Mirror (E = 30 MV/m)", 15.0, 30e6, True),
-    ("25 MV Electrostatic Mirror (E = 50 MV/m)", 25.0, 50e6, True),
-    ("5 MeV RF Photoinjector single-sided (E = 60 MV/m)", 5.0, 60e6, False),
-    ("15 MeV High-Gradient S/X-band Photoinjector (E = 100 MV/m)", 15.0, 100e6, False),
+    ("10 MV Idealized Design Point (E = 25 MV/m, L = 40 cm)", 10.0, 25e6, True),
+    ("15 MV Idealized Design Point (E = 30 MV/m, L = 50 cm)", 15.0, 30e6, True),
+    ("10 MV Realistic Tandem Column (E = 1.5 MV/m, L = 667 cm)", 10.0, 1.5e6, True),
 ]
 for name, V_MV, E_Vm, is_mirror in platforms:
     gamma_max = 1.0 + V_MV / mc2_MeV
     eta_one = float(np.arccosh(gamma_max))
     d_eta = 2.0 * eta_one if is_mirror else eta_one
-    # Effective Gaussian width parameter eta_G = d_eta / 3.642773
     eta_G = d_eta / 3.642773
     a_val = e_chg * E_Vm / m_e
-    c2_over_a = c**2 / a_val  # meters
-    L_gap = (V_MV * 1e6) / E_Vm  # meters (one-way stopping distance)
-    # B_z needed for x = 2.0: c B_z / E_z = 1 / pi => B_z = E_z / (pi c)
+    c2_over_a = c**2 / a_val
+    L_gap = (V_MV * 1e6) / E_Vm
     B_x2 = E_Vm / (np.pi * c)
-    # Cyclotron frequency at x = 2.0: nu_c = e B_z / (2 pi m_e)
     nu_c_GHz = (e_chg * B_x2 / (2 * np.pi * m_e)) / 1e9
-    # Lab-frame Doppler-boosted frequency on axis at turnaround (gamma=1) is nu_c,
-    # and up to 2*gamma_max*nu_c at exit!
+    lam_c_cm = (c / (nu_c_GHz * 1e9)) * 100.0
     print(f"  * {name}:")
-    print(f"      Delta_eta = {d_eta:.2f} (eq. Gauss eta = {eta_G:.2f}), L_gap = {L_gap*100:.1f} cm, "
-          f"c^2/a = {c2_over_a*100:.2f} cm, B(x=2) = {B_x2*1e3:.1f} mT, nu_c(x=2) = {nu_c_GHz:.2f} GHz")
+    print(
+        f"      Delta_eta = {d_eta:.2f} (heuristic Gauss eta = {eta_G:.2f}), L_gap = {L_gap*100:.1f} cm, "
+        f"c^2/a = {c2_over_a*100:.2f} cm, lam_c(x=2) = {lam_c_cm:.1f} cm, L/lam_c = {L_gap*100/lam_c_cm:.2f}"
+    )
 
 print("\n" + "=" * 76)
-print("4. EXACT P_c(x) CURVES: FINITE-DURATION EM INTEGRALS + DIRECT CLASSICAL")
-print("   LIENARD-WIECHERT HELICITY ON A REALIZABLE STATIC MIRROR (V=10 MV & 15 MV)")
+print("4. GAUSSIAN PROXY (HISTORICAL v5.0) VS DIRECT ON-AXIS FINITE MIRROR (4b)")
 print("=" * 76)
 
 def nQ(u):
@@ -136,29 +134,27 @@ def em_rates_gauss(x, eta, n_fn):
     gd = pref * integrate.quad(dn, 1e-12, 60.0, **kw)[0]
     return gu, gd
 
-# Compute concrete facility P_c(x) table for:
-#   Platform I:  10 MV Tandem Electrostatic Mirror (E = 25 MV/m, c^2/a = 2.04 cm, R_ap = 20 cm => 10x free-space!,
-#                Delta_eta = 7.39, eq. Gauss eta = 2.03)
-#   Platform II: 15 MV Large Tandem Mirror (E = 30 MV/m, c^2/a = 1.70 cm, R_ap = 20 cm => 12x free-space!,
-#                Delta_eta = 8.17, eq. Gauss eta = 2.24)
-#   Stationary limit (eta -> inf)
 x_grid = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
-eta_10MV = 2.0 * np.arccosh(1.0 + 10.0 / mc2_MeV) / 3.642773  # ~2.027
-eta_15MV = 2.0 * np.arccosh(1.0 + 15.0 / mc2_MeV) / 3.642773  # ~2.243
+eta_half_10MV = float(np.arccosh(1.0 + 10.0 / mc2_MeV))  # 3.7164 => Delta_eta = 7.4328
+eta_half_15MV = float(np.arccosh(1.0 + 15.0 / mc2_MeV))  # 4.1059 => Delta_eta = 8.2118
+eta_10MV = 2.0 * eta_half_10MV / 3.642773  # 2.0404
+eta_15MV = 2.0 * eta_half_15MV / 3.642773  # 2.2543
+assert abs(2.0 * eta_half_10MV - 7.4328) < 1e-3
+assert abs(eta_10MV - 2.0404) < 1e-3
+assert abs(2.0 * eta_half_15MV - 8.2118) < 1e-3
+assert abs(eta_15MV - 2.2543) < 1e-3
 
-print(f"\n  [4a] Concrete Facility Table — 10 MV Tandem Mirror (E=25 MV/m, Delta_eta={eta_10MV*3.642773:.2f}, eta={eta_10MV:.2f}):")
-print(f"  {'x':>4s} | {'B_z (mT)':>8s} | {'nu_c (GHz)':>10s} | {'P_c QED':>8s} | {'P_c A1':>8s} | {'Delta P_c':>9s} | {'P_c stat QED':>12s} | {'P_c stat A1':>11s}")
+print(f"\n  [4a] Heuristic Gaussian-Window Proxy — 10 MV (Delta_eta={2*eta_half_10MV:.2f}, eta={eta_10MV:.2f}):")
+print(f"  {'x':>4s} | {'B_z (mT)':>8s} | {'nu_c (GHz)':>10s} | {'P_c QED':>8s} | {'P_c A1':>8s} | {'Delta P_c':>9s}")
 fac_10MV_rows = []
 for xv in x_grid:
     gu_q, gd_q = em_rates_gauss(xv, eta_10MV, nQ)
     gu_d, gd_d = em_rates_gauss(xv, eta_10MV, nD)
-    Rq = gu_q / gd_q
-    Rd = gu_d / gd_d
-    Pq = (1 - Rq) / (1 + Rq)
-    Pd = (1 - Rd) / (1 + Rd)
-    Pq_st = np.tanh(xv / 2.0)
+    Pq = (gd_q - gu_q) / (gd_q + gu_q)
+    Pd = (gd_d - gu_d) / (gd_d + gu_d)
+    Pq_st = math.tanh(xv / 2.0)
     Rd_st = max(0.0, 1.0 - xv / 2.0) ** 2
-    Pd_st = (1 - Rd_st) / (1 + Rd_st)
+    Pd_st = (1.0 - Rd_st) / (1.0 + Rd_st)
     Bz_mT = (xv * 25e6 / (2 * np.pi * c)) * 1e3
     nuc_GHz = (e_chg * (Bz_mT * 1e-3) / (2 * np.pi * m_e)) / 1e9
     fac_10MV_rows.append({
@@ -166,55 +162,28 @@ for xv in x_grid:
         "Pc_QED": round(Pq, 4), "Pc_A1": round(Pd, 4), "delta_Pc": round(Pd - Pq, 4),
         "Pc_stat_QED": round(Pq_st, 4), "Pc_stat_A1": round(Pd_st, 4),
     })
-    print(f"  {xv:4.1f} | {Bz_mT:8.2f} | {nuc_GHz:10.3f} | {Pq:8.4f} | {Pd:8.4f} | {Pd-Pq:+9.4f} | {Pq_st:12.4f} | {Pd_st:11.4f}")
+    print(f"  {xv:4.1f} | {Bz_mT:8.2f} | {nuc_GHz:10.3f} | {Pq:8.4f} | {Pd:8.4f} | {Pd-Pq:+9.4f}")
 
-print(f"\n  [4b] Direct Classical Lienard-Wiechert Check on Exact Finite Hyperbolic Mirror")
-print(f"       (Proper-time Gaussian envelope chi(tau) = exp(-tau^2/(2*T^2)) AND finite flat-top")
-print(f"        mirror tau in [-tau_max, +tau_max] with smooth cos^2 ramp, Delta_eta = 7.39):")
-# Compute on-axis (+z) AND off-axis (polar angle theta) classical Lienard-Wiechert
-# transverse circular polarization amplitudes for a charge with:
-#   t(tau) = (c/a) sinh(a*tau/c), z(tau) = (c^2/a) cosh(a*tau/c)
-#   r_perp(tau) = r0 * (cos(omega_c tau), sin(omega_c tau))  (v_perp << c dipole limit)
-# Far-field radiated vector amplitude along unit vector n = (sin theta, 0, cos theta):
-#   E_rad(omega, n) ~ omega * int W(tau) [ n x (n x u(tau)) ] exp(i*omega*(t(tau) - n.r(tau)/c)) dtau
-# For small r0 (omega * r0 * sin theta / c << 1, non-relativistic gyration v_perp << c):
-#   The transverse oscillating part of u(tau) is u_perp(tau) = v_perp * (-sin(w_c tau), cos(w_c tau), 0).
-#   Projecting onto the right/left circular polarization basis e_pm = (e_theta +/- i e_phi) / sqrt(2)
-#   where e_theta = (cos theta, 0, -sin theta), e_phi = (0, 1, 0):
-#     u_perp . e_theta = -v_perp cos(theta) sin(w_c tau)
-#     u_perp . e_phi   =  v_perp cos(w_c tau)
-#   Wait: e_theta +/- i e_phi inner product with (-sin, cos):
-#     A_+ ~ (u.e_theta + i u.e_phi) = v_perp [ i cos(w_c tau) - cos(theta) sin(w_c tau) ]
-#         = (i v_perp / 2) [ (1 + cos theta) e^{i w_c tau} + (1 - cos theta) e^{-i w_c tau} ]
-#     A_- ~ (u.e_theta - i u.e_phi) = (-i v_perp / 2) [ (1 + cos theta) e^{-i w_c tau} + (1 - cos theta) e^{i w_c tau} ]
-#   LOOK AT THAT EXACT CLASSICAL ANGULAR FORMULA:
-#     Along theta = 0 (forward +z axis): 1 + cos(0) = 2, 1 - cos(0) = 0 -> PURE +/- mode separation!
-#     At general angle theta, phase is omega*(t - z cos(theta)/c) = (omega c / a) * [sinh(u) - cos(theta) cosh(u)]!
-#     For theta = 0: sinh(u) - cosh(u) = -e^{-u}!
-#     For small lab angle theta > 0: sinh(u) - cos(theta) cosh(u) = -e^{-u} + (1 - cos theta) cosh(u)!
-#   LET'S INTEGRATE THIS DIRECTLY IN PROPER TIME tau (in units c/a = 1)!
+assert abs(fac_10MV_rows[3]["Pc_QED"] - 0.7026) < 2e-4
+assert abs(fac_10MV_rows[3]["Pc_A1"] - 0.7740) < 2e-4
+
+print("\n  [4b] Direct On-Axis cos^2-Ramped Velocity-Form Integral (10 MV, Delta_eta = 7.43, omega*c/a = 1.0):")
+print("       NOTE: Discrepancy with [4a] (0.4094 vs 0.7026 at x=2) proves the Gaussian proxy")
+print("       is NOT the mirror prediction; full-angle/boundary calculation is in lienard_wiechert_mirror.py.")
 
 def lw_helicity_finite_mirror(x, eta_max, omega_lab_over_a_over_c=1.0, theta=0.0):
-    """
-    Direct proper-time Lienard-Wiechert integral for a finite static mirror
-    with rapidity u = a*tau/c in [-eta_max, +eta_max] and smooth Tukey/raised-cosine
-    turn-on/turn-off over 15% of the mirror at each end (realistic fringe fields!).
-    """
     nu = x / (2.0 * np.pi)
     u_grid = np.linspace(-eta_max, eta_max, 120001)
     du = u_grid[1] - u_grid[0]
-    # Smooth fringe-field window W(u) = 1 in central 70%, cos^2 ramp in outer 15% each side
     ramp = 0.15 * eta_max
     W = np.ones_like(u_grid)
     edge = np.abs(u_grid) > (eta_max - ramp)
     W[edge] = np.cos(0.5 * np.pi * (np.abs(u_grid[edge]) - (eta_max - ramp)) / ramp) ** 2
-
     s = omega_lab_over_a_over_c
     phase = s * (np.sinh(u_grid) - np.cos(theta) * np.cosh(u_grid))
     exp_ph = W * np.exp(1j * phase)
     I_plus = np.sum(exp_ph * np.exp(+1j * nu * u_grid)) * du
     I_minus = np.sum(exp_ph * np.exp(-1j * nu * u_grid)) * du
-
     c_th = np.cos(theta)
     A_pos = 0.5 * ((1.0 + c_th) * I_plus + (1.0 - c_th) * I_minus)
     A_neg = 0.5 * ((1.0 + c_th) * I_minus + (1.0 - c_th) * I_plus)
@@ -224,51 +193,91 @@ def lw_helicity_finite_mirror(x, eta_max, omega_lab_over_a_over_c=1.0, theta=0.0
     R_lw = min(p_pos, p_neg) / (max(p_pos, p_neg) + 1e-30)
     return P_c, R_lw
 
-eta_half_10MV = float(np.arccosh(1.0 + 10.0 / mc2_MeV))  # 3.694 => Delta_eta = 7.39
-print(f"  Direct LW on 10 MV static mirror (eta_half = {eta_half_10MV:.3f}, Delta_eta = {2*eta_half_10MV:.2f}, s = omega*c/a = 1.0):")
 lw_rows = []
 for xv in [1.0, 1.5, 2.0, 2.5, 3.0]:
     pc0, r0 = lw_helicity_finite_mirror(xv, eta_half_10MV, omega_lab_over_a_over_c=1.0, theta=0.0)
-    pc_off, r_off = lw_helicity_finite_mirror(xv, eta_half_10MV, omega_lab_over_a_over_c=1.0, theta=0.02)
-    pc_ideal = float(np.tanh(xv / 2.0))
+    pc_off, _ = lw_helicity_finite_mirror(xv, eta_half_10MV, omega_lab_over_a_over_c=1.0, theta=0.02)
+    pc_ideal = math.tanh(xv / 2.0)
     lw_rows.append({"x": xv, "LW_theta0_Pc": round(pc0, 4), "LW_theta20mrad_Pc": round(pc_off, 4), "tanh_half_x": round(pc_ideal, 4)})
-    print(f"    x = {xv:3.1f}: LW(theta=0) P_c = {pc0:.4f} (R={r0:.4f}) | LW(theta=20 mrad) P_c = {pc_off:.4f} | ideal tanh(x/2) = {pc_ideal:.4f}")
+    print(f"    x = {xv:3.1f}: LW_cos2(theta=0) P_c = {pc0:.4f} | LW_cos2(20 mrad) = {pc_off:.4f} | tanh(x/2) = {pc_ideal:.4f}")
+assert abs(lw_rows[2]["LW_theta0_Pc"] - 0.4094) < 2e-4
 
 print("\n" + "=" * 76)
-print("5. LETAW CURVATURE/TORSION I_FS = kappa_1^2 - kappa_2^2 DISCONTINUITY AUDIT")
+print("5. EXACT 4D MINKOWSKI FRENET-SERRET CURVATURES (kappa_1, kappa_2, kappa_3)")
+print("   COMPUTED DIRECTLY FROM LORENTZ FORCE MATRIX F^mu_nu AND u^mu")
 print("=" * 76)
-# For a constant-field worldline in pure E (kappa_2 = 0) vs pure B (kappa_1 = v/c * kappa_2):
-# Check I_FS = kappa_1^2 - kappa_2^2 for a constant crossed/parallel EM field:
-# In a pure electric bend vs pure magnetic bend at Lorentz factor gamma >> 1:
-#   Pure transverse E (v perp E, gamma >> 1): kappa_1 = gamma * eE/(mc^2), kappa_2 = (gamma*v/c) * eE/(mc^2)??
-#   Wait: let's check Letaw (1981) exact Frenet-Serret invariants for constant EM fields!
-#   In a constant pure magnetic field B with transverse speed v:
-#     kappa_1 = gamma^2 v^2 / (c^2 R) = gamma (v/c) (eB/mc), kappa_2 = gamma (eB/mc)
-#     => I_FS = kappa_1^2 - kappa_2^2 = - (eB/mc)^2 * gamma^2 * (1 - v^2/c^2) = -(eB/mc)^2 < 0! (Velocity-independent!)
-#   In a constant pure electric field E with initial transverse momentum p_perp (so worldline is catenary!):
-#     4-acceleration a^mu = (e/m) F^{mu nu} u_nu. Since F^{mu nu} has eigenvalues +/- E/c,
-#     a^mu a_mu = -(eE/mc)^2 (gamma^2 - (gamma v_z/c)^2) = -(eE/mc)^2 (1 + (p_perp/mc)^2)
-#     Wait: for pure E along z and transverse momentum p_perp = m c sinh(alpha):
-#       kappa_1 = (eE / mc^2) cosh(alpha), kappa_2 = (eE / mc^2) sinh(alpha)
-#       => I_FS = kappa_1^2 - kappa_2^2 = +(eE / mc^2)^2 * (cosh^2 alpha - sinh^2 alpha) = +(eE / mc^2)^2 > 0!!
-#   OH!! CHECK THAT IDENTITY!!
-alpha_s, E_s, B_s = sp.symbols("alpha E B", real=True)
-I_fs_pureE = sp.simplify((E_s * sp.cosh(alpha_s))**2 - (E_s * sp.sinh(alpha_s))**2)
-I_fs_pureB = sp.simplify((B_s * sp.sinh(alpha_s))**2 - (B_s * sp.cosh(alpha_s))**2)
-print(f"  Exact Letaw invariant in pure E (arbitrary transverse rapidity alpha): I_FS = +{I_fs_pureE} (velocity-independent!)")
-print(f"  Exact Letaw invariant in pure B (arbitrary transverse rapidity alpha): I_FS = {I_fs_pureB} (velocity-independent!)")
-print(f"  Confirmed Referee 3.5: in pure constant E or B, I_FS = (e/mc^2)^2 (E^2 - c^2 B^2),")
-print(f"  completely independent of gamma! Yet at alpha -> inf (gamma >> 1), the local transverse")
-print(f"  force and Synchrotron/Schwinger parameter chi = gamma * a_perp / a_S are indistinguishable")
-print(f"  to O(1/gamma^2), whereas T_loc = (hbar c / 2pi) sqrt([I_FS]_+) jumps non-analytically across I_FS = 0!")
+# Symbolic proof directly from F^mu_nu u_nu in (+, -, -, -) signature!
+E_s, B_s, w_s = sp.symbols("E B w", positive=True)
+g_mat = sp.diag(1, -1, -1, -1)
+
+def mdot_sym(a, b):
+    return sp.simplify((a.T * g_mat * b)[0, 0])
+
+F_mat = sp.Matrix([
+    [0, 0, 0, E_s],
+    [0, 0, B_s, 0],
+    [0, -B_s, 0, 0],
+    [E_s, 0, 0, 0],
+])
+u_vec = sp.Matrix([sp.sqrt(1 + w_s**2), w_s, 0, 0])
+d1 = F_mat * u_vec
+d2 = F_mat * d1
+d3 = F_mat * d2
+
+k1_sq_sym = sp.simplify(-mdot_sym(d1, d1))
+k1_sym = sp.sqrt(k1_sq_sym)
+v2 = d2 / k1_sym - k1_sym * u_vec
+k2_sq_sym = sp.simplify(-mdot_sym(v2, v2))
+k2_sym = sp.sqrt(k2_sq_sym)
+e1 = d1 / k1_sym
+v3 = (d3 / k1_sym - k1_sym * d1) / k2_sym + k2_sym * e1
+k3_sq_sym = sp.simplify(-mdot_sym(v3, v3))
+
+inv1_sym = sp.simplify(k1_sq_sym - k2_sq_sym - k3_sq_sym)
+inv2_sq_sym = sp.simplify(k1_sq_sym * k3_sq_sym)
+assert sp.simplify(inv1_sym - (E_s**2 - B_s**2)) == 0
+assert sp.simplify(inv2_sq_sym - (E_s * B_s)**2) == 0
+
+# Check w -> 0+ limit of kappa_2/kappa_1 and kappa_3/kappa_1:
+k2_over_k1_lim = sp.limit(sp.sqrt(k2_sq_sym / k1_sq_sym), w_s, 0, "+")
+k3_over_k1_lim = sp.limit(sp.sqrt(k3_sq_sym / k1_sq_sym), w_s, 0, "+")
+assert k2_over_k1_lim == 0
+assert sp.simplify(k3_over_k1_lim - B_s / E_s) == 0
+
+# Pure E (B -> 0) and pure B (E -> 0) velocity independence of I_FS = k1^2 - k2^2:
+I_FS_pureE = sp.simplify((k1_sq_sym - k2_sq_sym).subs(B_s, 0))
+I_FS_pureB = sp.simplify((k1_sq_sym - k2_sq_sym).subs(E_s, 0))
+assert sp.simplify(I_FS_pureE - E_s**2) == 0
+assert sp.simplify(I_FS_pureB + B_s**2) == 0
+
+print(f"  PASS symbolic 4D FS invariant 1: k1^2 - k2^2 - k3^2 = {inv1_sym} (exact E^2 - B^2)")
+print(f"  PASS symbolic 4D FS invariant 2: (k1*k3)^2 = {inv2_sq_sym} (exact (E*B)^2)")
+print(f"  PASS pure-E I_FS = {I_FS_pureE}, pure-B I_FS = {I_FS_pureB} (strictly w-independent!)")
+print(f"  PASS w -> 0+ limits: k2/k1 -> {k2_over_k1_lim}, k3/k1 -> {k3_over_k1_lim} = x/(2*pi) != 0!")
+
+fs_rows = []
+for xv in (0.5, 2.0, 4.0):
+    B_val = xv / (2.0 * math.pi)
+    w_val = math.sqrt(2.0 * 10.0 / 510998.95)  # 10 eV transverse energy
+    k1_v = float(sp.N(sp.sqrt(k1_sq_sym.subs({E_s: 1.0, B_s: B_val, w_s: w_val}))))
+    k2_v = float(sp.N(sp.sqrt(k2_sq_sym.subs({E_s: 1.0, B_s: B_val, w_s: w_val}))))
+    k3_v = float(sp.N(sp.sqrt(k3_sq_sym.subs({E_s: 1.0, B_s: B_val, w_s: w_val}))))
+    assert abs((k1_v**2 - k2_v**2 - k3_v**2) - (1.0 - B_val**2)) < 1e-12
+    assert abs(k1_v * k3_v - B_val) < 1e-12
+    fs_rows.append({"x": xv, "E_perp_eV": 10.0, "k2_over_k1": round(k2_v / k1_v, 6), "k3_over_k1": round(k3_v / k1_v, 6)})
+    print(f"    x={xv:.1f}, E_perp=10 eV: k2/k1={k2_v/k1_v:.5f}, k3/k1={k3_v/k1_v:.5f} (x/2pi={B_val:.5f})")
 
 out = {
     "stress_mismatch_exact_expr": str(I_drop_exact),
     "stress_mismatch_val": I_diff_val,
+    "droplet_fraction_of_planck": ratio_planck,
+    "larmor_drop_series": str(nD_poly),
+    "larmor_qed_series": str(nQ_poly),
     "firas_x_range": [round(x_firas_min, 3), round(x_firas_max, 3)],
-    "facility_10MV_table": fac_10MV_rows,
-    "lw_finite_mirror_10MV": lw_rows,
+    "facility_10MV_gauss_proxy": fac_10MV_rows,
+    "lw_finite_mirror_10MV_cos2_onaxis": lw_rows,
+    "frenet_serret_4d_exact": fs_rows,
 }
 out_path = Path(__file__).resolve().parent / "antrefv4_audit_report.json"
 out_path.write_text(json.dumps(out, indent=2) + "\n")
-print(f"\nSaved independent referee audit calculations -> {out_path}")
+print(f"\nALL ASSERTIONS PASSED. Saved updated audit report -> {out_path}")

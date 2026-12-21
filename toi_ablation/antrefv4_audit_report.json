@@ -1,11 +1,14 @@
 {
   "stress_mismatch_exact_expr": "-44 + log(18446744073709551616)",
   "stress_mismatch_val": -6.13251984643033,
+  "droplet_fraction_of_planck": 0.05565490120070102,
+  "larmor_drop_series": "u/16 - 3/4 + 1/u",
+  "larmor_qed_series": "u/12 - 1/2 + 1/u",
   "firas_x_range": [
-    1.197,
-    11.252
+    1.198,
+    11.244
   ],
-  "facility_10MV_table": [
+  "facility_10MV_gauss_proxy": [
     {
       "x": 0.5,
       "B_mT": 6.64,
@@ -77,7 +80,7 @@
       "Pc_stat_A1": 1.0
     }
   ],
-  "lw_finite_mirror_10MV": [
+  "lw_finite_mirror_10MV_cos2_onaxis": [
     {
       "x": 1.0,
       "LW_theta0_Pc": 0.2156,
@@ -107,6 +110,26 @@
       "LW_theta0_Pc": 0.5673,
       "LW_theta20mrad_Pc": 0.5679,
       "tanh_half_x": 0.9051
+    }
+  ],
+  "frenet_serret_4d_exact": [
+    {
+      "x": 0.5,
+      "E_perp_eV": 10.0,
+      "k2_over_k1": 0.006296,
+      "k3_over_k1": 0.079574
+    },
+    {
+      "x": 2.0,
+      "E_perp_eV": 10.0,
+      "k2_over_k1": 0.00689,
+      "k3_over_k1": 0.318296
+    },
+    {
+      "x": 4.0,
+      "E_perp_eV": 10.0,
+      "k2_over_k1": 0.008791,
+      "k3_over_k1": 0.636585
     }
   ]
 }
