@@ -1,0 +1,297 @@
+{
+  "standing_wave_luxe_co2": [
+    {
+      "P_total_TW": 20.0,
+      "wavelength_um": 0.8,
+      "w0_um": 3.0,
+      "tau_L_fs": 30.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 3.0,
+      "E_node_over_Es": 3.4891973853792856e-05,
+      "a0_node": 11.504538312993269,
+      "chi_peak": 0.9559464534257199,
+      "N_ep_per_gamma_QED": 0.001606017166950552,
+      "N_ep_per_gamma_Drop_selective_Ipos": 1.2857854721514993e-06,
+      "N_ep_per_gamma_Drop_universal": 0.0,
+      "QED_yield_fraction_in_Ipos": 0.9991993949388518,
+      "ratio_DropSel_over_QED": 0.000800605061148196,
+      "ratio_DropAll_over_QED": 0.0,
+      "label": "LUXE-SW 800nm  20 TW (sig=3um)"
+    },
+    {
+      "P_total_TW": 40.0,
+      "wavelength_um": 0.8,
+      "w0_um": 3.0,
+      "tau_L_fs": 30.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 3.0,
+      "E_node_over_Es": 4.934470264200128e-05,
+      "a0_node": 16.269874111075968,
+      "chi_peak": 1.3519124393371131,
+      "N_ep_per_gamma_QED": 0.0069707815967755505,
+      "N_ep_per_gamma_Drop_selective_Ipos": 1.501526253175325e-05,
+      "N_ep_per_gamma_Drop_universal": 4.6862184466964126e-09,
+      "QED_yield_fraction_in_Ipos": 0.9978466437220969,
+      "ratio_DropSel_over_QED": 0.0021540285437573895,
+      "ratio_DropAll_over_QED": 6.722658545010361e-07,
+      "label": "LUXE-SW 800nm  40 TW (sig=3um)"
+    },
+    {
+      "P_total_TW": 150.0,
+      "wavelength_um": 0.8,
+      "w0_um": 3.0,
+      "tau_L_fs": 30.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 3.0,
+      "E_node_over_Es": 9.555560577801404e-05,
+      "a0_node": 31.506475738544207,
+      "chi_peak": 2.6179671815416423,
+      "N_ep_per_gamma_QED": 0.05722648927987284,
+      "N_ep_per_gamma_Drop_selective_Ipos": 0.008423187970917859,
+      "N_ep_per_gamma_Drop_universal": 0.007969587962074375,
+      "QED_yield_fraction_in_Ipos": 0.9920736006253134,
+      "ratio_DropSel_over_QED": 0.14719036720430764,
+      "ratio_DropAll_over_QED": 0.13926396782962122,
+      "label": "LUXE-SW 800nm 150 TW (sig=3um)"
+    },
+    {
+      "P_total_TW": 350.0,
+      "wavelength_um": 0.8,
+      "w0_um": 3.0,
+      "tau_L_fs": 30.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 3.0,
+      "E_node_over_Es": 0.00014596359885170302,
+      "a0_node": 48.126936651056184,
+      "chi_peak": 3.9990109254415915,
+      "N_ep_per_gamma_QED": 0.15761606300235792,
+      "N_ep_per_gamma_Drop_selective_Ipos": 0.05504257222023315,
+      "N_ep_per_gamma_Drop_universal": 0.05286131092976545,
+      "QED_yield_fraction_in_Ipos": 0.985839766476281,
+      "ratio_DropSel_over_QED": 0.3492193065335588,
+      "ratio_DropAll_over_QED": 0.3353802266268676,
+      "label": "LUXE-SW 800nm 350 TW (sig=3um)"
+    },
+    {
+      "P_total_TW": 500.0,
+      "wavelength_um": 10.6,
+      "w0_um": 15.0,
+      "tau_L_fs": 100.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 1.0,
+      "E_node_over_Es": 3.489197385379286e-05,
+      "a0_node": 152.4351326471608,
+      "chi_peak": 0.9559464534257202,
+      "N_ep_per_gamma_QED": 0.020138375754429807,
+      "N_ep_per_gamma_Drop_selective_Ipos": 4.9600485020589e-05,
+      "N_ep_per_gamma_Drop_universal": 0.0,
+      "QED_yield_fraction_in_Ipos": 0.9975370166082199,
+      "ratio_DropSel_over_QED": 0.0024629833917801667,
+      "ratio_DropAll_over_QED": 0.0,
+      "label": "CO2-SW 10.6um 0.5 PW (sig=1um)"
+    },
+    {
+      "P_total_TW": 1000.0,
+      "wavelength_um": 10.6,
+      "w0_um": 15.0,
+      "tau_L_fs": 100.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 1.0,
+      "E_node_over_Es": 4.934470264200129e-05,
+      "a0_node": 215.57583197175657,
+      "chi_peak": 1.3519124393371136,
+      "N_ep_per_gamma_QED": 0.08282112855794348,
+      "N_ep_per_gamma_Drop_selective_Ipos": 0.0005146776207594421,
+      "N_ep_per_gamma_Drop_universal": 4.6834208669338386e-08,
+      "QED_yield_fraction_in_Ipos": 0.9937862379381764,
+      "ratio_DropSel_over_QED": 0.006214327548064771,
+      "ratio_DropAll_over_QED": 5.654862410691754e-07,
+      "label": "CO2-SW 10.6um 1.0 PW (sig=1um)"
+    },
+    {
+      "P_total_TW": 3000.0,
+      "wavelength_um": 10.6,
+      "w0_um": 15.0,
+      "tau_L_fs": 100.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 1.0,
+      "E_node_over_Es": 8.546753206032444e-05,
+      "a0_node": 373.38829385901346,
+      "chi_peak": 2.3415810323162582,
+      "N_ep_per_gamma_QED": 0.45414058307312616,
+      "N_ep_per_gamma_Drop_selective_Ipos": 0.06318702644560077,
+      "N_ep_per_gamma_Drop_universal": 0.05509202168639462,
+      "QED_yield_fraction_in_Ipos": 0.9821751125952493,
+      "ratio_DropSel_over_QED": 0.1391353884694034,
+      "ratio_DropAll_over_QED": 0.12131050106465303,
+      "label": "CO2-SW 10.6um 3.0 PW (sig=1um)"
+    },
+    {
+      "P_total_TW": 6000.0,
+      "wavelength_um": 10.6,
+      "w0_um": 15.0,
+      "tau_L_fs": 100.0,
+      "E_gamma_GeV": 14.0,
+      "sigma_gamma_um": 1.0,
+      "E_node_over_Es": 0.00012086934298226815,
+      "a0_node": 528.0507892067676,
+      "chi_peak": 3.3114956532972455,
+      "N_ep_per_gamma_QED": 1.045060873203697,
+      "N_ep_per_gamma_Drop_selective_Ipos": 0.35124506822795143,
+      "N_ep_per_gamma_Drop_universal": 0.321503780915235,
+      "QED_yield_fraction_in_Ipos": 0.9713193184600547,
+      "ratio_DropSel_over_QED": 0.33610010405536334,
+      "ratio_DropAll_over_QED": 0.30764119981800275,
+      "label": "CO2-SW 10.6um 6.0 PW (sig=1um)"
+    }
+  ],
+  "positron_spectrum_chi2_800nm": [
+    {
+      "v_Epos_over_Egam": 0.1,
+      "dR_dv_QED": 0.01001849317302223,
+      "dR_dv_Drop_selective": 6.123298491855032e-07,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 6.111995472875934e-05
+    },
+    {
+      "v_Epos_over_Egam": 0.15,
+      "dR_dv_QED": 0.027132087154088363,
+      "dR_dv_Drop_selective": 6.580493638914047e-06,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 0.00024253547475143185
+    },
+    {
+      "v_Epos_over_Egam": 0.2,
+      "dR_dv_QED": 0.042528393269847524,
+      "dR_dv_Drop_selective": 2.0512913819101003e-05,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 0.0004823345591483839
+    },
+    {
+      "v_Epos_over_Egam": 0.25,
+      "dR_dv_QED": 0.05381223164996638,
+      "dR_dv_Drop_selective": 0.0014245485837797469,
+      "dR_dv_Drop_universal": 0.0013856787394211474,
+      "ratio_DropSel_over_QED": 0.026472579562320322
+    },
+    {
+      "v_Epos_over_Egam": 0.3,
+      "dR_dv_QED": 0.0613986440725735,
+      "dR_dv_Drop_selective": 0.0062829883443683305,
+      "dR_dv_Drop_universal": 0.00622567635200002,
+      "ratio_DropSel_over_QED": 0.10233106022572433
+    },
+    {
+      "v_Epos_over_Egam": 0.4,
+      "dR_dv_QED": 0.0691053286675563,
+      "dR_dv_Drop_selective": 0.01540269278201083,
+      "dR_dv_Drop_universal": 0.015317963666653129,
+      "ratio_DropSel_over_QED": 0.2228871937807904
+    },
+    {
+      "v_Epos_over_Egam": 0.5,
+      "dR_dv_QED": 0.07108281190275777,
+      "dR_dv_Drop_selective": 0.018616764389848224,
+      "dR_dv_Drop_universal": 0.01852256378922501,
+      "ratio_DropSel_over_QED": 0.26190247531732713
+    }
+  ],
+  "positron_spectrum_chi2_CO2": [
+    {
+      "v_Epos_over_Egam": 0.1,
+      "dR_dv_QED": 0.0061841347677722945,
+      "dR_dv_Drop_selective": 6.1454492504945395e-06,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 0.0009937443929134016
+    },
+    {
+      "v_Epos_over_Egam": 0.15,
+      "dR_dv_QED": 0.018017649696604087,
+      "dR_dv_Drop_selective": 6.620982233006232e-05,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 0.003674720257356394
+    },
+    {
+      "v_Epos_over_Egam": 0.2,
+      "dR_dv_QED": 0.029450303877469306,
+      "dR_dv_Drop_selective": 0.00021049714344241645,
+      "dR_dv_Drop_universal": 0.0,
+      "ratio_DropSel_over_QED": 0.007147537231473371
+    },
+    {
+      "v_Epos_over_Egam": 0.25,
+      "dR_dv_QED": 0.0382775028716306,
+      "dR_dv_Drop_selective": 0.000887245266718763,
+      "dR_dv_Drop_universal": 0.0004811711700942301,
+      "ratio_DropSel_over_QED": 0.023179288097613743
+    },
+    {
+      "v_Epos_over_Egam": 0.3,
+      "dR_dv_QED": 0.04446835350335036,
+      "dR_dv_Drop_selective": 0.0032815414580813704,
+      "dR_dv_Drop_universal": 0.0026744989913186443,
+      "ratio_DropSel_over_QED": 0.07379498451261819
+    },
+    {
+      "v_Epos_over_Egam": 0.4,
+      "dR_dv_QED": 0.051066921057190594,
+      "dR_dv_Drop_selective": 0.009085777524282685,
+      "dR_dv_Drop_universal": 0.008173450969631228,
+      "ratio_DropSel_over_QED": 0.177919039099839
+    },
+    {
+      "v_Epos_over_Egam": 0.5,
+      "dR_dv_QED": 0.05284035671276562,
+      "dR_dv_Drop_selective": 0.011332734338228418,
+      "dR_dv_Drop_universal": 0.010313385148671516,
+      "ratio_DropSel_over_QED": 0.21447119291476244
+    }
+  ],
+  "dynamically_assisted_two_color_exact_qed": [
+    {
+      "label": "E1=0.05 E_S (slow) + E2=0.01 (255 keV)",
+      "E1_Es": 0.05,
+      "E2_Es": 0.01,
+      "omega2_keV": 255.5,
+      "N_QED_exact": 1.4076275061367981e-12,
+      "S_eff": 27.289115448494194,
+      "N_Droplet": 0.0
+    },
+    {
+      "label": "E1=0.10 E_S (slow) + E2=0.02 (511 keV)",
+      "E1_Es": 0.1,
+      "E2_Es": 0.02,
+      "omega2_keV": 511.0,
+      "N_QED_exact": 2.567831723885401e-07,
+      "S_eff": 15.175033795359672,
+      "N_Droplet": 0.0
+    },
+    {
+      "label": "E1=0.10 E_S (slow) + E2=0.05 (766 keV)",
+      "E1_Es": 0.1,
+      "E2_Es": 0.05,
+      "omega2_keV": 766.5,
+      "N_QED_exact": 0.00029828259609987576,
+      "S_eff": 8.117469211759854,
+      "N_Droplet": 0.0
+    },
+    {
+      "label": "E1=0.20 E_S (slow) + E2=0.10 (766 keV)",
+      "E1_Es": 0.2,
+      "E2_Es": 0.1,
+      "omega2_keV": 766.5,
+      "N_QED_exact": 0.0030354124306695117,
+      "S_eff": 5.797407972213957,
+      "N_Droplet": 0.0
+    },
+    {
+      "label": "E1=0.50 E_S (slow) + E2=0.20 (766 keV)",
+      "E1_Es": 0.5,
+      "E2_Es": 0.2,
+      "omega2_keV": 766.5,
+      "N_QED_exact": 0.021020567926223095,
+      "S_eff": 3.862253895524245,
+      "N_Droplet": 0.0
+    }
+  ]
+}

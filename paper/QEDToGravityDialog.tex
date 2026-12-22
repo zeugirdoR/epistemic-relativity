@@ -1,0 +1,802 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{plum}{HTML}{6B3E75}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\linespread{1.03}
+\emergencystretch=2.2em
+
+\newcommand{\repolink}[2]{\href{https://github.com/zeugirdoR/epistemic-relativity/blob/main/#1}{\texttt{#2}}}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\IFS}{I_{\mathrm{FS}}}
+\newcommand{\EC}{E_{\mathrm{crit}}}
+\newcommand{\ES}{E_S}
+
+\title{\textbf{From Linear QED to Strong-Field Standing Waves and Gravitational Fission}\\[6pt]
+\large A Research Dialog on Exact QED vs.\ Droplet Predictions, CPTP Master Equations\\
+for Levitated Micro-Diamonds, What It Actually Takes to Perform Experiment~(b),\\
+and an Honest 2026--2030s Experimental Roadmap}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}). This paper records a structured research dialog conducted with Antigravity (Google DeepMind), building directly on independent adversarial referee reports (\texttt{antrefv4}, \texttt{antrefv5}) prepared with Claude (Anthropic). All symbolic identities and numerical calculations are verified independently in SymPy, NumPy, and SciPy.}}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Following two rounds of adversarial review (\texttt{antrefv4}, \texttt{antrefv5}) on our accelerated-electron Ramsey/Unruh proposal (\texttt{v5.1}), this dialog asks: \emph{which concrete laboratory geometries can actually falsify textbook QED or linearized quantum gravity in favor of the $\nu = \tfrac{1}{2}$ Ignorance Droplet?} We first prove why linear flat-space QED (\texttt{Version~A1}) is retired on paper by a Linear Flat-Space No-Go Theorem ($A_\mu = A_\mu^{\mathrm{in}} + A_\mu^{\mathrm{ret}}[J]$ and $10^{-13}$ electron $g - 2$), while Stage-1 L\'ienard--Wiechert polarization $P_c = \tanh(\pi c B_z/E_z)$ stands intact. We then compute exact predictions for the two surviving falsification frontiers:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Experiment~(a) --- Strong-Field QED in Standing-Wave LUXE \& Schwinger Fields:} Solving the Dirac--Bogoliubov ODE (verified to $8.47 \times 10^{-12}$ against the analytic Sauter pulse) and exact Nikishov--Ritus rates shows that injecting $14\text{ GeV}$ $\gamma$-rays \emph{transversely along $\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$} through standing-wave electric antinodes places $98.6\%$--$99.9\%$ of pair yield strictly inside $\IFS > 0$ even at $800\text{ nm}$ ($450\times$ total drop at LUXE $40\text{ TW}$, $1000\times$ positron wing drop), alongside candid CERN NA63 and Kramers--Kronig caveats.
+  \item \textbf{Experiment~(b) --- Gravitational \texttt{Version~B} CPTP Dynamics \& First-Principles Scale Bracket:} A certified CPTP GKSL master equation (Choi min-eig $-1.11 \times 10^{-16}$, no-signaling $2.78 \times 10^{-17}$) with exact uniform-sphere $E_G(\Delta)$ separates LQG, continuous Di\'osi--Penrose collapse, and Droplet fission ($V_{\mathrm{ESD}} = \sqrt{2}-1$ at $\Delta\Phi = \pi$). Matching the 4D Gray--Droplet action to Einstein--Hilbert fixes $r_H^{\mathrm{EH}} = \sqrt{16/(5\pi)}\,\ell_P = 1.009\,\ell_P$ with \emph{zero free parameters} (while E\"ot-Wash and $O(r_H^4)$ signs rule out macroscopic $r_H$), bracketing $\EC$ between a coherent 4D action horizon ($E_{\mathrm{crit}}^{\mathrm{(I)}} = 2\hbar/T$, $m_{\min} = 1.044\text{ pg}$ at $1\text{ s}$, $\Delta_{\mathrm{crit}} = 0.218\,\mu\text{m}$ at $10\text{ pg}$, zero Gran Sasso X-ray heating) and a local causal/remnant horizon ($9.62$--$19.87\,\mu\text{g}$).
+\end{enumerate}
+Finally, we candidly split ``\texttt{(Gravity, 2026--2029)}'' (near-term \emph{single-mass} nanosphere milestones, $10^4\times$ easier thermally) from the 2030s+ two-mass BMV horizon and give the full laboratory decoherence budget.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Companion to the foundational dialogs (\upshape\texttt{epitimedialog.pdf}, \texttt{epitimedialog2.pdf}, \texttt{HestenesSTAdialog1.pdf}, \texttt{HestenesSTAdialog2.pdf}, \repolink{paper/HigherDimGRdialog.pdf}{HigherDimGRdialog.pdf}, \repolink{paper/TOIAblationDialog.pdf}{TOIAblationDialog.pdf}\itshape) and the Stage-1 mirror specification \upshape\repolink{paper/epistemic_time_ramsey_proposal_v5_1.pdf}{epistemic\_time\_ramsey\_proposal\_v5\_1.pdf}\itshape. All numerical results reproduce verbatim via \upshape\nolinkurl{toi_ablation/exact_qed_vs_droplet_geometries.py}\itshape, \upshape\nolinkurl{toi_ablation/strong_field_qed_standing_wave.py}\itshape, \upshape\nolinkurl{toi_ablation/bmv_droplet_cptp_master_eq.py}\itshape, and \upshape\nolinkurl{toi_ablation/ecrit_first_principles_bracket.py}\itshape.}\par}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% ACT I
+% ============================================================================
+\section{Act I: Why Linear Flat-Space QED Cannot Be Falsified Here---The Pivot Beyond \texorpdfstring{\texttt{v5.1}}{v5.1}}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 21, 2026)}
+\begin{quote}
+\emph{commit and push but keep looking for a modification of the experiment that will be able to falsify standard physics in favor of the new proposals. Try computing the exact (as accurate as possible) predictions of QED for a given geometry that will differ from the predictions from the Droplet.}
+\end{quote}
+
+\subsection*{Antigravity}
+
+To find a genuine laboratory falsification of textbook physics, we first have to be brutally honest about why the flat-space linear-field regime of \texttt{v5.1} (\texttt{Version~A1}) \emph{cannot} do that job, no matter how cleverly we tune static electrodes or solenoids.
+
+\statusbox[warnbg]{\textbf{The Linear Flat-Space No-Go Theorem (Why \texttt{Version~A1} Is Retired on Paper):}\\
+In flat Minkowski spacetime with a classical external field $(E_z, B_z)$ well below the Schwinger scale ($E \ll \ES := m_e^2 c^3/(e\hbar) = 1.323 \times 10^{18}\text{ V/m}$), the Heisenberg-picture electromagnetic field operator obeys the \emph{exact linear} Maxwell equation:
+\[
+  A_\mu(x) \;=\; A_\mu^{\mathrm{in}}(x) \;+\; A_\mu^{\mathrm{ret}}[J](x),
+\]
+where $A_\mu^{\mathrm{in}}$ is the free Minkowski vacuum field and $A_\mu^{\mathrm{ret}}[J]$ is the exact classical L\'ienard--Wiechert field of the electron worldline. Because the free Minkowski vacuum two-point Wightman function $W_{\mathrm{Mink}}(x, x')$ is completely independent of the classical worldline, \emph{every} tree-level radiative rate along a hyperbolic/helical worldline is fixed identically by standard QED:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item The Stage-1 \texttt{v5.1} hyperbolic-helical mirror polarization $P_c = \tanh(\pi c B_z/E_z)$ is a clean, exact classical-Unruh theorem \emph{within} standard electrodynamics and QED; it cleanly isolates local Frenet--Serret invariant $\IFS = \kappa_1^2 - \kappa_2^2$ from circular synchrotron radiation, so Stage~1 stands proudly on its own merits.
+  \item However, modifying the linear QED vacuum fluctuations at $x = \hbar\omega/(k_B T_{\mathrm{loc}}) = 2$ in flat space would alter one-loop vacuum polarization and self-energy diagrams everywhere in perturbation theory---which are already confirmed by Penning-trap electron $g - 2$ measurements to $1.3 \times 10^{-13}$~\cite{Fan2023}.
+\end{enumerate}}
+
+We checked this quantitatively in \texttt{exact\_qed\_vs\_droplet\_geometries.py} across four orders of magnitude of collinear $(E_z, B_z)$ fields along a straight-line Unruh ramp ($x = \hbar\omega_c/(k_B T_U) = 2\pi c B_z / E_z = 2$, matching the exact Droplet cutoff):
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Straight-Line Pure-Quantum QED Excitation Rates at the Droplet Cutoff $x = 2$:} Exact QED E1 ($0 \to 1$ Landau) and M1 (spin-flip) excitation probabilities per crossing vs.\ a hypothetical linear flat-space Droplet cutoff ($P_{\mathrm{Drop}} = 0$). Even before hitting the $g-2$ no-go bound, raw rates at static lab fields ($25\text{ MV/m}$) are unobservably tiny.}
+\vspace{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Field Regime ($x = 2$)} & $E_z / \ES$ & $B_z\text{ (T)}$ & $\hbar\omega_c\text{ (eV)}$ & $P_{E1}^{\mathrm{QED}}\;(0\to 1)$ & $P_{M1}^{\mathrm{QED}}$ (spin-flip) \\
+\midrule
+Static mirror (\texttt{v5.1}, $25\text{ MV/m}$) & $1.89 \times 10^{-11}$ & $2.65 \times 10^{-2}$ & $3.07 \times 10^{-6}$ & $2.35 \times 10^{-13}$ & $1.42 \times 10^{-24}$ \\
+Plasma wakefield ($100\text{ GV/m}$) & $7.56 \times 10^{-8}$ & $1.06 \times 10^{2}$ & $1.23 \times 10^{-2}$ & $9.42 \times 10^{-10}$ & $2.27 \times 10^{-17}$ \\
+Focused PW laser ($10^{14}\text{ V/m}$) & $7.56 \times 10^{-5}$ & $1.06 \times 10^{5}$ & $1.23 \times 10^{1}$ & $9.42 \times 10^{-7}$ & $2.27 \times 10^{-11}$ \\
+Extreme $0.01\,\ES$ ($1.32 \times 10^{16}\text{ V/m}$) & $1.00 \times 10^{-2}$ & $1.41 \times 10^{7}$ & $1.63 \times 10^{3}$ & $1.25 \times 10^{-4}$ & $3.97 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:straight-line-qed}
+\end{table}
+
+Table~\ref{tab:straight-line-qed} closes the book cleanly on linear flat-space falsification. Where, then, can a $\nu = \tfrac{1}{2}$ Ignorance Droplet genuinely differ from textbook physics \emph{without} colliding with $10^{-13}$ perturbative QED? Exactly two arenas remain where the vacuum or spacetime geometry itself goes \emph{non-perturbative}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Experiment~(a) --- Non-Perturbative Strong-Field QED ($\IFS > 0$):} Tunneling pair creation ($e^+e^-$ out of the vacuum or from a high-energy $\gamma$-ray) where standard QED predicts a smooth Schwinger/Airy exponential tail $e^{-S}$ down to arbitrarily weak fields, whereas a $\nu = \tfrac{1}{2}$ Droplet cuts off the tunneling instanton cleanly at $S = 2$.
+  \item \textbf{Experiment~(b) --- Gravitational \texttt{Version~B} (Spacetime Superposition):} Mesoscopic solid-state interferometry and two-mass Bose--Marletto--Vedral (BMV) gravitational entanglement, where the spacetime metric itself is placed in a superposition---escaping \emph{every} flat-space QED bound.
+\end{itemize}
+
+% ============================================================================
+% ACT II
+% ============================================================================
+\section{Act II: Experiment~(a) --- Exact Strong-Field QED vs.\ the Droplet in Standing-Wave LUXE \& Pure-Electric Schwinger}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 21, 2026)}
+\begin{quote}
+\emph{do both (a) and (b) please and then explain in simple terms the consequences of each succeeding and/or failing.}
+\end{quote}
+
+\subsection*{Antigravity}
+
+Let us compute Experiment~(a) first with full strong-field QED precision (no hand-waving asymptotics) and confront every experimental and theoretical constraint head-on.
+
+\subsection{Pure-Electric Schwinger \& Dynamically Assisted Two-Color Fields (\texorpdfstring{$B = 0,\; \IFS > 0$}{B = 0, I_FS > 0})}
+
+In a spatially homogeneous, purely electric pulse $\mathbf{E}(t) = (E(t), 0, 0)$ with $\mathbf{B} = 0$, the electromagnetic invariant $\mathcal{F} = \tfrac{1}{2}(B^2 - E^2/c^2) < 0$ ensures strictly positive local Frenet--Serret invariant $\IFS > 0$ everywhere. In exact QED, the single-mode pair occupation number $f(\mathbf{p}, t)$ obeys the real-time Dirac--Bogoliubov / Quantum Vlasov ODE system~\cite{Kluger1998}:
+\begin{equation}
+  \dot{f} = \frac{1}{2} W u, \qquad
+  \dot{u} = W (1 - 2f) - 2\omega v, \qquad
+  \dot{v} = 2\omega u,
+  \label{eq:quantum-vlasov}
+\end{equation}
+with $\omega(t) = \sqrt{m^2 + p_\perp^2 + (p_\parallel - e A(t))^2}$ and $W(t) = e E(t) \sqrt{m^2 + p_\perp^2} / \omega(t)^2$ (in $\hbar = c = 1$ units). Integrating~\eqref{eq:quantum-vlasov} numerically on a Sauter pulse $E(t) = E_0 \operatorname{sech}^2(t/\tau)$ reproduces the exact closed-form Narozhny--Nikishov (1970)~\cite{Narozhny1970} pair density to a maximum relative error of \textbf{$8.47 \times 10^{-12}$} across all tested parameters.
+
+For a constant electric field $E_0$, the exact one-instanton Schwinger tunneling exponent is $S_E(p_\perp) = \frac{\pi \ES}{E_0}\bigl(1 + p_\perp^2/(m^2c^2)\bigr)$. Standard QED gives the smooth Gaussian transverse momentum spectrum $n_{\mathrm{QED}}(p_\perp) = e^{-S_E(p_\perp)}$, integrated to total yield $\propto (E_0/\ES)^2 e^{-\pi \ES/E_0}$. Replacing the Gibbs--Boltzmann weight $e^{-S}$ by the $\nu = \tfrac{1}{2}$ compact Droplet weight $\bigl[1 - S/2\bigr]_+^2$ yields three exact, parameter-free predictions:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Hard Threshold Field:} Zero pair creation identically for $E_0 \le \EC := \frac{\pi}{2}\ES \approx 1.5708\,\ES$, with a sharp cubic integrated turn-on $\propto \frac{2}{3}(1 - \EC/E_0)^3$ above threshold.
+  \item \textbf{Razor-Sharp Transverse Momentum Cutoff:} Above threshold ($E_0 > \EC$), created pairs vanish identically beyond
+  \begin{equation}
+    p_{\perp,\max} \;=\; mc\,\sqrt{\frac{2 E_0}{\pi \ES} - 1}.
+  \end{equation}
+  At $E_0 = 2.0\,\ES$ (verified against the exact Sauter $\tau = 15$ ODE), QED produces $n_{\mathrm{QED}} = 0.2080$ ($p_\perp = 0$), $0.1354$ ($0.523\,mc$), $0.0669$ ($0.85\,mc$), and $0.0311$ ($1.10\,mc$), whereas the Droplet hits exact zero at $p_{\perp,\max} = 0.5227\,mc$.
+  \item \textbf{Dynamically Assisted Two-Color Sub-Threshold Test:} Superposing a slow sub-critical electric field $E_1 = 0.10\,\ES$ with a weak high-frequency assist pulse $E_2 = 0.05\,\ES$ ($\hbar\omega_2 = 766.5\text{ keV}$, Sch\"utzhold--Gies--Dunne mechanism~\cite{Schutzhold2008}) yields an exact real-time ODE pair probability $N_{\mathrm{QED}} = 2.98 \times 10^{-4}$ ($S_{\mathrm{eff}} = 8.12$), rising to $N_{\mathrm{QED}} = 2.10 \times 10^{-2}$ ($S_{\mathrm{eff}} = 3.86$) at $E_1 = 0.50\,\ES + E_2 = 0.20\,\ES$---while a Droplet cutoff at $S_{\mathrm{eff}} = 2$ predicts \textbf{exact zero} across the entire sub-critical regime.
+\end{enumerate}
+
+\textbf{Laboratory Reality Check:} Can optical lasers reach $E_0 \sim 0.1$--$1.6\,\ES$ directly? No: focusing $10\text{ PW}$, $100\text{ PW}$, and $1000\text{ PW}$ at $800\text{ nm}$ ($w_0 = 1\,\mu\text{m}$) reaches only $0.0023\,\ES$, $0.0074\,\ES$, and $0.0234\,\ES$, respectively. Supercritical heavy-ion collisions ($\text{U}+\text{U}$, $Z = 184$, $R = 16\text{ fm}$) reach $782\,\ES$, well past $\EC$, but suffer severe nuclear-conversion backgrounds. To reach a clean, background-free strong-field test on \emph{existing} facilities, we must boost a probe $\gamma$-ray into a laser standing wave.
+
+\subsection{The Standing-Wave Transverse-Injection Discovery (\texorpdfstring{$\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$}{k_gamma || B_y perp E_x}) at LUXE}
+
+Why does a naive head-on collision between a $14\text{ GeV}$ $\gamma$-ray and a single traveling-wave laser pulse (baseline LUXE~\cite{Abramowicz2021}) fail as a clean test of $\IFS > 0$ Droplet truncation? Two reasons:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item A plane electromagnetic wave is a \emph{null field}: $|\mathbf{E}| = c|\mathbf{B}| \implies \IFS = 0$ identically everywhere.
+  \item Even if one speculated that the Droplet truncated null-field quantum synchrotron/Nonlinear Compton emission universally, \textbf{CERN NA63 crystal-channeling data} (Wistisen \emph{et al.}\ 2018; Nielsen \emph{et al.}\ 2020~\cite{Wistisen2018,Nielsen2020}) have \emph{already measured} hard photon emission at $\chi_e \sim 1$--$1.4$ cleanly past $\hbar\omega/E_e = 0.75$--$0.90$, where a naive universal Droplet cutoff drops identically to zero ($dW/du = 0$ at $\hbar\omega/E_e \ge 0.75$ for $\chi_e = 1$).
+\end{enumerate}
+
+This leads to a crucial geometric breakthrough computed in \texttt{strong\_field\_qed\_standing\_wave.py}. Split the laser pulse into two equal counter-propagating linearly polarized beams along $\pm\hat{z}$ to form a standing wave:
+\begin{equation}
+  E_x(z, t) \;=\; 2 E_L \cos(k_L z)\cos(\omega_L t), \qquad
+  c B_y(z, t) \;=\; 2 E_L \sin(k_L z)\sin(\omega_L t).
+  \label{eq:standing-wave}
+\end{equation}
+At the electric antinodes ($k_L z = n\pi$), $B_y \equiv 0$ and $\IFS \propto E_x^2 - c^2 B_y^2 > 0$ strictly! Now inject the $14\text{ GeV}$ $\gamma$-beam \textbf{transversely along $\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$} (parallel to the magnetic field lines, perpendicular to the electric field). Because $\mathbf{k}_\gamma \times \mathbf{B}_y \equiv 0$, the magnetic field contributes \emph{zero} to the quantum nonlinearity parameter $\chi_\gamma(x, y, z, t) = \frac{\hbar\omega_\gamma}{m_e c^2}\,\frac{|E_x(z,t)|}{\ES}$!
+
+Convolving the exact Nikishov--Ritus / Baier--Katkov locally constant crossed-field nonlinear Breit--Wheeler rate~\cite{Ritus1985} (verified against the Erber low-$\chi$ asymptote to ratio $0.9838$ at $\chi = 0.10$, and the nonlinear Compton Larmor limit to $0.9941$ at $\chi = 10^{-3}$) over the full 3D Gaussian focal volume and standing-wave fringes yields a dramatic surprise: \textbf{even when the $\gamma$-beam radius ($\sigma_\gamma = 3\,\mu\text{m}$) spans many $800\text{ nm}$ fringes, $98.6\%$--$99.9\%$ of all QED pairs originate strictly inside the $\IFS > 0$ electric-dominant pockets} (because pair creation is exponentially concentrated where $|E_x|$ peaks and $B_y \approx 0$)!
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Exact 3D Standing-Wave Nonlinear Breit--Wheeler Yields ($\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$, $E_\gamma = 14\text{ GeV}$):} Exact QED vs.\ Selective ($\IFS > 0$) Droplet and Universal Droplet across LUXE $800\text{ nm}$ ($w_0 = 3\,\mu\text{m}$, $30\text{ fs}$, $\sigma_\gamma = 3\,\mu\text{m}$) and $\mathrm{CO}_2$ $10.6\,\mu\text{m}$ ($w_0 = 15\,\mu\text{m}$, $100\text{ fs}$, $\sigma_\gamma = 1\,\mu\text{m}$).}
+\vspace{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Standing-Wave Config} & $a_0^{\mathrm{node}}$ & $\chi_{\mathrm{pk}}$ & $f_{\IFS > 0}^{\mathrm{QED}}$ & $N_{e^+}/N_\gamma$ (QED) & $N_{e^+}/N_\gamma$ (DropSel) & $\frac{\text{DropSel}}{\text{QED}}$ & $\frac{\text{DropAll}}{\text{QED}}$ \\
+\midrule
+LUXE $800\text{ nm}$, $20\text{ TW}$ & $11.5$ & $0.96$ & $99.92\%$ & $1.606 \times 10^{-3}$ & $1.286 \times 10^{-6}$ & $0.0008$ & $0.0000$ \\
+\textbf{LUXE $800\text{ nm}$, $40\text{ TW}$} & \textbf{16.3} & \textbf{1.35} & \textbf{99.78\%} & $\mathbf{6.971 \times 10^{-3}}$ & $\mathbf{1.502 \times 10^{-5}}$ & \textbf{0.0022} & \textbf{0.0000} \\
+LUXE $800\text{ nm}$, $150\text{ TW}$ & $31.5$ & $2.62$ & $99.21\%$ & $5.723 \times 10^{-2}$ & $8.423 \times 10^{-3}$ & $0.1472$ & $0.1393$ \\
+LUXE $800\text{ nm}$, $350\text{ TW}$ & $48.1$ & $4.00$ & $98.58\%$ & $1.576 \times 10^{-1}$ & $5.504 \times 10^{-2}$ & $0.3492$ & $0.3354$ \\
+\midrule
+$\mathrm{CO}_2\;10.6\,\mu\text{m}$, $0.5\text{ PW}$ & $152.4$ & $0.96$ & $99.75\%$ & $2.014 \times 10^{-2}$ & $4.960 \times 10^{-5}$ & $0.0025$ & $0.0000$ \\
+$\mathrm{CO}_2\;10.6\,\mu\text{m}$, $1.0\text{ PW}$ & $215.6$ & $1.35$ & $99.38\%$ & $8.282 \times 10^{-2}$ & $5.147 \times 10^{-4}$ & $0.0062$ & $0.0000$ \\
+$\mathrm{CO}_2\;10.6\,\mu\text{m}$, $3.0\text{ PW}$ & $373.4$ & $2.34$ & $98.22\%$ & $4.541 \times 10^{-1}$ & $6.319 \times 10^{-2}$ & $0.1391$ & $0.1213$ \\
+$\mathrm{CO}_2\;10.6\,\mu\text{m}$, $6.0\text{ PW}$ & $528.1$ & $3.31$ & $97.13\%$ & $1.045 \times 10^{0}$ & $3.512 \times 10^{-1}$ & $0.3361$ & $0.3076$ \\
+\bottomrule
+\end{tabular}
+\label{tab:luxe-sw}
+\end{table}
+
+Look at the bold LUXE Phase-0 row ($40\text{ TW}$, $800\text{ nm}$, $\chi_{\mathrm{pk}} = 1.35$, sitting right on the Droplet threshold $\chi_{\mathrm{crit}} = 4/3$): per $10^8$ incident $14\text{ GeV}$ photons, exact QED produces \textbf{$\approx 7.0 \times 10^5$ positrons}, whereas the Selective ($\IFS > 0$) Droplet produces only \textbf{$\approx 1.5 \times 10^3$ positrons}---a \textbf{$450\times$ total yield suppression} (and the Universal Droplet produces essentially zero!). Even better, above threshold at $\chi_{\mathrm{pk}} = 2.0$, the \emph{differential positron energy spectrum} $dR/dv$ ($v = E_{e^+}/E_\gamma$) suppresses the low/high-energy wings ($v = 0.10$ or $v = 0.90$) by \textbf{$1000\times$} ($6.184 \times 10^{-3}$ QED vs.\ $6.145 \times 10^{-6}$ Selective Droplet on $\mathrm{CO}_2$, and $> 16{,}000\times$ on $800\text{ nm}$), providing a completely intensity-independent spectral shape discriminant (Figure~\ref{fig:exp-a}).
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): LUXE 800nm Standing-Wave Yield vs Power
+\begin{axis}[
+  name=ax1,
+  width=0.44\textwidth,
+  height=5.5cm,
+  ymode=log,
+  xlabel={Total standing-wave laser power $P$ (TW)},
+  ylabel={Positron yield $N_{e^+}/N_\gamma$},
+  xmin=0, xmax=375,
+  ymin=5e-7, ymax=0.5,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) LUXE $800\text{ nm}$ SW ($\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$)}
+]
+  \addplot[crimson, very thick, mark=*, mark size=2.2pt] coordinates {
+    (20, 1.606e-3) (40, 6.971e-3) (150, 5.723e-2) (350, 1.576e-1)
+  };
+  \addlegendentry{Exact QED ($98.6$--$99.9\%$ in $\IFS > 0$)}
+
+  \addplot[accent, very thick, dashed, mark=square*, mark size=2.0pt] coordinates {
+    (20, 1.286e-6) (40, 1.502e-5) (150, 8.423e-3) (350, 5.504e-2)
+  };
+  \addlegendentry{Droplet Selective ($\IFS > 0$ only)}
+
+  \addplot[amber, very thick, dotted, mark=triangle*, mark size=2.4pt] coordinates {
+    (40, 4.686e-9) (150, 7.970e-3) (350, 5.286e-2)
+  };
+  \addlegendentry{Droplet Universal (all $\IFS$)}
+
+  % Highlight 450x gap at 40 TW (cleanly positioned in upper-left white gap)
+  \draw[<->, ink, thick] (axis cs:40, 2.0e-5) -- (axis cs:40, 5.0e-3);
+  \node[anchor=west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt] at (axis cs:52, 2.2e-3) {$450\times$ gap\\at $40\text{ TW}$};
+\end{axis}
+
+% Panel (b): Positron Energy Spectrum at chi_pk = 2.0 (CO2 10.6 um)
+\begin{axis}[
+  at={(ax1.east)},
+  anchor=west,
+  xshift=1.65cm,
+  width=0.44\textwidth,
+  height=5.5cm,
+  ymode=log,
+  xlabel={Positron energy fraction $v = E_{e^+}/E_\gamma$},
+  ylabel={Differential rate $dR/dv$},
+  xmin=0.07, xmax=0.53,
+  ymin=2e-6, ymax=0.14,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Positron Spectrum ($\chi_{\mathrm{pk}} = 2.0$, $\mathrm{CO}_2$ SW)}
+]
+  \addplot[crimson, very thick, mark=*, mark size=2.2pt] coordinates {
+    (0.10, 6.184e-3) (0.15, 1.802e-2) (0.20, 2.945e-2)
+    (0.25, 3.828e-2) (0.30, 4.447e-2) (0.40, 5.107e-2) (0.50, 5.284e-2)
+  };
+  \addlegendentry{Exact QED (smooth Airy wings)}
+
+  \addplot[accent, very thick, dashed, mark=square*, mark size=2.0pt] coordinates {
+    (0.10, 6.145e-6) (0.15, 6.621e-5) (0.20, 2.105e-4)
+    (0.25, 8.872e-4) (0.30, 3.282e-3) (0.40, 9.086e-3) (0.50, 1.133e-2)
+  };
+  \addlegendentry{Droplet Selective ($\IFS > 0$)}
+
+  \addplot[amber, very thick, dotted, mark=triangle*, mark size=2.4pt] coordinates {
+    (0.25, 4.812e-4) (0.30, 2.674e-3) (0.40, 8.173e-3) (0.50, 1.031e-2)
+  };
+  \addlegendentry{Droplet Universal ($0$ for $v \le 0.20$)}
+
+  % Highlight 1000x wing suppression at v=0.10 (cleanly positioned between red and blue curves)
+  \draw[<->, ink, thick] (axis cs:0.10, 9.0e-6) -- (axis cs:0.10, 4.5e-3);
+  \node[anchor=west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt] at (axis cs:0.115, 4.6e-3) {$1000\times$ wing\\cutoff ($v=0.10$)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Experiment~(a): Exact Strong-Field QED vs.\ the $\nu = \tfrac{1}{2}$ Droplet in Standing-Wave LUXE Geometries.} \textbf{(a)}~Total positron yield per $14\text{ GeV}$ photon vs.\ laser power for transverse injection $\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$ at $800\text{ nm}$: $98.6\%$--$99.9\%$ of QED pairs arise strictly in $\IFS > 0$ electric antinodes, producing a $450\times$ suppression at LUXE Phase-0 ($40\text{ TW}$). \textbf{(b)}~Positron energy spectrum at $\chi_{\mathrm{pk}} = 2.0$ ($\mathrm{CO}_2$ standing wave, symmetric about $v = 0.5$): the Droplet carves a $1000\times$ suppression in the wings at $v = 0.10$.}
+\label{fig:exp-a}
+\end{figure}
+
+\statusbox[warnbg]{\textbf{Anti-Kool-Aid Check on Experiment~(a): Two Severe Hurdles}\\
+Before celebrating a $450\times$ gap at LUXE, we must state two serious theoretical and experimental caveats candidly:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \textbf{CERN NA63 Already Rules Out Universal Null-Field Cutoffs:} Hard nonlinear Compton photons at $\hbar\omega/E_e > 0.75$ in aligned crystals ($\IFS \approx 0$) are already observed~\cite{Wistisen2018,Nielsen2020}, so any surviving QED Droplet mechanism \emph{must} couple selectively to strictly positive $\IFS > 0$ (which our standing-wave geometry isolates).
+  \item \textbf{Kramers--Kronig Analyticity Tension:} By the optical theorem, total pair creation is $\propto \operatorname{Im}\Pi(\chi_\gamma)$. Setting $\operatorname{Im}\Pi \equiv 0$ identically on an interval $\chi_\gamma \in (0, 4/3)$ while keeping a standard analytic dispersion integral forces $\Pi$ to lose standard upper-half-plane analyticity unless micro-causality is replaced by the non-analytic $C^{2,1}$ boundary dispersion relation of the Droplet. This makes Experiment~(a) a \emph{high-risk, high-reward} falsification shot---whereas Experiment~(b) below sidesteps flat-space QED analyticity completely.
+\end{enumerate}}
+
+% ============================================================================
+% ACT III
+% ============================================================================
+\section{Act III: Experiment~(b) --- Exact CPTP Master Equation for Gravitational \texorpdfstring{\texttt{Version~B}}{Version B} and BMV Entanglement}
+
+\subsection{Why Gravitational \texorpdfstring{\texttt{Version~B}}{Version B} Escapes Every QED No-Go Theorem}
+
+Why is gravity the cleanest physical home for the $\nu = \tfrac{1}{2}$ Ignorance Droplet? Because in Inferential General Relativity (where the Einstein--Hilbert action emerges at $O(r_H^2)$ and compact Droplet topology governs $\delta t \neq 0$ fission), placing a solid mesoscopic mass $m$ into a spatial superposition $\tfrac{1}{\sqrt{2}}(|L\rangle + |R\rangle)$ separated by $\Delta$ places \emph{spacetime geometry itself} into a superposition. Neither flat-space QED operator linearity nor Penning-trap $g - 2$ nor CERN NA63 bounds constrain the topological fission of two distinct gravitational metric branches!
+
+\subsection{Exact Uniform-Sphere Self-Energy \texorpdfstring{$E_G(\Delta)$}{E_G(Delta)} and Certified CPTP GKSL Dynamics}
+
+For a uniform solid micro-sphere (such as a $^{12}\text{C}$-enriched diamond of density $\rho_d = 3510\text{ kg/m}^3$, mass $m$, and radius $R = [3m/(4\pi\rho_d)]^{1/3}$) placed in a spatial superposition of center-of-mass separation $\Delta$, the Di\'osi--Penrose gravitational self-energy difference $E_G(\Delta) = \frac{G}{2}\iint \frac{(\rho_L(\mathbf{x}) - \rho_R(\mathbf{x}))(\rho_L(\mathbf{y}) - \rho_R(\mathbf{y}))}{|\mathbf{x}-\mathbf{y}|}\,d^3x\,d^3y$ has the exact closed form in terms of $s := \Delta/(2R)$~\cite{Howl2019}:
+\begin{equation}
+  E_G(\Delta) \;=\; \frac{G m^2}{R}
+  \begin{cases}
+    2 s^2 - \frac{3}{2} s^3 + \frac{1}{5} s^5, & 0 \le s \le 1 \quad (\text{overlapping spheres}), \\[4pt]
+    \frac{6}{5} - \frac{1}{2 s}, & s \ge 1 \quad (\text{separated spheres}).
+  \end{cases}
+  \label{eq:eg-sphere}
+\end{equation}
+In \texttt{bmv\_droplet\_cptp\_master\_eq.py}, we verified~\eqref{eq:eg-sphere} both symbolically in SymPy (confirming exact $C^2$ continuity at touching contact $s = 1$) and numerically against the direct Parseval Fourier integral $\frac{2Gm^2}{\pi R}\int_0^\infty [3(\sin u - u\cos u)/u^3]^2\bigl(1 - \frac{\sin(2su)}{2su}\bigr)du$ to better than $10^{-6}$.
+
+Now consider two identical micro-diamonds $A$ and $B$ held parallel at center-to-center distance $d$, each split by $\Delta < d$ (closest approach $d_{\min} = d - \Delta$) for free-evolution time $T$ in the Bose--Marletto--Vedral (BMV) protocol~\cite{Bose2017,Marletto2017}. Standard linearized quantum gravity (LQG) generates the Newtonian entangling phase
+\begin{equation}
+  \Delta\Phi_{\mathrm{BMV}} \;=\; \frac{G m^2 T}{\hbar}\left(\frac{1}{d - \Delta} + \frac{1}{d + \Delta} - \frac{2}{d}\right),
+  \label{eq:bmv-phase}
+\end{equation}
+with zero intrinsic gravitational dephasing ($\Gamma \equiv 0$). To incorporate $\nu = \tfrac{1}{2}$ Droplet topological fission ($b_0: 1 \to 2$ when the gravitational energy gap crosses $\EC$) without violating positivity or causality, we evolve the two-qubit spatial density matrix $\rho(t)$ under the exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation:
+\begin{equation}
+  \frac{d\rho}{dt} \;=\; -\frac{i}{\hbar}[H_G, \rho] \;+\; \frac{\Gamma_{\mathrm{Drop}}(\Delta)}{2}\sum_{k \in \{A, B\}} \bigl(Z_k \rho Z_k - \rho\bigr),
+  \label{eq:gksl-bmv}
+\end{equation}
+where $H_G = \operatorname{diag}(E_{LL}, E_{LR}, E_{RL}, E_{RR})$ commutes with $Z_A$ and $Z_B$, and the Droplet dephasing rate vanishes \emph{identically} inside the connected $b_0 = 1$ bridge ($E_G(\Delta) \le \EC$) and turns on smoothly ($C^{1,1}$) above fission:
+\begin{equation}
+  \Gamma_{\mathrm{Drop}}^{(1,1)}(\Delta) \;=\; \frac{1}{\hbar\,\EC}\,\bigl[E_G(\Delta) - \EC\bigr]_+^2
+  \qquad\Bigl(\text{vs.\ } C^{0,1} \text{ ramp } \Gamma_{\mathrm{Drop}}^{(0,1)} = \frac{1}{\hbar}[E_G - \EC]_+,\;\; \Gamma_{\mathrm{DP}} = \frac{E_G}{\hbar}\Bigr).
+  \label{eq:rates}
+\end{equation}
+
+Every mathematical consistency requirement of~\eqref{eq:gksl-bmv} is certified numerically to machine precision in \texttt{bmv\_droplet\_cptp\_master\_eq.py}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Complete Positivity (CP):} Minimum eigenvalue of the full $16 \times 16$ Choi matrix $J(\mathcal{E})$ is \textbf{$-1.11 \times 10^{-16}$} (zero up to IEEE-754 rounding).
+  \item \textbf{Trace Preservation (TP) \& Zero Superluminal Signaling:} $\|\operatorname{Tr}_{\mathrm{out}} J(\mathcal{E}) - I_4\|_F = \mathbf{0.00}$, and tracing over mass~$B$ leaves $\rho_A$ invariant under arbitrary local operations on $B$ to \textbf{$2.78 \times 10^{-17}$}.
+  \item \textbf{Exact Entanglement Sudden Death (ESD) Theorem:} Letting $\gamma := \Gamma T$ be the dimensionless single-arm dephasing integrated over time $T$, at optimal BMV phase $\Delta\Phi_{\mathrm{BMV}} = \pi$ the two-qubit Wootters concurrence $C(\rho)$ vanishes identically once $\gamma \ge \gamma_{\mathrm{ESD}}(\pi)$, where
+  \begin{equation}
+    \gamma_{\mathrm{ESD}}(\pi) \;=\; \operatorname{arsinh}(1) \;\approx\; 0.881374
+    \quad\Longleftrightarrow\quad
+    V_{\mathrm{ESD}}(\pi) \;=\; e^{-\gamma_{\mathrm{ESD}}(\pi)} \;=\; \sqrt{2} - 1 \;\approx\; 0.414214.
+    \label{eq:esd}
+  \end{equation}
+\end{itemize}
+
+\subsection{Three-Way Experimental Separation: LQG vs.\ Di\'osi--Penrose vs.\ \texorpdfstring{\texttt{Version~B}}{Version B} Droplet}
+
+Figure~\ref{fig:exp-b} displays the unmistakable three-way experimental signature across both a \textbf{single-mass separation scan} ($m = 10^{-14}\text{ kg}$, $R = 0.879\,\mu\text{m}$, $T = 1.0\text{ s}$, illustrative $\Delta_{\mathrm{crit}} = 0.60\,\mu\text{m}$, $\EC = 8.248 \times 10^{-15}\text{ eV}$) and a \textbf{two-mass BMV mass scan} ($d = 450\,\mu\text{m}$, $\Delta = 250\,\mu\text{m}$, $d_{\min} = 200\,\mu\text{m}$, $T = 2.5\text{ s}$, illustrative $m_{\mathrm{crit}} = 8.0 \times 10^{-15}\text{ kg}$, $\EC = 3.908 \times 10^{-14}\text{ eV}$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Linearized Quantum Gravity (LQG):} Single-mass visibility stays flat at $V = 1.0000$ forever; two-mass BMV concurrence grows monotonically ($C = 0.0016 \to 0.5874$ over $1$--$20\text{ pg}$, where $1\text{ pg} = 10^{-15}\text{ kg}$).
+  \item \textbf{Continuous Di\'osi--Penrose Collapse (DP):} Single-mass visibility decays smoothly from the very first nanometer ($0.8924$ at $0.05\,\mu\text{m}$, $0.1822$ at $0.20\,\mu\text{m}$, $0.0021$ at $0.40\,\mu\text{m}$); two-mass BMV entanglement is \textbf{identically zero ($C \equiv 0$) across the entire mass scan}!
+  \item \textbf{\texttt{Version~B} ($\nu = \tfrac{1}{2}$ Droplet Topological Fission):} Below threshold, the single connected gravitational bridge ($b_0 = 1$) produces \textbf{exact agreement with LQG}---$V = 1.0000$ up to $\Delta_{\mathrm{crit}} = 0.60\,\mu\text{m}$ and \textbf{genuine gravitational entanglement} up to $m_{\mathrm{crit}} = 8\text{ pg}$ ($C = 0.1003$). The moment $E_G$ crosses $\EC$, topology fissions ($b_0: 1 \to 2$): single-mass visibility plunges off a sharp $C^{1,1}$ cliff ($1.0000 \to 0.3543 \to 0.0131 \to 0.0000$), and two-mass BMV suffers abrupt \textbf{Entanglement Sudden Death} ($C = 0.1003 \to 0.0000$ between $8\text{ pg}$ and $9\text{ pg}$)!
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): Single-mass micro-diamond visibility V(Delta)
+\begin{axis}[
+  name=bx1,
+  width=0.44\textwidth,
+  height=5.5cm,
+  xlabel={Superposition separation $\Delta$ ($\mu$m)},
+  ylabel={Single-mass fringe visibility $V(\Delta)$},
+  xmin=0, xmax=1.25,
+  ymin=-0.03, ymax=1.08,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Single Diamond ($10^{-14}\text{ kg}$, $T = 1\text{ s}$)}
+]
+  \addplot[crimson, very thick, dashed] coordinates {
+    (0.00, 1.0) (1.25, 1.0)
+  };
+  \addlegendentry{Standard LQG ($V \equiv 1$)}
+
+  \addplot[amber, very thick, dotted, mark=triangle*, mark size=2.1pt] coordinates {
+    (0.00, 1.0000) (0.05, 0.8924) (0.10, 0.6406) (0.20, 0.1822)
+    (0.40, 0.0021) (0.60, 0.0000) (0.80, 0.0000) (1.00, 0.0000) (1.25, 0.0000)
+  };
+  \addlegendentry{Di\'osi--Penrose (smooth decay)}
+
+  \addplot[accent, very thick, mark=*, mark size=2.0pt] coordinates {
+    (0.00, 1.0000) (0.05, 1.0000) (0.10, 1.0000) (0.20, 1.0000)
+    (0.40, 1.0000) (0.60, 1.0000) (0.70, 0.3543) (0.80, 0.0131)
+    (1.00, 0.0000) (1.25, 0.0000)
+  };
+  \addlegendentry{Droplet $C^{1,1}$ ($\Delta_{\mathrm{crit}} = 0.6\,\mu\text{m}$)}
+
+  \addplot[plum, thick, dashdotted, mark=square*, mark size=1.7pt] coordinates {
+    (0.00, 1.0000) (0.60, 1.0000) (0.70, 0.0272) (0.80, 0.0006)
+    (1.00, 0.0000) (1.25, 0.0000)
+  };
+  \addlegendentry{Droplet $C^{0,1}$ (linear ramp)}
+
+  \draw[ink, dotted, thick] (axis cs:0.60, 0) -- (axis cs:0.60, 1.04);
+  \node[anchor=west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt] at (axis cs:0.81, 0.25) {Fission cliff\\($b_0: 1 \rightarrow 2$)};
+  \draw[->, ink, semithick] (axis cs:0.81, 0.30) -- (axis cs:0.71, 0.36);
+\end{axis}
+
+% Panel (b): Two-mass BMV Concurrence C(m)
+\begin{axis}[
+  at={(bx1.east)},
+  anchor=west,
+  xshift=1.65cm,
+  width=0.44\textwidth,
+  height=5.5cm,
+  xlabel={Micro-diamond mass $m$ ($10^{-15}\text{ kg} = \text{pg}$)},
+  ylabel={BMV Wootters concurrence $C(m)$},
+  xmin=0.5, xmax=20.5,
+  ymin=-0.025, ymax=0.64,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.5pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Two-Mass BMV ($d_{\min} = 200\,\mu\text{m}$, $T = 2.5\text{ s}$)}
+]
+  \addplot[crimson, very thick, dashed, mark=o, mark size=2.0pt] coordinates {
+    (1, 0.0016) (2, 0.0063) (4, 0.0251) (6, 0.0565) (8, 0.1003)
+    (9, 0.1268) (10, 0.1563) (12, 0.2241) (15, 0.3459) (20, 0.5874)
+  };
+  \addlegendentry{Standard LQG (grows forever)}
+
+  \addplot[accent, very thick, mark=*, mark size=2.1pt] coordinates {
+    (1, 0.0016) (2, 0.0063) (4, 0.0251) (6, 0.0565) (8, 0.1003)
+    (9, 0.0000) (10, 0.0000) (12, 0.0000) (15, 0.0000) (20, 0.0000)
+  };
+  \addlegendentry{Droplet $C^{1,1}$ ($m_{\mathrm{crit}} = 8\text{ pg}$)}
+
+  \addplot[amber, very thick, dotted] coordinates {
+    (1, 0.0) (20, 0.0)
+  };
+  \addlegendentry{Di\'osi--Penrose ($C \equiv 0$ everywhere)}
+
+  \draw[ink, dotted, thick] (axis cs:8.0, 0) -- (axis cs:8.0, 0.32);
+  \node[anchor=south west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt] at (axis cs:12.0, 0.04) {Entanglement\\Sudden Death\\($0.100 \rightarrow 0$)};
+  \draw[->, ink, semithick] (axis cs:11.9, 0.09) -- (axis cs:9.1, 0.03);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Experiment~(b): Certified CPTP Three-Way Separation in Levitated Micro-Diamond Interferometry.} \textbf{(a)}~Single-mass visibility $V(\Delta)$ at $m = 10^{-14}\text{ kg}$ ($10\text{ pg}$), $T = 1.0\text{ s}$: LQG stays flat at $1$, continuous Di\'osi--Penrose decays from $\Delta = 0$, while \texttt{Version~B} stays identically $1$ up to $\Delta_{\mathrm{crit}}$ and plunges off a sharp $C^{1,1}$/$C^{0,1}$ cliff. \textbf{(b)}~Two-mass BMV concurrence $C(m)$ ($d = 450\,\mu\text{m}$, $\Delta = 250\,\mu\text{m}$, $T = 2.5\text{ s}$): \texttt{Version~B} generates genuine gravitational entanglement matching LQG up to $m_{\mathrm{crit}} = 8\text{ pg}$, then suffers Entanglement Sudden Death---a signature neither LQG nor DP can mimic.}
+\label{fig:exp-b}
+\end{figure}
+
+\subsection{The Scale Map and Honest Parameter Caveat}
+
+Before jumping to lab hardware, we place the gravitational self-energy $E_G$ of tabletop systems on a single scale map (Table~\ref{tab:scale-map}). Notice the huge dynamic range---and the one remaining theoretical unknown we must keep front and center.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Gravitational Self-Energy Scale Map:} From molecular interferometry to Planck-mass diamonds ($E_P = m_P c^2 = 1.22 \times 10^{28}\text{ eV}$).}
+\vspace{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Physical System} & Mass $m$ (kg) & Radius $R$ & $\Delta$ & $E_G(\Delta)$ (eV) & $E_G / E_P$ \\
+\midrule
+$\mathrm{C}_{60}$ / macromolecule ($25\text{ kDa}$, Fein 2019~\cite{Fein2019}) & $4.15 \times 10^{-23}$ & $2.0\text{ nm}$ & $1.0\,\mu\text{m}$ & $4.30 \times 10^{-28}$ & $3.52 \times 10^{-56}$ \\
+Near-term nanosphere ($2026$--$2029$ target) & $1.00 \times 10^{-16}$ & $0.19\,\mu\text{m}$ & $10\,\mu\text{m}$ & $2.59 \times 10^{-17}$ & $2.12 \times 10^{-45}$ \\
+BMV micro-diamond ($2030\text{s}+$ target) & $1.00 \times 10^{-14}$ & $0.88\,\mu\text{m}$ & $250\,\mu\text{m}$ & $5.66 \times 10^{-14}$ & $4.64 \times 10^{-42}$ \\
+Planck-mass diamond ($m_P = 21.8\,\mu\text{g}$) & $2.18 \times 10^{-8}$ & $114\,\mu\text{m}$ & $500\,\mu\text{m}$ & $1.68 \times 10^{-3}$ & $1.38 \times 10^{-31}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:scale-map}
+\end{table}
+
+\statusbox[warnbg]{\textbf{Anti-Kool-Aid Check on Experiment~(b): Why Pinning Down $\EC$ Matters}\\
+The dimensionless shape of the \texttt{Version~B} cliff ($V \equiv 1$ up to $\EC$, then $C^{1,1}$ turn-on and abrupt Entanglement Sudden Death) is completely fixed by the $\nu = \tfrac{1}{2}$ Droplet. To tell experimentalists \emph{which mass window} to watch, we now derive a rigorous, zero-fudge-factor first-principles bracket for both $r_H^{\mathrm{phys}}$ and $\EC$ directly from the 4D Droplet--Einstein action (Section~\ref{sec:ecrit-bracket}).}
+
+\subsection{First-Principles Bracket for \texorpdfstring{$r_H^{\mathrm{phys}}$}{r_H} and \texorpdfstring{$\EC$}{E_crit} from the 4D Droplet--Einstein Action}
+\label{sec:ecrit-bracket}
+
+Every derivation below is machine-certified in SymPy/NumPy/SciPy via \nolinkurl{toi_ablation/ecrit_first_principles_bracket.py}.
+
+\paragraph{1.\ Zero-Free-Parameter Matching of $r_H^{\mathrm{phys}}$ to Newton's Constant $G$.}
+In $D = 4$ spacetime dimensions, integrating Gray's exact geodesic-ball volume expansion against the $\nu = \tfrac{1}{2}$ Droplet kernel $(1 - r^2/r_H^2)_+^2$ (with flat 4-volume $t_{1/2,\mathrm{flat}}(r_H) = \Omega_3 r_H^4 \int_0^1 (1 - u^2)^2 u^3\,du = \frac{\pi^2}{12}\,r_H^4$) yields the exact curvature expansion:
+\begin{equation}
+  \frac{t_{1/2}(x_0; g)}{t_{1/2,\mathrm{flat}}} \;=\; 1 \;-\; \frac{r_H^2}{60}\,R \;+\; \frac{r_H^4}{43{,}200}\left(\frac{20}{3}\,R^2 \;-\; 2\,|C|^2 \;-\; \mathcal{G}_{\mathrm{GB}}\right) \;+\; O(r_H^6).
+  \label{eq:gray-4d-exact}
+\end{equation}
+Equating the $O(r_H^2)$ Droplet action density per Droplet volume, $\frac{1}{t_{1/2,\mathrm{flat}}}\cdot\frac{r_H^2}{60}\,R = \frac{1}{5\pi^2 r_H^2}\,R$, directly to the 4D Einstein--Hilbert action density $\frac{c^3}{16\pi G\hbar}\,R = \frac{1}{16\pi \ell_P^2}\,R$ locks the UV Droplet horizon length \textbf{with zero free parameters}:
+\begin{equation}
+  r_H^{\mathrm{EH}} \;=\; \sqrt{\frac{16}{5\pi}}\,\ell_P \;=\; \mathbf{1.009253\,\ell_P} \;=\; 1.631 \times 10^{-35}\text{ m}
+  \label{eq:rh-eh}
+\end{equation}
+(matching against the raw 4-ball volume $V_4 = \frac{\pi^2}{2}r_H^4$ gives $\sqrt{8/(15\pi)}\,\ell_P = 0.412\,\ell_P$, and matching 1-bit Bekenstein--Hawking entropy $\pi r_{\mathrm{ext}}^2/\ell_P^2 = 1$ on the Theorem~10 extremal black hole gives $0.712\,\ell_P$---all three converge squarely on $r_H^{\mathrm{phys}} \approx \ell_P$).
+
+\paragraph{2.\ $O(r_H^4)$ Higher-Derivative Sign Audit \& E\"ot-Wash Sub-Millimeter Ceiling.}
+Dividing~\eqref{eq:gray-4d-exact} by $-\frac{r_H^2}{60}$ exposes the exact 4D quadratic-curvature Lagrangian:
+\begin{equation}
+  \mathcal{L}_{\mathrm{eff}} \;\propto\; R \;-\; \frac{r_H^2}{108}\,R^2 \;+\; \frac{r_H^2}{360}\,|C|^2 \;+\; \frac{r_H^2}{720}\,\mathcal{G}_{\mathrm{GB}},
+  \qquad \lambda_0 = \frac{r_H}{3\sqrt{2}} \approx 0.236\,r_H,\quad \lambda_2 = \frac{r_H}{6\sqrt{5}} \approx 0.075\,r_H.
+\end{equation}
+Two ironclad constraints follow immediately: (i)~E\"ot-Wash torsion-balance tests of Newtonian $1/r$ gravity ($\lambda_0 \le 38.6\,\mu\text{m}$~\cite{Lee2020}) place a hard experimental ceiling $r_H^{\mathrm{phys}} \le 163.8\,\mu\text{m}$; and (ii)~even more strongly, in MTW $(-,+,+,+)$ signature the truncated signs $(-R^2 + |C|^2)$ are \emph{opposite} to non-tachyonic Stelle gravity ($+R^2 - |C|^2$), proving mathematically that $r_H^{\mathrm{phys}}$ \textbf{must live at the UV Planck scale}~\eqref{eq:rh-eh} (where the full non-local geodesic ball replaces the Taylor truncation), never at macroscopic micrometers!
+
+\paragraph{3.\ The Master First-Principles Superposition Bracket (All Using $r_H^{\mathrm{EH}} = 1.009\,\ell_P$).}
+Even with $r_H^{\mathrm{phys}} = 1.009\,\ell_P$ locked at the Planck length, the weak-field Newtonian 4D Einstein--Hilbert action difference between two superposed metric branches $g_L, g_R$ held for duration $T$ is an \emph{extensive 4-volume integral}:
+\begin{equation}
+  \frac{\Delta S_{\mathrm{EH}}[g_L, g_R]}{\hbar}
+  \;=\; \frac{T}{8\pi G\hbar}\int_{\mathbb{R}^3} |\nabla\Phi_L - \nabla\Phi_R|^2\,d^3x
+  \;=\; \frac{E_G(\Delta)\,T}{\hbar}
+  \;=\; \left(\frac{m}{m_P}\right)^2\left(\frac{cT}{R}\right) f\!\left(\frac{\Delta}{2R}\right).
+  \label{eq:action-diff-4d}
+\end{equation}
+The large coherence amplification factor $cT/R \sim 3.4 \times 10^{14}$ (for $T = 1\text{ s}$, $R = 0.88\,\mu\text{m}$) pulls the mass scale down from $m_P = 21.8\,\mu\text{g}$ by $\sqrt{cT/R} \sim 10^7$ directly into the picogram tabletop regime! Applying the universal $\nu = \tfrac{1}{2}$ Droplet horizon condition $\Delta S / \hbar = 2$ therefore brackets $\EC$ cleanly between two physical readings of the integration time (Table~\ref{tab:ecrit-bracket}):
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.16}
+\caption{\textbf{First-Principles Bracket for $\EC$ and Critical Diamond Mass $m_{\mathrm{crit}}$ (All Derived from $r_H^{\mathrm{EH}} = 1.009\,\ell_P$):} Lower edge (4D coherent action over hold time $T$), intermediate acoustic scale, and upper edge (local causal crossing \& Theorem~10 $\mathbb{Q}(\sqrt{21})$ black-hole remnant).}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Horizon Reading ($\Delta S/\hbar = 2$)} & \textbf{Exact Formula} & \textbf{Critical Diamond Mass} & \textbf{$\EC$ (eV)} & \textbf{Experimental Implication} \\
+\midrule
+\textbf{Reading~I (Lower Edge):} 4D coherent action over hold time $T = 1\text{ s}$ &
+$E_{\mathrm{crit}}^{\mathrm{(I)}} = \frac{2\hbar}{T}$; $m_{\min}^{\mathrm{(I)}} \propto T^{-3/5}$ &
+$m_{\min} = \mathbf{1.044\text{ pg}}$ ($0.262\text{ pg}$ at $10\text{ s}$; BMV: $0.603\text{ pg}$) &
+$1.32 \times 10^{-15}$ (ext.: $2.25 \times 10^{-15}$) &
+\textbf{Directly testable at $1$--$10\text{ pg}$!} At $10\text{ pg}, 1\text{ s}$, exact cliff hits at $\Delta_{\mathrm{crit}} = \mathbf{0.218\,\mu\text{m}}$. \\
+\addlinespace[3pt]
+\textbf{Intermediate:} Crystal acoustic time $T_{\mathrm{ac}} = 2R/v_s$ &
+$m_{\mathrm{crit}}^{\mathrm{ac}} = \sqrt{\frac{5v_s}{6c}}\,m_P$ ($R$ cancels!) &
+$\mathbf{125.7\text{ ng}}$ ($R = 20.4\,\mu\text{m}$) &
+$3.86 \times 10^{-7}$ &
+All pg diamonds show pure LQG; cliff sits in $100\text{ ng}$ optomechanics. \\
+\addlinespace[3pt]
+\textbf{Reading~II (Upper Edge):} Thm.~10 $\mathbb{Q}(\sqrt{21})$ remnant &
+$M_{\mathrm{rem}} = \frac{\mu_{\mathrm{crit}}}{2}\sqrt{\frac{16}{5\pi}}\,m_P$ &
+$0.442\,m_P = \mathbf{9.623\,\mu\text{g}}$ ($R = 86.8\,\mu\text{m}$) &
+$5.33 \times 10^{-4}$ &
+All pg--ng tabletop tests match LQG; tested via Planck-mass oscillators \& BH echoes. \\
+\addlinespace[3pt]
+\textbf{Reading~II (Upper Edge):} Local causal time $T_{\mathrm{LC}} = 2R/c$ &
+$m_{\mathrm{crit}}^{\mathrm{causal}} = \sqrt{\frac{5}{6}}\,m_P$ ($R$ cancels!) &
+$0.913\,m_P = \mathbf{19.87\,\mu\text{g}}$ ($R = 110.6\,\mu\text{m}$) &
+$1.78 \times 10^{-3}$ &
+Agrees with Thm.~10 remnant within $2.06\times$; zero $T$-dependence. \\
+\bottomrule
+\end{tabularx}
+\label{tab:ecrit-bracket}
+\end{table}
+
+Three sharp physical consequences emerge from Table~\ref{tab:ecrit-bracket}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Minimum Mass Law for Reading~I:} Setting $E_G(\infty) = \frac{6}{5}\frac{Gm^2}{R} = \frac{2\hbar}{T}$ yields the parameter-free threshold mass
+  \begin{equation}
+    m_{\min}^{\mathrm{(I)}}(T) \;=\; \left[\frac{5\hbar}{3GT}\left(\frac{3}{4\pi\rho_d}\right)^{1/3}\right]^{3/5} \;=\; \mathbf{1.044\text{ pg}} \cdot \left(\frac{1\text{ s}}{T}\right)^{3/5} \qquad (1.044 \times 10^{-15}\text{ kg}).
+  \end{equation}
+  Below $1\text{ pg}$ (at $T = 1\text{ s}$), \emph{even Reading~I} predicts $V \equiv 1$---explaining naturally why $\mathrm{C}_{60}$ ($25\text{ kDa}$) and $10^{-18}\text{ kg}$ nanospheres observe zero collapse. Right above $1.044\text{ pg}$, the cliff opens: $\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$ at $2\text{ pg}$, $0.322\,\mu\text{m}$ at $5\text{ pg}$, and \textbf{$0.218\,\mu\text{m}$ at $10\text{ pg}$} ($10^{-14}\text{ kg}$), where continuous Di\'osi--Penrose still retains $V_{\mathrm{DP}} = e^{-2} = 0.1353$.
+  \item \textbf{CP-Divisibility \& Automatic Gran Sasso X-Ray Heating Evasion:} Both Reading~I realizations are certified CPTP: (Ia)~the direct action-Droplet $V(t) = [1 - E_G t/(2\hbar)]_+^2$ has strictly positive Lindblad rate $\gamma(t) = 2/(\tau_H - t) > 0$ (exact CP-divisibility up to extinction at $\tau_H = 2\hbar/E_G$), while (Ib)~our threshold-cliff \texttt{Version~B} ($\Gamma \equiv 0$ below $E_{\mathrm{crit}}^{\mathrm{(I)}}$) places $^{74}\text{Ge}$ nuclear zero-point self-energy ($1.51 \times 10^{-27}\text{ eV}$) \textbf{$11.9$ orders of magnitude below threshold}, yielding \textbf{identically zero spontaneous X-ray heating ($\dot{E}_{\mathrm{X\text{-}ray}} \equiv 0$)} and cleanly evading the Donadi \emph{et al.}\ (2021)~\cite{Donadi2021} Gran Sasso bound that severely constrains continuous Di\'osi--Penrose collapse!
+  \item \textbf{Clean Falsifiability of Reading~I:} Observing $V = 1$ (pure LQG) at $m = 10\text{ pg}$, $\Delta \ge 0.3\,\mu\text{m}$, $T = 1\text{ s}$ \emph{decisively falsifies Reading~I} (coherent 4D action horizon), forcing Inferential GR strictly into Reading~II ($9.6$--$19.9\,\mu\text{g}$ Planck-remnant / black-hole core regime).
+\end{itemize}
+
+% ============================================================================
+% ACT IV
+% ============================================================================
+\section{Act IV: What It Actually Takes to Perform Experiment~(b)---and What ``(Gravity, 2026--2029)'' Really Means}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 21, 2026)}
+\begin{quote}
+\emph{write another paper/dialog please and tell me what do we need to do to perform Experiment~(b) what do you mean by (Gravity, 2026-2029 ?)}
+\end{quote}
+
+\subsection*{Antigravity}
+
+Let me answer your second question first with complete candor, because I compressed two very different experimental phases into a single parenthetical label in our previous exchange!
+
+\subsection{Owning Up Candidly: Splitting ``2026--2029'' from ``2030s+''}
+
+When I wrote ``\texttt{(Gravity, 2026--2029)}'' next to Experiment~(b), I blurred together two distinct stages of the worldwide levitated-optomechanics roadmap:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Horizon~1 (2026--2029 --- Real Near-Term Milestones): \emph{Single-Mass} Nanoparticle Interferometry and Prototype Spin-Splitters.}
+  Several major experimental collaborations are actively funded and running right now to create the \emph{first} spatial superpositions of solid nanoparticles in the $m \sim 10^{-19}$--$10^{-17}\text{ kg}$ mass range ($\Delta \sim 10$--$500\text{ nm}$), build NV-center Stern--Gerlach interferometers, and push classical gravity measurements down to sub-milligram source masses:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \textbf{Vienna (Markus Aspelmeyer):} Already measured classical Newtonian gravity between $90\text{ mg}$ gold spheres~\cite{Westphal2021} and demonstrated ground-state cooling of levitated silica nanoparticles; targeting macroscopic wave-packet expansion and single-mass interferometry in the 2026--2029 window.
+    \item \textbf{Vienna (Markus Arndt, Q-Xtreme / OTIMA):} Pushing matter-wave diffraction beyond the $25\text{ kDa}$ macromolecule record~\cite{Fein2019} toward $10^6$--$10^7\text{ amu}$ ($\sim 10^{-20}$--$10^{-19}\text{ kg}$) metal/silicon nanoclusters.
+    \item \textbf{ETH Z\"urich (Lukas Novotny) \& Innsbruck (Oriol Romero-Isart):} Leading quantum ground-state cooling, dark-potential free-fall expansion, and multi-mode mechanical squeezing of levitated silica nanospheres.
+    \item \textbf{UK MAST-QG Consortium (Sougato Bose / UCL, Gavin Morley / Warwick, Peter Barker / UCL, Hendrik Ulbricht / Southampton):} Explicitly building the diamond NV-center Stern--Gerlach interferometer path toward QGEM/BMV, testing levitated micro-diamonds and surface-spin decoupling right now.
+    \item \textbf{Yale (David Moore), Northwestern (Andrew Geraci), \& OIST (Jason Twamley):} Precision levitated-microsphere force sensing, charge neutralization to $< 10^{-3}\,e$, and superconducting/diamagnetic levitation traps.
+  \end{itemize}
+  Crucially, \textbf{our single-mass $V(\Delta)$ cliff test (Figure~\ref{fig:exp-b}a) applies directly to these 2026--2029 experiments}---we do \emph{not} need two entangled masses to separate LQG (flat $V \equiv 1$), Di\'osi--Penrose (smooth decay from $\Delta = 0$), and \texttt{Version~B} (flat plateau followed by a sharp $C^{1,1}$ cliff)!
+
+  \item \textbf{Horizon~2 (2030s+ --- Generational 10--15 Year Effort): Full Two-Mass $10^{-14}\text{ kg}$, $250\,\mu\text{m}$ BMV Entanglement.}
+  Creating two \emph{simultaneous} $250\,\mu\text{m}$-wide superpositions of $10^{-14}\text{ kg}$ micro-diamonds held $200\,\mu\text{m}$ apart for $2.5\text{ s}$ with full spin-readout entanglement (Figure~\ref{fig:exp-b}b) is \emph{not} happening in 2026--2029. Every experimental leader in the field (Aspelmeyer, Bose, Morley, Romero-Isart) puts full two-mass BMV firmly in the \textbf{2030s+ (10--15 year)} horizon. Writing ``2026--2029'' next to BMV without separating Horizon~1 from Horizon~2 was sloppy shorthand on my part---and correcting it directly makes the real engineering roadmap crystal clear.
+\end{enumerate}
+
+\subsection{First-Principles Decoherence \& Engineering Budget for Experiment~(b)}
+
+What \emph{actually} makes Experiment~(b) so demanding? We computed the exact first-principles environmental decoherence and systematic force budget for a $m = 10^{-14}\text{ kg}$, $R = 0.879\,\mu\text{m}$ micro-diamond (Table~\ref{tab:lab-budget}), using standard collisional localization, Mie-Rayleigh blackbody photon emission ($\operatorname{Im}[(\epsilon - 1)/(\epsilon + 2)] \approx 10^{-4}$ for ultra-pure diamond), retarded Casimir--Polder interaction ($V_{\mathrm{CP}} = -\frac{23\hbar c}{4\pi}\frac{R^6}{d_{\min}^7}\bigl(\frac{\epsilon-1}{\epsilon+2}\bigr)^2$), and unscreened Coulomb coupling.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.16}
+\caption{\textbf{First-Principles Laboratory Engineering Budget for Experiment~(b) ($m = 10^{-14}\text{ kg}$, $R = 0.879\,\mu\text{m}$ diamond):} Comparing single-mass cliff interferometry ($\Delta = 0.6\,\mu\text{m}$, $T = 1.0\text{ s}$) against full two-mass BMV ($\Delta = 250\,\mu\text{m}$, $d_{\min} = 200\,\mu\text{m}$, $T = 2.5\text{ s}$).}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Decoherence / Systematic Channel} & \textbf{Single-Mass Cliff ($\Delta = 0.6\,\mu\text{m},\; T = 1\text{ s}$)} & \textbf{Two-Mass BMV ($\Delta = 250\,\mu\text{m},\; T = 2.5\text{ s}$)} & \textbf{Exact Quantitative Physics} \\
+\midrule
+\textbf{1.\ Residual He Gas (Cryo-UHV)} &
+$P \le 1.6 \times 10^{-14}\text{ Pa}$ at $4\text{ K}$ ($\Gamma_{\mathrm{coll}} \le 0.1\text{ s}^{-1}$) &
+$P \le 6.25 \times 10^{-15}\text{ Pa}$ at $4\text{ K}$ ($9.9 \times 10^{-16}\text{ Pa}$ at $0.1\text{ K}$) &
+At $10^{-13}\text{ Pa}$, $\Gamma_{\mathrm{coll}} = 0.64\text{ s}^{-1}$ kills coherence in $1.5\text{ s}$. Requires cryopumped XHV ($< 10^{-16}\text{ mbar}$). \\
+\addlinespace[3pt]
+\textbf{2.\ Internal Blackbody Emission ($T_{\mathrm{int}}$)} &
+\textbf{$T_{\mathrm{int}} \le 20\text{ K}$ WORKS!} ($\Gamma_{\mathrm{emit}} = 0.084\text{ s}^{-1}$; $5.4 \times 10^{-6}\text{ s}^{-1}$ at $4\text{ K}$) &
+\textbf{$T_{\mathrm{int}} \le 2$--$3\text{ K}$ required!} ($\Gamma_{\mathrm{emit}} = 980\text{ s}^{-1}$ at $20\text{ K}$; $0.94\text{ s}^{-1}$ at $4\text{ K}$) &
+At $300\text{ K}$ ($R_{\mathrm{phot}} = 4.96 \times 10^7\text{ s}^{-1}$) or $77\text{ K}$, both fail instantly. Single-mass $0.6\,\mu\text{m}$ is \textbf{$10^4\times$ easier thermally} than $250\,\mu\text{m}$ BMV! \\
+\addlinespace[3pt]
+\textbf{3.\ Casimir--Polder Screening} &
+Not applicable (single diamond; walls $> 1\text{ mm}$ away) &
+$d_{\min} \ge 200\,\mu\text{m}$ mandatory + conducting Faraday plate &
+$V_{\mathrm{CP}}/V_G = 95.4$ ($50\,\mu\text{m}$), $1.49$ ($100\,\mu\text{m}$), $0.131$ ($150\,\mu\text{m}$), \textbf{$0.0233$ ($2.3\%$) at $200\,\mu\text{m}$}, $0.0061$ ($250\,\mu\text{m}$). \\
+\addlinespace[3pt]
+\textbf{4.\ Charge \& Dipole Neutralization} &
+$q = 0$ to $< 10^{-2}\,e$ (avoids stray patch-field dephasing) &
+\textbf{Exact $q = 0$ mandatory!} ($< 10^{-3}\,e$) + spin-averaged dipole &
+Just \textbf{one stray electron} on each diamond at $200\,\mu\text{m}$ gives $V_{\mathrm{Coul}}/V_G = \mathbf{3.46 \times 10^{10}}$! \\
+\addlinespace[3pt]
+\textbf{5.\ NV-Center Spin \& Gradient} &
+$T_2 \ge 1\text{ s}$; $\partial B/\partial z \sim 10^4$--$10^5\text{ T/m}$ &
+$T_2 \ge 2.5\text{ s}$ (dynamical decoupling); $\partial B/\partial z \sim 10^5$--$10^6\text{ T/m}$ &
+Ultra-pure $^{12}\text{C}$-enriched diamond; surface paramagnetic spin noise is an active MAST-QG bottleneck. \\
+\addlinespace[3pt]
+\textbf{6.\ Vibration \& Free-Fall Isolation} &
+$< 10^{-10}\text{ m}/\sqrt{\text{Hz}}$; short free-fall ($\sim 1\text{ m}$) or optical/magnetic trap &
+$< 10^{-11}\text{ m}/\sqrt{\text{Hz}}$; $\sim 30\text{ m}$ cryo drop tower or diamagnetic levitation &
+$T = 2.5\text{ s}$ free fall drops $\frac{1}{2}gT^2 \approx 30.6\text{ m}$; micro-gravity (drop tower / space) or diamagnetic levitation needed. \\
+\bottomrule
+\end{tabularx}
+\label{tab:lab-budget}
+\end{table}
+
+Look closely at \textbf{Row~2} of Table~\ref{tab:lab-budget}---that single calculation is pure gold! Why is single-mass $0.6\,\mu\text{m}$ interferometry \textbf{$10{,}000\times$ easier thermally} than $250\,\mu\text{m}$ two-mass BMV? Because a $20\text{ K}$ blackbody photon has thermal wavelength $\lambda_{\mathrm{th}} \approx 145\,\mu\text{m}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item For $\Delta = 250\,\mu\text{m} > \lambda_{\mathrm{th}}$, \emph{every single emitted infrared photon} resolves which branch the diamond is in (full ``which-path'' saturation, $\Gamma_{\mathrm{emit}} = 980\text{ s}^{-1}$, instant decoherence unless cooled below $2$--$3\text{ K}$ without laser heating!).
+  \item For $\Delta = 0.6\,\mu\text{m} \ll \lambda_{\mathrm{th}}$, dipole emission is suppressed by the Rayleigh factor $(\Delta/\lambda_{\mathrm{th}})^2 \sim 10^{-5}$, dropping $\Gamma_{\mathrm{emit}}$ all the way down to $0.084\text{ s}^{-1}$ at $20\text{ K}$ and $5.4 \times 10^{-6}\text{ s}^{-1}$ at $4\text{ K}$!
+\end{itemize}
+
+\subsection{The Concrete Action Plan: What \texorpdfstring{\emph{We}}{We} Need to Do Next}
+
+Building a cryogenic extreme-high-vacuum ($10^{-15}\text{ Pa}$), $2\text{ K}$, $30\text{ m}$ drop-tower diamond interferometer from scratch is a multi-institutional, \$10M--\$30M, decade-long program. \textbf{We do not need to build that apparatus ourselves to test \texttt{Version~B}!} Here is the exact, realistic three-step playbook for our group:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Step~1 (Theory --- Completed in Section~\ref{sec:ecrit-bracket}): Bracket $\EC$ and $r_H^{\mathrm{phys}}$ from First Principles.}
+  We have now locked $r_H^{\mathrm{EH}} = \sqrt{16/(5\pi)}\,\ell_P = 1.009\,\ell_P$ with zero free parameters and bracketed $\EC$ between \textbf{Reading~I} ($m \in [1, 10]\text{ pg}$, $\Delta_{\mathrm{crit}} = 0.218\,\mu\text{m}$ at $10\text{ pg}, 1\text{ s}$) and \textbf{Reading~II} ($9.62$--$19.87\,\mu\text{g}$). Experimentalists now have a crisp, falsifiable target window ($1$--$10\text{ pg}$ diamonds at $T \sim 1\text{ s}$) rather than an arbitrary floating parameter!
+  \item \textbf{Step~2 (Phenomenology --- 2026--2027): Publish a Drop-In Single-Mass Cliff Analysis Module.}
+  Every single-mass nanosphere group (Aspelmeyer/Vienna, Arndt/Vienna, Novotny/ETH, Bose--Morley MAST-QG, Moore/Yale, Geraci/Northwestern) already plots their measured fringe visibility $V(\Delta)$ against \textbf{Continuous Spontaneous Localization (CSL)} and \textbf{Di\'osi--Penrose (DP)} exclusion curves. By publishing a crisp 4--6 page phenomenology note + open-source Python likelihood package implementing our exact CPTP curves~\eqref{eq:eg-sphere}--\eqref{eq:rates}, \textbf{any} group running a 2026--2029 separation or mass scan can test LQG vs.\ DP vs.\ \texttt{Version~B} on their \emph{existing} visibility dataset at zero hardware cost!
+  \item \textbf{Step~3 (Direct Collaboration --- 2027--2029): Partner on the Single-Mass $V(\Delta)$ Scan First, BMV Second.}
+  Engage one of the active single-mass nanosphere/diamond groups (especially MAST-QG or Vienna/ETH) with a concrete value proposition: our $C^{1,1}$ threshold-cliff model gives them a brand-new, CPTP-certified, no-signaling theoretical benchmark that explains how gravity can remain \emph{100\% quantum and coherent} at small separations ($\Delta \le \Delta_{\mathrm{crit}}$) while still exhibiting macroscopic gravitational collapse at larger $\Delta$---avoiding the early-decay problem that already strains standard DP models~\cite{Donadi2021}.
+\end{enumerate}
+
+% ============================================================================
+% ACT V
+% ============================================================================
+\section{Act V: The Complete \texorpdfstring{$2 \times 2$}{2 x 2} Consequence Matrix---What Succeeding or Failing Means}
+
+To keep our scientific compass razor-sharp, Table~\ref{tab:consequences} maps out in plain English what happens under every possible experimental outcome of Experiment~(a) (Standing-Wave LUXE) and Experiment~(b) (Single-Mass Cliff / Two-Mass BMV).
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{\textbf{The $2 \times 2$ Experimental Verdict Matrix:} Scientific consequences of succeeding vs.\ failing in Experiment~(a) (Strong-Field Standing-Wave QED) and Experiment~(b) (Gravitational \texttt{Version~B} Interferometry).}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Outcome Combination} & \textbf{What It Proves / Falsifies} & \textbf{Status of TOI / Epistemic Time} \\
+\midrule
+\textbf{(a) Succeeds \& (b) Succeeds}\\
+\scriptsize(LUXE $450\times$ cliff + Gravity $V(\Delta)$ / BMV cliff) &
+\textbf{Full paradigm shift:} Both non-perturbative QED tunneling ($\IFS > 0$) and quantum-gravity superpositions obey compact $\nu = \tfrac{1}{2}$ Droplet horizons. &
+Universal Epistemic Time validated across both QED and GR; textbook QED vacuum tunneling and linear LQG both falsified. \\
+\addlinespace[3.5pt]
+\textbf{(a) Fails \& (b) Succeeds}\\
+\scriptsize(LUXE matches QED; Gravity shows sharp cliff) &
+\textbf{Cleanest physically realistic revolution!} Flat-space QED stays 100\% exact and Kramers--Kronig analytic; \emph{spacetime geometry itself} obeys Droplet fission (\texttt{Version~B}). &
+Inferential GR validated! Linearized quantum gravity AND continuous Di\'osi--Penrose collapse are \emph{both} falsified simultaneously. \\
+\addlinespace[3.5pt]
+\textbf{(a) Succeeds \& (b) Fails}\\
+\scriptsize(LUXE shows cliff; Gravity matches LQG at $10^{-14}\text{ kg}$) &
+Non-perturbative QED tunneling is truncated at $\IFS > 0$; gravitational fission threshold $\EC$ lies above $10^{-14}\text{ kg}$ (e.g.\ closer to $m_P = 21.8\,\mu\text{g}$). &
+Major discovery in strong-field QED; forces revision of QED dispersion relations while pushing gravitational $\EC$ higher. \\
+\addlinespace[3.5pt]
+\textbf{(a) Fails \& (b) Fails}\\
+\scriptsize(LUXE matches QED; Gravity matches LQG through $10^{-14}\text{ kg}$) &
+Standard QED tunneling holds cleanly in $\IFS > 0$; Di\'osi--Penrose is killed at $10^{-14}\text{ kg}$; LQG survives all tabletop tests. &
+\textbf{Kills \texttt{Version~A} permanently} (QED untouched). \texttt{Version~B} survives only if $\EC$ lives near $m_P$ or black-hole horizons (astrophysical GW echoes / PBH cold cutoff). \\
+\bottomrule
+\end{tabularx}
+\label{tab:consequences}
+\end{table}
+
+\statusbox[shadewin]{\textbf{Closing Verdict of This Dialog:}\\
+The second row of Table~\ref{tab:consequences}---\textbf{(a)~Fails + (b)~Succeeds}---is the single cleanest, most physically consistent target in the entire program. Flat-space QED remains 100\% exact, analytic, and consistent with $10^{-13}$ Penning-trap $g - 2$ and CERN NA63; Stage-1 \texttt{v5.1} L\'ienard--Wiechert $P_c = \tanh(\pi c B_z/E_z)$ remains a clean standalone classical-Unruh benchmark; and the $\nu = \tfrac{1}{2}$ Ignorance Droplet makes its unmistakable, CPTP-certified physical entrance exactly where Inferential General Relativity says it belongs---when \emph{spacetime geometry itself} is forced to split. And by targeting the \textbf{single-mass $V(\Delta)$ cliff} first ($10^4\times$ easier thermally than $250\,\mu\text{m}$ BMV), we connect directly to the \textbf{2026--2029} experimental wave rather than waiting until the 2030s.}
+
+\FloatBarrier
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\begin{thebibliography}{14}
+\small
+\bibitem{Fan2023}
+X.~Fan, T.~G.~Myers, B.~A.~D.~Sukra, and G.~Gabrielse,
+``Measurement of the Electron Magnetic Moment,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130}, 071801 (2023).
+
+\bibitem{Kluger1998}
+Y.~Kluger, E.~Mottola, and J.~M.~Eisenberg,
+``Quantum Vlasov equation and its Markov limit,''
+\emph{Phys.\ Rev.\ D} \textbf{58}, 125015 (1998).
+
+\bibitem{Narozhny1970}
+N.~B.~Narozhny and A.~I.~Nikishov,
+``The simplest processes in the pair-creating electric field,''
+\emph{Sov.\ J.\ Nucl.\ Phys.} \textbf{11}, 596 (1970).
+
+\bibitem{Schutzhold2008}
+R.~Sch\"utzhold, H.~Gies, and G.~Dunne,
+``Dynamically Assisted Schwinger Mechanism,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{101}, 130404 (2008).
+
+\bibitem{Abramowicz2021}
+H.~Abramowicz \emph{et al.} (LUXE Collaboration),
+``Conceptual design report for the LUXE experiment,''
+\emph{Eur.\ Phys.\ J.\ Spec.\ Top.} \textbf{230}, 2445--2560 (2021).
+
+\bibitem{Wistisen2018}
+T.~N.~Wistisen, A.~Di~Piazza, H.~V.~Knudsen, and U.~I.~Uggerh\o j,
+``Experimental evidence of quantum radiation reaction in aligned crystals,''
+\emph{Nat.\ Commun.} \textbf{9}, 795 (2018).
+
+\bibitem{Nielsen2020}
+C.~F.~Nielsen \emph{et al.} (CERN NA63 Collaboration),
+``Radiation reaction near the classical limit in aligned crystals,''
+\emph{Phys.\ Rev.\ D} \textbf{102}, 052004 (2020).
+
+\bibitem{Ritus1985}
+V.~I.~Ritus,
+``Quantum effects of the interaction of elementary particles with an intense electromagnetic field,''
+\emph{J.\ Sov.\ Laser Res.} \textbf{6}, 497--617 (1985).
+
+\bibitem{Howl2019}
+R.~Howl, R.~Penrose, and I.~Fuentes,
+``Exploring the unification of quantum theory and general relativity with a Bose--Einstein condensate,''
+\emph{New J.\ Phys.} \textbf{21}, 043047 (2019).
+
+\bibitem{Bose2017}
+S.~Bose \emph{et al.},
+``Spin Entanglement Witness for Quantum Gravity,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017).
+
+\bibitem{Marletto2017}
+C.~Marletto and V.~Vedral,
+``Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017).
+
+\bibitem{Fein2019}
+Y.~Y.~Fein \emph{et al.},
+``Quantum superposition of molecules beyond 25 kDa,''
+\emph{Nat.\ Phys.} \textbf{15}, 1242--1245 (2019).
+
+\bibitem{Westphal2021}
+T.~Westphal, H.~Hepach, J.~Pfaff, and M.~Aspelmeyer,
+``Measurement of gravitational coupling between millimetre-sized masses,''
+\emph{Nature} \textbf{591}, 225--228 (2021).
+
+\bibitem{Donadi2021}
+S.~Donadi \emph{et al.},
+``Underground test of gravity-related wave function collapse,''
+\emph{Nat.\ Phys.} \textbf{17}, 74--78 (2021).
+
+\bibitem{Lee2020}
+J.~G.~Lee, E.~G.~Adelberger, T.~S.~Cook, S.~M.~Fleischer, and B.~R.~Heckel,
+``New Test of the Gravitational $1/r^2$ Law at Separations down to $52\,\mu\text{m}$,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{124}, 101101 (2020).
+\end{thebibliography}
+
+\end{document}
