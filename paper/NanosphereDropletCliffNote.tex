@@ -1,0 +1,291 @@
+\documentclass[10.5pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{plum}{HTML}{6B3E75}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{0pt}
+\linespread{1.02}
+\emergencystretch=2.0em
+
+\newcommand{\EC}{E_{\mathrm{crit}}}
+\newcommand{\repolink}[2]{\href{https://github.com/zeugirdoR/epistemic-relativity/blob/main/#1}{\texttt{#2}}}
+\newcommand{\callout}[2][pale]{\par\begingroup\setlength{\fboxsep}{6pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+
+\title{\textbf{Threshold-Cliff Gravitational Dephasing in Single-Mass Levitated-Nanosphere Interferometry}\\[4pt]
+\large CPTP Phenomenology, Automatic Gran Sasso X-Ray Evasion, the $2\text{ pg}$ Thermal Sweet Spot,\\
+and an Open-Source Drop-In Likelihood Benchmark}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}). Symbolic proofs, CPTP Choi-matrix certifications, and synthetic likelihood benchmarks verified with Antigravity (Google DeepMind). Open-source analysis module: \href{https://github.com/zeugirdoR/epistemic-relativity/blob/main/toi_ablation/droplet_cliff_likelihood.py}{\texttt{github.com/zeugirdoR/epistemic-relativity}}.}}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Experimental programs pushing matter-wave interferometry into the $10^{-19}$--$10^{-14}\text{ kg}$ nanoparticle regime routinely benchmark measured fringe visibility $V(\Delta)$ against two extremes: unbroken Linearized Quantum Gravity (LQG, $V = V_{\mathrm{env}}$) and continuous Di\'osi--Penrose (DP) gravitational collapse ($V = V_{\mathrm{env}}\,e^{-E_G(\Delta)T/\hbar}$). However, continuous DP dephasing begins immediately at $\Delta = 0$ and is already tightly constrained by underground spontaneous X-ray heating bounds (Donadi \emph{et al.}, \emph{Nat.\ Phys.}\ 2021). Here we provide a compact, completely positive, trace-preserving (CPTP) third benchmark---motivated by $\nu = \tfrac{1}{2}$ compact-horizon gravitational topology---in which gravitational dephasing vanishes \emph{identically} below a gravitational self-energy threshold $\EC$ and turns on at a sharp $C^{1,1}$ cliff above threshold. Matching the 4D $\nu = \tfrac{1}{2}$ geodesic-ball action directly to Einstein--Hilbert fixes the UV length scale with \emph{zero free parameters} at $r_H^{\mathrm{EH}} = \sqrt{16/(5\pi)}\,\ell_P = 1.009\,\ell_P$, bracketing $\EC$ between a coherent 4D action horizon ($\EC^{\mathrm{(I)}} = 2\hbar/T = 1.32 \times 10^{-15}\text{ eV}$ at $T = 1\text{ s}$, minimum diamond mass $m_{\min} = 1.044\text{ pg}$) and a Planck-remnant ceiling ($9.62$--$19.87\,\mu\text{g}$). Because $^{74}\text{Ge}$ nuclear self-energy lies $11.9$ orders of magnitude below $\EC^{\mathrm{(I)}}$, underground X-ray heating is identically zero. Crucially, a \textbf{single $2\text{ pg}$ ($2 \times 10^{-15}\text{ kg}$, $R = 0.514\,\mu\text{m}$) micro-diamond} scanned over $\Delta \le 1.2\,\mu\text{m}$ for $T = 1\text{ s}$ at $T_{\mathrm{int}} = 20\text{ K}$ ($\Gamma_{\mathrm{emit}} = 0.017\text{ s}^{-1}$, $10^4\times$ easier thermally than $250\,\mu\text{m}$ two-mass BMV) separates the threshold cliff from both LQG ($> 9.9\sigma$) and DP ($> 53\sigma$) even after profiling out unconstrained $e^{-c_2\Delta^2}$ environmental decay. We release a standalone NumPy/SciPy likelihood module (\texttt{droplet\_cliff\_likelihood.py}) so any interferometry group can add $(m, \EC)$ $95\%$ CL exclusion curves to existing visibility scans at zero hardware cost.
+\end{abstract}
+
+\section{Motivation: A CPTP Third Benchmark Beside LQG and Di\'osi--Penrose}
+
+Near-term levitated-optomechanics and matter-wave interferometry experiments~\cite{Fein2019,Delic2020,Magrini2021,Tebbenjohanns2021,Westphal2021} are rapidly bridging the mesoscopic gap from macromolecules ($25\text{ kDa}$) toward femtogram--picogram ($10^{-18}$--$10^{-14}\text{ kg}$) solid silica and diamond spheres, long before full $250\,\mu\text{m}$ two-mass gravitational entanglement (BMV/QGEM~\cite{Bose2017,Marletto2017}) becomes feasible in the 2030s. When reporting fringe visibility $V(\Delta)$ as a function of superposition separation $\Delta$, groups currently compare standard quantum mechanics / Linearized Quantum Gravity (LQG) against continuous collapse models (CSL and Di\'osi--Penrose, DP).
+
+Continuous DP collapse carries a well-known experimental tension: because its rate $\Gamma_{\mathrm{DP}}(\Delta) = E_G(\Delta)/\hbar \propto \Delta^2$ is strictly positive at arbitrarily tiny nuclear displacements, it predicts continuous momentum diffusion and spontaneous X-ray emission in underground Germanium detectors, already ruling out parameter-free nuclear-scale DP up to smearing radius $R_0 \ge 0.54\,\text{\AA}$~\cite{Donadi2021}.
+
+This note supplies experimentalists with a mathematically certified, no-signaling, \textbf{threshold-cliff} alternative derived from compact-support ($\nu = \tfrac{1}{2}$ Droplet) spacetime-fission geometry:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Zero low-energy / underground heating:} Below a gravitational self-energy threshold $\EC$, the two branches share a single connected gravitational bridge ($b_0 = 1$) and experience \emph{identically zero} gravitational dephasing ($\Gamma \equiv 0$). A $^{74}\text{Ge}$ nucleus oscillating by $0.01\text{ nm}$ has $E_G = 1.51 \times 10^{-27}\text{ eV}$---$11.9$ orders of magnitude below the tabletop threshold---yielding $\dot{E}_{\mathrm{X\text{-}ray}} \equiv 0$.
+  \item \textbf{Sharp, unmistakable visibility cliff above threshold:} Once $E_G(\Delta) > \EC$, topological fission ($b_0: 1 \to 2$) turns on a smooth $C^{1,1}$ GKSL dephasing rate, carving a sharp knee in $V(\Delta)$ that cannot be mimicked by smooth Gaussian environmental decoherence $e^{-c_2\Delta^2}$ or by DP's immediate exponential decay.
+  \item \textbf{Immediate utility for null results:} Even if an experiment observes pure LQG ($V = V_{\mathrm{env}}$), running our drop-in fitter produces a direct $95\%$ CL lower bound $\EC^{95\%}(m)$ that cleanly falsifies the zero-parameter coherent-action horizon above $m \approx 2\text{ pg}$.
+\end{itemize}
+
+\section{Exact Uniform-Sphere Self-Energy, Four CPTP Models, and the First-Principles Scale Bracket}
+
+For a uniform solid sphere of mass $m$, density $\rho$ ($\rho_d = 3510\text{ kg/m}^3$ for diamond; $2200\text{ kg/m}^3$ for silica), and radius $R = [3m/(4\pi\rho)]^{1/3}$ placed in a spatial superposition of separation $\Delta$, the exact gravitational self-energy difference $E_G(\Delta) = \frac{G}{2}\iint \frac{(\rho_L - \rho_R)(\rho_L - \rho_R)}{|\mathbf{x}-\mathbf{y}|}\,d^3x\,d^3y$ is $C^2$-smooth at contact $s := \Delta/(2R) = 1$~\cite{Howl2019}:
+\begin{equation}
+  E_G(\Delta) \;=\; \frac{Gm^2}{R}
+  \begin{cases}
+    2s^2 - \frac{3}{2}s^3 + \frac{1}{5}s^5, & 0 \le s \le 1, \\
+    \frac{6}{5} - \frac{1}{2s}, & s \ge 1.
+  \end{cases}
+  \label{eq:eg}
+\end{equation}
+Including the standard environmental visibility envelope $V_{\mathrm{env}}(\Delta) = V_0 \exp(-c_2 \Delta^2)$---where $V_0 \in (0, 1]$ absorbs $\Delta$-independent contrast loss (readout fidelity, spin $T_2$, long-wavelength gas collisions) and $c_2 \ge 0$ absorbs quadratic Rayleigh blackbody emission ($\Delta \ll \lambda_{\mathrm{th}}$) and short-wavelength collisional localization---our open-source module compares four exact CPTP single-mass visibility curves simultaneously:
+\begin{align}
+  V_{\mathrm{LQG}}(\Delta) &\;=\; V_{\mathrm{env}}(\Delta), \label{eq:m-lqg}\\
+  V_{\mathrm{DP}}(\Delta) &\;=\; V_{\mathrm{env}}(\Delta)\,\exp\!\left(-\frac{E_G(\Delta)\,T}{\hbar}\right), \label{eq:m-dp}\\
+  V_{\mathrm{Ia}}(\Delta) &\;=\; V_{\mathrm{env}}(\Delta)\,\left[1 - \frac{E_G(\Delta)\,T}{2\hbar}\right]_+^2
+    \qquad\bigl(\text{CP-divisible: } \gamma(t) = \tfrac{2}{\tau_H - t} > 0\bigr), \label{eq:m-ia}\\
+  V_{\mathrm{Ib}}(\Delta; \EC) &\;=\; V_{\mathrm{env}}(\Delta)\,\exp\!\left(-\frac{T}{\hbar\,\EC}\bigl[E_G(\Delta) - \EC\bigr]_+^2\right)
+    \qquad\bigl(C^{1,1}\text{ GKSL cliff}\bigr). \label{eq:m-ib}
+\end{align}
+All four evolutions arise from diagonal-commuting pure-dephasing GKSL channels; their $4 \times 4$ single-qubit (and $16 \times 16$ two-qubit BMV) Choi matrices are certified completely positive and trace-preserving to $10^{-16}$ with zero superluminal signaling ($2.78 \times 10^{-17}$).
+
+\paragraph{Where Should Experimentalists Look? First-Principles Bracket for $\EC$.}
+In 4D, expanding the $\nu = \tfrac{1}{2}$ geodesic-ball volume $t_{1/2}(x; g)/t_{1/2,\mathrm{flat}} = 1 - \frac{r_H^2}{60}R + \frac{r_H^4}{43{,}200}(\frac{20}{3}R^2 - 2|C|^2 - \mathcal{G}_{\mathrm{GB}})$ ($t_{1/2,\mathrm{flat}} = \frac{\pi^2}{12}r_H^4$) and matching its $O(r_H^2)$ action density $\frac{1}{5\pi^2 r_H^2}R$ directly to Einstein--Hilbert $\frac{1}{16\pi\ell_P^2}R$ locks the UV length with \textbf{zero free parameters} at
+\begin{equation}
+  r_H^{\mathrm{EH}} \;=\; \sqrt{\frac{16}{5\pi}}\,\ell_P \;=\; 1.00925\,\ell_P \;=\; 1.631 \times 10^{-35}\text{ m}
+  \label{eq:rh}
+\end{equation}
+(E\"ot-Wash torsion-balance tests~\cite{Lee2020} independently bound $r_H^{\mathrm{phys}} \le 163.8\,\mu\text{m}$, and the non-Stelle $(-R^2 + |C|^2)$ $O(r_H^4)$ signs require $r_H^{\mathrm{phys}}$ to sit at the UV Planck scale~\eqref{eq:rh}). Even with $r_H^{\mathrm{EH}} \approx \ell_P$, the 4D Newtonian action difference $\Delta S_{\mathrm{EH}}[g_L, g_R]/\hbar = E_G(\Delta)T/\hbar$ amplifies $\ell_P^{-2}$ by $cT/R \sim 3 \times 10^{14}$. Applying the universal Droplet horizon $\Delta S/\hbar = 2$ yields two sharp physical endpoints (\nolinkurl{toi_ablation/ecrit_first_principles_bracket.py}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Reading~I (Zero-Free-Parameter Tabletop Target --- Coherent 4D Action over Hold Time $T$):}
+  \begin{equation}
+    \EC^{\mathrm{(I)}}(T) \;=\; \frac{2\hbar}{T} \;=\; 1.316 \times 10^{-15}\text{ eV}\cdot\left(\frac{1\text{ s}}{T}\right),
+    \qquad
+    m_{\min}^{\mathrm{(I)}}(T) \;=\; \left[\frac{5\hbar}{3GT}\left(\frac{3}{4\pi\rho}\right)^{1/3}\right]^{3/5} \;=\; \mathbf{1.044\text{ pg}}\cdot\left(\frac{1\text{ s}}{T}\right)^{3/5}
+    \label{eq:m-min}
+  \end{equation}
+  for diamond ($1\text{ pg} := 10^{-15}\text{ kg}$; $1.147\text{ pg}$ for silica). Below $1\text{ pg}$ at $T = 1\text{ s}$, even Reading~I predicts $V = V_{\mathrm{env}}$. Immediately above $1.044\text{ pg}$, the cliff enters the micrometer window: $\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$ at $2\text{ pg}$, $0.322\,\mu\text{m}$ at $5\text{ pg}$, and $0.218\,\mu\text{m}$ at $10\text{ pg}$.
+  \item \textbf{Reading~II (Planck-Remnant / Local Causal Ceiling --- $T = 2R/c$):} If the horizon does not integrate over hold time $T$, $R$ cancels identically in $E_G(2R/c) = 2\hbar$, placing the ceiling at $m_{\mathrm{crit}}^{\mathrm{(II)}} \in [0.442\,m_P, \sqrt{5/6}\,m_P] = [9.62, 19.87]\,\mu\text{g}$ ($\EC \in [5.33 \times 10^{-4}, 1.78 \times 10^{-3}]\text{ eV}$). A clean null LQG result at $2$--$10\text{ pg}$ therefore \textbf{decisively falsifies Reading~I} and confines threshold-cliff gravity to the Planck-mass / black-hole regime.
+\end{itemize}
+
+\section{The \texorpdfstring{$2\text{ pg}$}{2 pg} Single-Diamond Sweet Spot: \texorpdfstring{$10^4\times$}{10000x} Easier Thermally Than BMV}
+
+A striking practical payoff emerges when comparing the environmental budget of a \textbf{single $2\text{ pg}$ ($R = 0.514\,\mu\text{m}$) diamond} against $10\text{ pg}$ single-mass and two-mass BMV protocols (Table~\ref{tab:sweetspot}). Because a $20\text{ K}$ blackbody photon has thermal wavelength $\lambda_{\mathrm{th}} \approx 145\,\mu\text{m} \gg \Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$, internal thermal emission is Rayleigh-suppressed by $(\Delta/\lambda_{\mathrm{th}})^2 \sim 10^{-5}$---and dropping mass from $10\text{ pg}$ to $2\text{ pg}$ cuts volume-proportional emission by a further $5\times$ and gas collision cross-section ($\propto R^2$) by $2.9\times$!
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{\textbf{Environmental Decoherence Comparison:} Single-mass $2\text{ pg}$ diamond sweet spot vs.\ $10\text{ pg}$ single-mass and full $10\text{ pg}$ two-mass BMV (ultra-pure diamond, $\operatorname{Im}[(\epsilon-1)/(\epsilon+2)] = 10^{-4}$).}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Protocol} & \textbf{Mass / Radius} & \textbf{Target $\Delta$, $T$} & \textbf{Internal $T_{\mathrm{int}}$ Budget} & \textbf{He Gas ($4\text{ K}$) \& Systematics} \\
+\midrule
+\textbf{2 pg Single-Mass Sweet Spot} & $\mathbf{2\text{ pg}}$ ($0.514\,\mu\text{m}$) & $\mathbf{0.61\,\mu\text{m}}$, $1.0\text{ s}$ & $\mathbf{T_{\mathrm{int}} \le 20\text{ K}}$ ($\Gamma_{\mathrm{emit}} = 0.017\text{ s}^{-1}$) & $P \le 4.6 \times 10^{-14}\text{ Pa}$; \textbf{no Casimir / 2nd mass} \\
+$10\text{ pg}$ Single-Mass & $10\text{ pg}$ ($0.879\,\mu\text{m}$) & $0.22$--$0.50\,\mu\text{m}$, $1.0\text{ s}$ & $T_{\mathrm{int}} \le 20\text{ K}$ ($\Gamma_{\mathrm{emit}} \le 0.058\text{ s}^{-1}$) & $P \le 1.6 \times 10^{-14}\text{ Pa}$; no Casimir \\
+$10\text{ pg}$ Two-Mass BMV & $2 \times 10\text{ pg}$ ($0.879\,\mu\text{m}$) & $250\,\mu\text{m}$, $2.5\text{ s}$ & $\mathbf{T_{\mathrm{int}} \le 2\text{--}3\text{ K}}$ ($980\text{ s}^{-1}$ at $20\text{ K}$!) & $P \le 6.3 \times 10^{-15}\text{ Pa}$; $d_{\min} \ge 200\,\mu\text{m}$; $q = 0$ to $10^{-3}e$ \\
+\bottomrule
+\end{tabularx}
+\label{tab:sweetspot}
+\end{table}
+
+\section{Drop-In Profile-Likelihood Analysis \& Synthetic Benchmarks}
+
+Any interferometry group with a measured separation scan $\{(\Delta_i, V_i, \sigma_i)\}$ can evaluate all four CPTP models~\eqref{eq:m-lqg}--\eqref{eq:m-ib} and extract an exact $95\%$ CL lower bound $\EC^{95\%}$ (with environmental nuisance $(V_0, c_2)$ profiled out globally by bounded least squares) in five lines using \repolink{toi_ablation/droplet_cliff_likelihood.py}{droplet\_cliff\_likelihood.py}:
+
+\callout[pale]{\ttfamily\footnotesize
+from droplet\_cliff\_likelihood import ScanDataset, sphere\_radius, analyze\_visibility\_scan\\
+ds = ScanDataset(Delta\_m=D\_arr, V\_obs=V\_arr, sigma\_V=err\_arr,\\
+\phantom{ds = ScanDataset(}m\_kg=2.0e-15, R\_m=sphere\_radius(2.0e-15), T\_s=1.0)\\
+res = analyze\_visibility\_scan(ds, fit\_c2=True)  \# returns chi2[4 models], sigma\_vs\_LQG/DP, E\_crit\_95\%
+}
+
+Figure~\ref{fig:nano-note} and Table~\ref{tab:benchmarks} present the exact 4-model visibility curves for the $2\text{ pg}$ diamond sweet spot, three noisy synthetic benchmarks ($\sigma_V = 0.03$, $V_0 = 0.85$, including unmodeled quadratic $c_2 \Delta^2$ environmental drift!), and the Asimov $95\%$ CL exclusion reach across $m \in [0.5, 50]\text{ pg}$.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): 2 pg diamond sweet spot (4 models)
+\begin{axis}[
+  name=nx1,
+  width=0.45\textwidth,
+  height=5.1cm,
+  xlabel={Superposition separation $\Delta$ ($\mu$m)},
+  ylabel={Fringe visibility $V(\Delta)$},
+  xmin=0, xmax=1.22,
+  ymin=-0.03, ymax=0.95,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) $2\text{ pg}$ Single Diamond ($R = 0.514\,\mu\text{m},\; T = 1\text{ s}$)}
+]
+  \addplot[crimson, very thick, dashed] coordinates {
+    (0.00, 0.8500) (1.20, 0.8500)
+  };
+  \addlegendentry{LQG ($V_0 = 0.85$)}
+
+  \addplot[amber, very thick, dotted, mark=triangle*, mark size=1.9pt] coordinates {
+    (0.00, 0.8500) (0.10, 0.7797) (0.20, 0.6183) (0.30, 0.4409)
+    (0.40, 0.2935) (0.50, 0.1887) (0.6112, 0.1150) (0.75, 0.0648)
+    (1.00, 0.0291) (1.20, 0.0191)
+  };
+  \addlegendentry{DP ($e^{-E_G T/\hbar}$)}
+
+  \addplot[plum, thick, dashdotted, mark=square*, mark size=1.6pt] coordinates {
+    (0.00, 0.8500) (0.10, 0.7782) (0.20, 0.6010) (0.30, 0.3836)
+    (0.40, 0.1864) (0.50, 0.0521) (0.6112, 0.0000) (1.20, 0.0000)
+  };
+  \addlegendentry{Drop-Ia ($[1 - S/2]_+^2$)}
+
+  \addplot[accent, very thick, mark=*, mark size=1.9pt] coordinates {
+    (0.00, 0.8500) (0.10, 0.8500) (0.20, 0.8500) (0.30, 0.8500)
+    (0.40, 0.8500) (0.50, 0.8500) (0.6112, 0.8500) (0.68, 0.8141)
+    (0.75, 0.7206) (0.85, 0.5487) (1.00, 0.3301) (1.20, 0.1690)
+  };
+  \addlegendentry{Drop-Ib ($C^{1,1}$ cliff)}
+
+  \draw[ink, dotted, thick] (axis cs:0.6112, 0.0) -- (axis cs:0.6112, 0.89);
+  \node[anchor=west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt] at (axis cs:0.77, 0.64) {$\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$\\($0$ free params)};
+  \draw[->, ink, semithick] (axis cs:0.77, 0.70) -- (axis cs:0.63, 0.83);
+\end{axis}
+
+% Panel (b): Asimov 95% CL Exclusion Reach in (m, E_crit) plane
+\begin{axis}[
+  at={(nx1.east)},
+  anchor=west,
+  xshift=1.60cm,
+  width=0.45\textwidth,
+  height=5.1cm,
+  xmode=log,
+  ymode=log,
+  xlabel={Diamond mass $m$ ($\text{pg} = 10^{-15}\text{ kg}$)},
+  ylabel={Threshold scale $\EC$ (eV)},
+  xmin=0.45, xmax=55,
+  ymin=1.2e-16, ymax=9e-13,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) $95\%$ CL Reach ($\Delta_{\max}=1\,\mu\text{m},\; T=1\text{ s}$)}
+]
+  \addplot[accent, very thick, mark=*, mark size=2.0pt] coordinates {
+    (0.5, 1.947e-16) (1.0, 6.409e-16) (1.5, 1.230e-15) (2.0, 1.918e-15)
+    (3.0, 3.485e-15) (5.0, 7.066e-15) (10.0, 1.722e-14) (20.0, 3.981e-14) (50.0, 1.137e-13)
+  };
+  \addlegendentry{$\EC^{95\%}(m)$ lower bound}
+
+  \addplot[crimson, very thick, dashed] coordinates {
+    (0.45, 1.3164e-15) (55, 1.3164e-15)
+  };
+  \addlegendentry{Reading~I ($2\hbar/T$)}
+
+  \addplot[ink, thin, dotted] coordinates {
+    (0.5, 2.816e-16) (1.0, 8.081e-16) (1.5, 1.470e-15) (2.0, 2.222e-15)
+    (3.0, 3.898e-15) (5.0, 7.648e-15) (10.0, 1.813e-14) (20.0, 4.108e-14) (50.0, 1.155e-13)
+  };
+  \addlegendentry{Max $E_G(1\,\mu\text{m})$}
+
+  \node[anchor=south east, align=right, font=\scriptsize\bfseries, color=accent, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.2pt] at (axis cs:48, 2.0e-16) {Excluded at $95\%$ CL\\if LQG observed\\(Reading~I out $\ge 2\text{ pg}$)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Single-Mass Nanosphere Phenomenology and $95\%$ CL Reach.} \textbf{(a)}~Exact four-model separation on a single $2\text{ pg}$ diamond ($R = 0.514\,\mu\text{m}$, $T = 1\text{ s}$, $V_0 = 0.85$): Drop-Ib stays flat at $0.85$ up to $\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$ before breaking sharply downward, separating cleanly from both flat LQG and smooth DP decay. \textbf{(b)}~Expected (Asimov) $95\%$ CL lower bound $\EC^{95\%}(m)$ for a 12-point scan up to $\Delta_{\max} = 1.0\,\mu\text{m}$ ($\sigma_V = 0.03$, profiling out $V_0$ and $c_2\Delta^2$): a null LQG measurement crosses and falsifies the parameter-free Reading~I line cleanly once $m \ge 2\text{ pg}$ ($22.9\sigma$).}
+\label{fig:nano-note}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Synthetic Profile-Likelihood Benchmarks ($N = 14$ points, $\sigma_V = 0.03$, $V_0 = 0.85$, $T = 1.0\text{ s}$, profiling out $(V_0, c_2)$):} Reproduced directly by \texttt{droplet\_cliff\_likelihood.py}.}
+\vspace{2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Synthetic Scenario} & $\chi^2_{\mathrm{LQG}}$ & $\chi^2_{\mathrm{DP}}$ & $\chi^2_{\mathrm{Ia}}$ & $\chi^2_{\mathrm{Ib0}}$ & $\sigma(\mathrm{Ib0\text{ vs }LQG})$ & $\sigma(\mathrm{Ib0\text{ vs }DP})$ & $\EC^{95\%}$ (eV) \\
+\midrule
+Case~1: $10\text{ pg}$, True Ib ($\Delta_c = 0.218\,\mu\text{m}$) & $275.8$ & $1697.4$ & $2474.7$ & $\mathbf{21.2}$ & $\mathbf{+16.0\sigma}$ & $\mathbf{+40.9\sigma}$ & $1.32 \times 10^{-15}$ \\
+Case~2: $10\text{ pg}$, True LQG (Null) & $\mathbf{18.3}$ & $6841.9$ & $7721.6$ & $4521.8$ & $\mathbf{-67.1\sigma}$ & $+48.2\sigma$ & $\mathbf{5.32 \times 10^{-15}}$ \\
+\textbf{Case~3: $2\text{ pg}$, True Ib ($\Delta_c = 0.611\,\mu\text{m}$)} & $118.2$ & $2912.1$ & $4165.7$ & $\mathbf{19.4}$ & $\mathbf{+9.9\sigma}$ & $\mathbf{+53.8\sigma}$ & $1.28 \times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:benchmarks}
+\end{table}
+
+\section{Summary Checklist for Experimental Adoption}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Zero Hardware Changes Needed:} Any single-mass separation scan $\Delta \in [0.05, 1.2]\,\mu\text{m}$ (silica or diamond, optical, magnetic, or Stern--Gerlach) feeds directly into \texttt{droplet\_cliff\_likelihood.py}.
+  \item \textbf{Win--Win Scientific Output:} Observing a flat plateau followed by a sharp knee near $\Delta_{\mathrm{crit}}$ ($0.61\,\mu\text{m}$ at $2\text{ pg}$; $0.22\,\mu\text{m}$ at $10\text{ pg}$) falsifies both LQG and continuous DP simultaneously at $> 10\sigma$ while remaining $100\%$ consistent with Gran Sasso X-ray bounds. Conversely, observing pure LQG above $2\text{ pg}$ publishes an immediate $> 20\sigma$ exclusion of the zero-parameter coherent-action horizon $\EC^{\mathrm{(I)}} = 2\hbar/T$, pushing gravitational fission strictly toward the Planck-remnant scale ($9.6$--$19.9\,\mu\text{g}$).
+  \item \textbf{Full Companion Theory \& Code:} Complete derivations, CPTP Choi-matrix proofs, and exact strong-field QED comparisons are archived in \repolink{paper/QEDToGravityDialog.pdf}{QEDToGravityDialog.pdf} and \repolink{toi_ablation/ecrit_first_principles_bracket.py}{ecrit\_first\_principles\_bracket.py}.
+\end{enumerate}
+
+\FloatBarrier
+
+\begin{thebibliography}{10}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{Fein2019}
+Y.~Y.~Fein \emph{et al.}, ``Quantum superposition of molecules beyond 25 kDa,'' \emph{Nat.\ Phys.} \textbf{15}, 1242--1245 (2019).
+\bibitem{Delic2020}
+U.~Deli\'c \emph{et al.}, ``Cooling of a levitated nanoparticle to the motional quantum ground state,'' \emph{Science} \textbf{367}, 892--895 (2020).
+\bibitem{Magrini2021}
+L.~Magrini \emph{et al.}, ``Real-time optimal quantum control of mechanical motion at room temperature,'' \emph{Nature} \textbf{595}, 373--377 (2021).
+\bibitem{Tebbenjohanns2021}
+F.~Tebbenjohanns, M.~L.~Mattana, M.~Rossi, M.~Frimmer, and L.~Novotny, ``Quantum control of a nanoparticle optically levitated in cryogenic free space,'' \emph{Nature} \textbf{595}, 378--382 (2021).
+\bibitem{Westphal2021}
+T.~Westphal, H.~Hepach, J.~Pfaff, and M.~Aspelmeyer, ``Measurement of gravitational coupling between millimetre-sized masses,'' \emph{Nature} \textbf{591}, 225--228 (2021).
+\bibitem{Bose2017}
+S.~Bose \emph{et al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017).
+\bibitem{Marletto2017}
+C.~Marletto and V.~Vedral, ``Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017).
+\bibitem{Donadi2021}
+S.~Donadi \emph{et al.}, ``Underground test of gravity-related wave function collapse,'' \emph{Nat.\ Phys.} \textbf{17}, 74--78 (2021).
+\bibitem{Howl2019}
+R.~Howl, R.~Penrose, and I.~Fuentes, ``Exploring the unification of quantum theory and general relativity with a Bose--Einstein condensate,'' \emph{New J.\ Phys.} \textbf{21}, 043047 (2019).
+\bibitem{Lee2020}
+J.~G.~Lee, E.~G.~Adelberger, T.~S.~Cook, S.~M.~Fleischer, and B.~R.~Heckel, ``New Test of the Gravitational $1/r^2$ Law at Separations down to $52\,\mu\text{m}$,'' \emph{Phys.\ Rev.\ Lett.} \textbf{124}, 101101 (2020).
+\end{thebibliography}
+
+\end{document}

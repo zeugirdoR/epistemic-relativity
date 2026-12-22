@@ -1,0 +1,195 @@
+{
+  "benchmarks": [
+    {
+      "label": "Case 1: 10 pg True Reading Ib Cliff",
+      "m_kg": 1e-14,
+      "m_pg": 10.0,
+      "R_um": 0.8794302999328025,
+      "T_s": 1.0,
+      "n_points": 14,
+      "E_G_max_eV": 6.041269407745602e-15,
+      "E_crit_reading_I_eV": 1.316423913095215e-15,
+      "Delta_crit_reading_I_um": 0.21765732925395592,
+      "chi2": {
+        "LQG": 275.7735203000486,
+        "DP": 1697.3728936061912,
+        "Droplet_Ia_0param": 2474.698959067711,
+        "Droplet_Ib_0param": 21.240224835954773,
+        "Droplet_Ib_free": 16.63120720184111
+      },
+      "nuisance_LQG": {
+        "V0": 1.032403226939065,
+        "c2_um_inv2": 12.374072128133957
+      },
+      "nuisance_Ib0": {
+        "V0": 0.864346197225997,
+        "c2_um_inv2": 0.6672780665491767
+      },
+      "best_fit_E_crit_eV": 1.399598388988551e-15,
+      "E_crit_95pct_lower_bound_eV": 1.3234025843027837e-15,
+      "Delta_chi2_LQG_minus_Ib0": 254.5332954640938,
+      "Delta_chi2_DP_minus_Ib0": 1676.1326687702365,
+      "Delta_chi2_LQG_minus_freeIb": 259.14231309820747,
+      "sigma_Ib0_vs_LQG": 15.954099644420358,
+      "sigma_Ib0_vs_DP": 40.9405992722412
+    },
+    {
+      "label": "Case 2: 10 pg True Pure LQG (Null)",
+      "m_kg": 1e-14,
+      "m_pg": 10.0,
+      "R_um": 0.8794302999328025,
+      "T_s": 1.0,
+      "n_points": 14,
+      "E_G_max_eV": 6.041269407745602e-15,
+      "E_crit_reading_I_eV": 1.316423913095215e-15,
+      "Delta_crit_reading_I_um": 0.21765732925395592,
+      "chi2": {
+        "LQG": 18.25001167717586,
+        "DP": 6841.859350884524,
+        "Droplet_Ia_0param": 7721.616978285047,
+        "Droplet_Ib_0param": 4521.836132402247,
+        "Droplet_Ib_free": 16.985747407409367
+      },
+      "nuisance_LQG": {
+        "V0": 0.847472374186389,
+        "c2_um_inv2": 0.2696183318647197
+      },
+      "nuisance_Ib0": {
+        "V0": 0.899586569874718,
+        "c2_um_inv2": 2.2291236000336492e-05
+      },
+      "best_fit_E_crit_eV": 5.590001824886931e-15,
+      "E_crit_95pct_lower_bound_eV": 5.323016582674012e-15,
+      "Delta_chi2_LQG_minus_Ib0": -4503.586120725071,
+      "Delta_chi2_DP_minus_Ib0": 2320.023218482277,
+      "Delta_chi2_LQG_minus_freeIb": 1.2642642697664925,
+      "sigma_Ib0_vs_LQG": -67.10876336757421,
+      "sigma_Ib0_vs_DP": 48.166619338316416
+    },
+    {
+      "label": "Case 3: 2 pg Lighter Diamond (Delta_crit=0.611 um)",
+      "m_kg": 2e-15,
+      "m_pg": 2.0,
+      "R_um": 0.5142939593050753,
+      "T_s": 1.0,
+      "n_points": 14,
+      "E_G_max_eV": 2.499399908753676e-15,
+      "E_crit_reading_I_eV": 1.316423913095215e-15,
+      "Delta_crit_reading_I_um": 0.6112289360738985,
+      "chi2": {
+        "LQG": 118.19404202663665,
+        "DP": 2912.048645497098,
+        "Droplet_Ia_0param": 4165.656774996399,
+        "Droplet_Ib_0param": 19.3699976180909,
+        "Droplet_Ib_free": 18.455526848096866
+      },
+      "nuisance_LQG": {
+        "V0": 0.9696797362258895,
+        "c2_um_inv2": 0.9186916932900173
+      },
+      "nuisance_Ib0": {
+        "V0": 0.8618374063157224,
+        "c2_um_inv2": 0.0968376974934283
+      },
+      "best_fit_E_crit_eV": 1.3586696690971048e-15,
+      "E_crit_95pct_lower_bound_eV": 1.278488009602435e-15,
+      "Delta_chi2_LQG_minus_Ib0": 98.82404440854575,
+      "Delta_chi2_DP_minus_Ib0": 2892.678647879007,
+      "Delta_chi2_LQG_minus_freeIb": 99.73851517853979,
+      "sigma_Ib0_vs_LQG": 9.941028337578851,
+      "sigma_Ib0_vs_DP": 53.78362806541603
+    }
+  ],
+  "asimov_95pct_exclusion_Dmax1um_T1s": [
+    {
+      "m_kg": 5e-16,
+      "m_pg": 0.5,
+      "R_um": 0.32398489258112073,
+      "E_G_at_Dmax_eV": 2.8159320769082503e-16,
+      "E_crit_95_lower_eV": 1.947464334532515e-16,
+      "chi2_excl_Reading_Ib0": 3.071637086378798e-08,
+      "chi2_excl_Reading_Ia": 257.117623895727,
+      "chi2_excl_DP": 197.5585350739214
+    },
+    {
+      "m_kg": 1e-15,
+      "m_pg": 1.0,
+      "R_um": 0.4081953860108834,
+      "E_G_at_Dmax_eV": 8.080630839595957e-16,
+      "E_crit_95_lower_eV": 6.409097595203945e-16,
+      "chi2_excl_Reading_Ib0": 3.071637086378798e-08,
+      "chi2_excl_Reading_Ia": 2739.1281433273857,
+      "chi2_excl_DP": 1726.541153340999
+    },
+    {
+      "m_kg": 1.5e-15,
+      "m_pg": 1.5,
+      "R_um": 0.46726707211121327,
+      "E_G_at_Dmax_eV": 1.4698004593579377e-15,
+      "E_crit_95_lower_eV": 1.230414471840117e-15,
+      "chi2_excl_Reading_Ib0": 0.5325470090810965,
+      "chi2_excl_Reading_Ia": 5312.6887319325315,
+      "chi2_excl_DP": 3564.22174914365
+    },
+    {
+      "m_kg": 2e-15,
+      "m_pg": 2.0,
+      "R_um": 0.5142939593050753,
+      "E_G_at_Dmax_eV": 2.2216847988816948e-15,
+      "E_crit_95_lower_eV": 1.9176562206260968e-15,
+      "chi2_excl_Reading_Ib0": 524.7273581931029,
+      "chi2_excl_Reading_Ia": 6274.596275508585,
+      "chi2_excl_DP": 4861.766669970537
+    },
+    {
+      "m_kg": 3e-15,
+      "m_pg": 3.0,
+      "R_um": 0.5887196200756633,
+      "E_G_at_Dmax_eV": 3.897988183148593e-15,
+      "E_crit_95_lower_eV": 3.4852293618049616e-15,
+      "chi2_excl_Reading_Ib0": 3623.269547202131,
+      "chi2_excl_Reading_Ia": 7146.933323522211,
+      "chi2_excl_DP": 6225.209942374776
+    },
+    {
+      "m_kg": 5e-15,
+      "m_pg": 5.0,
+      "R_um": 0.69800429162302,
+      "E_G_at_Dmax_eV": 7.648492051607125e-15,
+      "E_crit_95_lower_eV": 7.065562971119602e-15,
+      "chi2_excl_Reading_Ib0": 5647.14979560359,
+      "chi2_excl_Reading_Ia": 7874.878252843337,
+      "chi2_excl_DP": 7280.841936239284
+    },
+    {
+      "m_kg": 1e-14,
+      "m_pg": 10.0,
+      "R_um": 0.8794302999328025,
+      "E_G_at_Dmax_eV": 1.8128327980455676e-14,
+      "E_crit_95_lower_eV": 1.7218649780486047e-14,
+      "chi2_excl_Reading_Ib0": 7139.451201074646,
+      "chi2_excl_Reading_Ia": 8525.316462908544,
+      "chi2_excl_DP": 8157.514481479126
+    },
+    {
+      "m_kg": 2e-14,
+      "m_pg": 20.0,
+      "R_um": 1.1080127468006997,
+      "E_G_at_Dmax_eV": 4.10817331973277e-14,
+      "E_crit_95_lower_eV": 3.9805786035061615e-14,
+      "chi2_excl_Reading_Ib0": 8019.915224237503,
+      "chi2_excl_Reading_Ia": 8944.515162936077,
+      "chi2_excl_DP": 8718.318909924597
+    },
+    {
+      "m_kg": 5e-14,
+      "m_pg": 50.0,
+      "R_um": 1.5038046596637658,
+      "E_G_at_Dmax_eV": 1.1549943917318732e-13,
+      "E_crit_95_lower_eV": 1.1366290088036496e-13,
+      "chi2_excl_Reading_Ib0": 8829.960523538839,
+      "chi2_excl_Reading_Ia": 9494.835298182144,
+      "chi2_excl_DP": 9233.479177602456
+    }
+  ]
+}
