@@ -1,0 +1,197 @@
+{
+  "pillar3_qed_audit": {
+    "critical_error_caught_in_QEDToGravityDialog": "QEDToGravityDialog.tex line 297 claimed aligned crystals have I_FS ~ 0. FALSE: an atomic crystal electrostatic field has B_lab = 0 and E_cryst > 0, so I_FS = (e/mc^2)^2 E_cryst^2 > 0 STRICTLY! Belkacem et al. (PRL 58, 1196, 1987), Moore et al. (1996), and CERN NA63 (2018/2020) ALREADY measured strong-field pair production and Compton emission in I_FS > 0 crystals across chi ~ 0.5-2.0. Moreover, in LUXE 14 GeV standing-wave collisions, the pair CM frame is boosted by gamma_pm = 1.37e4, reducing (E^2 - c^2 B^2)/E'^2 to 5.3e-9 (identical crossed-field dominance to crystals). Only rest-frame Schwinger pair production (R_CM ~ 1) survives.",
+    "comparison_table": [
+      {
+        "experiment": "Belkacem et al. PRL 58, 1196 (1987) \u2014 Ge <110> crystal",
+        "E_over_Es": 1.7380981228484298e-06,
+        "I_FS_over_Es2": 3.0209850846492347e-12,
+        "strictly_I_FS_positive": true,
+        "chi_parameter": 0.5102059768013644,
+        "gamma_pair_CM": 146771.3387680405,
+        "R_CM_electric_purity": 4.642132033727685e-11,
+        "status": "ALREADY MEASURED (matches constant-field QED across chi~0.5-1.5)"
+      },
+      {
+        "experiment": "CERN NA63 (Wistisen 2018 / Nielsen 2020) \u2014 Si <111> crystal",
+        "E_over_Es": 3.929613147309493e-06,
+        "I_FS_over_Es2": 1.5441859487507622e-11,
+        "strictly_I_FS_positive": true,
+        "chi_parameter": 1.3842109979306578,
+        "gamma_pair_CM": 176125.6065216486,
+        "R_CM_electric_purity": 3.2237028011997815e-11,
+        "status": "ALREADY MEASURED (matches QED at chi~1.4, u>0.75)"
+      },
+      {
+        "experiment": "LUXE Standing-Wave 40 TW (QEDToGravityDialog.pdf)",
+        "E_over_Es": 4.93447e-05,
+        "I_FS_over_Es2": 2.43489941809e-09,
+        "strictly_I_FS_positive": true,
+        "chi_parameter": 1.351912366953368,
+        "gamma_pair_CM": 13698.658285017113,
+        "R_CM_electric_purity": 5.328978099942497e-09,
+        "status": "PROPOSED \u2014 same boosted-CM regime as Belkacem 1987!"
+      },
+      {
+        "experiment": "Rest-Frame Dynamically-Assisted Schwinger (PW + XFEL)",
+        "E_over_Es": 0.1,
+        "I_FS_over_Es2": 0.01,
+        "strictly_I_FS_positive": true,
+        "chi_parameter": 0.20000041096124985,
+        "gamma_pair_CM": 1.0000020548062492,
+        "R_CM_electric_purity": 0.9999958904001685,
+        "status": "UNCONSTRAINED \u2014 only true R_CM ~ 1 pure-electric regime!"
+      }
+    ]
+  },
+  "pillar4_causality_and_trajectories": {
+    "causal_rate_formula": "gamma_causal(t) = (E_G(Delta(t)) / hbar) * [S(t) - 2]_+",
+    "sympy_exact_equivalence_verified": true,
+    "gran_sasso_audit": {
+      "reading_Ia_retire_reason": "gamma_Ia(0) = E_G/hbar == Gamma_DP -> violates Donadi 2021 X-ray bound",
+      "causal_reading_Ib_S_Ge_10ps": 2.2925636935509797e-23,
+      "causal_reading_Ib_S_Ge_1yr": 7.23478080156044e-05,
+      "causal_reading_Ib_xray_heating": 0.0
+    },
+    "ramped_trajectory_table_2pg_1s": [
+      {
+        "trajectory_profile": "Square wave (idealized static)",
+        "Delta_max_crit_um": 0.6112289374326838,
+        "shift_ratio_vs_square": 1.0000000612416786,
+        "S_total_at_1um": 3.3753333964558627,
+        "V_grav_at_1um": 0.38838002388275056
+      },
+      {
+        "trajectory_profile": "Double-well catapult (5% ramp, 90% hold)",
+        "Delta_max_crit_um": 0.6409251427323558,
+        "shift_ratio_vs_square": 1.0485844873047656,
+        "S_total_at_1um": 3.1926010765892743,
+        "V_grav_at_1um": 0.4910797877201822
+      },
+      {
+        "trajectory_profile": "Parabolic Stern-Gerlach (4u(1-u))",
+        "Delta_max_crit_um": 0.9227560449478384,
+        "shift_ratio_vs_square": 1.5096734544911707,
+        "S_total_at_1um": 2.176957462284307,
+        "V_grav_at_1um": 0.9844649614552394
+      },
+      {
+        "trajectory_profile": "Harmonic sin^2(pi u)",
+        "Delta_max_crit_um": 1.2873400803780524,
+        "shift_ratio_vs_square": 2.106150544220099,
+        "S_total_at_1um": 1.5795842106155344,
+        "V_grav_at_1um": 1.0
+      },
+      {
+        "trajectory_profile": "Triangular ramp (1 - |2u-1|)",
+        "Delta_max_crit_um": 1.2711570679898638,
+        "shift_ratio_vs_square": 2.0796743543864893,
+        "S_total_at_1um": 1.5480101977875638,
+        "V_grav_at_1um": 1.0
+      }
+    ]
+  },
+  "pillar4_nuclear_lattice_graininess": {
+    "nuclear_lattice_crossover": [
+      {
+        "smearing_scale": "Nuclear bare radius (R_0 = 3 fm)",
+        "R0_m": 3e-15,
+        "m_crossover_kg": 4.551258433718289e-20,
+        "m_crossover_pg": 4.551258433718289e-05,
+        "EG_cont_2pg_eV": 3.887990042609458e-15,
+        "EG_lat_2pg_eV": 3.122191075724564e-18,
+        "continuum_over_lattice_ratio_at_2pg": 1245.2761372739417
+      },
+      {
+        "smearing_scale": "Diamond Debye ZPF spread (R_0 = 4 pm)",
+        "R0_m": 4e-12,
+        "m_crossover_kg": 9.348100909436766e-25,
+        "m_crossover_pg": 9.348100909436766e-10,
+        "EG_cont_2pg_eV": 3.887990042609458e-15,
+        "EG_lat_2pg_eV": 2.3416433067934234e-21,
+        "continuum_over_lattice_ratio_at_2pg": 1660368.1830319222
+      },
+      {
+        "smearing_scale": "Donadi et al. 2021 Gran Sasso lower bound (R_0 = 54 pm)",
+        "R0_m": 5.4e-11,
+        "m_crossover_kg": 1.8846154149932062e-26,
+        "m_crossover_pg": 1.884615414993206e-11,
+        "EG_cont_2pg_eV": 3.887990042609458e-15,
+        "EG_lat_2pg_eV": 1.734550597624758e-22,
+        "continuum_over_lattice_ratio_at_2pg": 22414970.47093095
+      }
+    ]
+  },
+  "pillar4_hardware_feasibility": {
+    "static_nv_sg_diamagnetic_trap": [
+      {
+        "B_grad_T_m": 10.0,
+        "omega_dia_rad_s": 0.7062408759990219,
+        "half_period_s": 4.448330251553076,
+        "Delta_eq_m": 1.8593530614341906e-07,
+        "max_swing_2Delta_eq_m": 3.7187061228683813e-07
+      },
+      {
+        "B_grad_T_m": 1000.0,
+        "omega_dia_rad_s": 70.62408759990218,
+        "half_period_s": 0.04448330251553075,
+        "Delta_eq_m": 1.8593530614341907e-09,
+        "max_swing_2Delta_eq_m": 3.7187061228683815e-09
+      },
+      {
+        "B_grad_T_m": 100000.0,
+        "omega_dia_rad_s": 7062.408759990219,
+        "half_period_s": 0.0004448330251553075,
+        "Delta_eq_m": 1.8593530614341903e-11,
+        "max_swing_2Delta_eq_m": 3.7187061228683806e-11
+      },
+      {
+        "B_grad_T_m": 1000000.0,
+        "omega_dia_rad_s": 70624.08759990218,
+        "half_period_s": 4.4483302515530754e-05,
+        "Delta_eq_m": 1.859353061434191e-12,
+        "max_swing_2Delta_eq_m": 3.718706122868382e-12
+      }
+    ],
+    "ground_state_sigma0_pm_at_50kHz": 0.2896897629542263,
+    "catapult_expansion_1s_ms_at_1kHz": 2.4804430807988602,
+    "microgravity_hold_scan_2pg": [
+      {
+        "T_hold_s": 1.0,
+        "m_min_diamond_pg": 1.0443170460405644,
+        "Delta_crit_2pg_um": 0.6112289359062758,
+        "squeezing_efolds_from_50kHz_GS": 15.255318750596546,
+        "t_exp_at_1kHz_ms": 2.4279593875999175,
+        "Gamma_bb_20K_at_Delta_crit_s_inv": 0.01752036546786841,
+        "bb_phase_loss_Gamma_T_at_20K": 0.01752036546786841
+      },
+      {
+        "T_hold_s": 2.5,
+        "m_min_diamond_pg": 0.6026544416240086,
+        "Delta_crit_2pg_um": 0.33679573039973815,
+        "squeezing_efolds_from_50kHz_GS": 14.659323776413567,
+        "t_exp_at_1kHz_ms": 2.33310384140077,
+        "Gamma_bb_20K_at_Delta_crit_s_inv": 0.005319690530053148,
+        "bb_phase_loss_Gamma_T_at_20K": 0.013299226325132871
+      },
+      {
+        "T_hold_s": 5.0,
+        "m_min_diamond_pg": 0.3976036515926504,
+        "Delta_crit_2pg_um": 0.22679952818699517,
+        "squeezing_efolds_from_50kHz_GS": 14.263913662633103,
+        "t_exp_at_1kHz_ms": 2.27017236724408,
+        "Gamma_bb_20K_at_Delta_crit_s_inv": 0.002412358029379006,
+        "bb_phase_loss_Gamma_T_at_20K": 0.01206179014689503
+      },
+      {
+        "T_hold_s": 10.0,
+        "m_min_diamond_pg": 0.2623205818143459,
+        "Delta_crit_2pg_um": 0.15567957315761352,
+        "squeezing_efolds_from_50kHz_GS": 13.887647047726066,
+        "t_exp_at_1kHz_ms": 2.2102876755611702,
+        "Gamma_bb_20K_at_Delta_crit_s_inv": 0.0011366391289023695,
+        "bb_phase_loss_Gamma_T_at_20K": 0.011366391289023696
+      }
+    ]
+  }
+}

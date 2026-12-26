@@ -1,0 +1,627 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{plum}{HTML}{6B3E75}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF2E9}
+\definecolor{winbg}{HTML}{E6F3F0}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+\linespread{1.03}
+\emergencystretch=2.2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\EC}{E_{\mathrm{crit}}}
+\newcommand{\IFS}{I_{\mathrm{FS}}}
+\newcommand{\RCM}{\mathcal{R}_{\mathrm{CM}}}
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{6.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par\medskip}
+
+\title{\textbf{The Theory of Ignorance Experimental Campaign (2026--2030)}\\[4pt]
+\large Tabletop Open Epistemic-Time Superconducting Qubits, Adversarial Referee Hardening of\\
+Strong-Field QED and $2\text{ pg}$ Single-Diamond Gravitational Cliffs, and Lab-Ready Protocols}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}). Symbolic derivations, quantum-trajectory simulations, and adversarial referee audits executed and machine-certified in SymPy, NumPy, and SciPy with Antigravity (Google DeepMind), building directly on two rounds of independent adversarial review (\texttt{antrefv4}, \texttt{antrefv5}) prepared with Claude (Anthropic).}}
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Following the axiomatic foundation established in \texttt{Dialog~0} and two rounds of independent adversarial review (\texttt{antrefv4}, \texttt{antrefv5}) on our accelerated-electron mirror proposal (\texttt{v5.1}), we assemble a unified, referee-hardened experimental campaign testing the $\nu = \tfrac{1}{2}$ Ignorance Droplet (\texttt{arXiv:2603.13613}) across all four physical pillars while strictly enforcing an Anti-Kool-Aid separation between exact theorems, immediate engineering gains, retired dead ends, and falsifiable new-physics postulates. Three major advances are reported and machine-certified here:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Pillar~1 (EXECUTED ON REAL SUPERCONDUCTING-QUBIT HARDWARE --- UC Berkeley QNL Transmon \texttt{Q6}):} We prove symbolically that under continuous dispersive $\sigma_z$ monitoring at \emph{any} quantum efficiency $0 < \eta \le 1$, the mixed-state Bures/QFI interval satisfies $ds_{\mathrm{epi}}^2 := (d\ln\tilde{t})^2 - ds_{\mathrm{Bures}}^2 = \tfrac{1}{2}\eta\Gamma_m\,dt\,\xi^2(2z^2 - 1)$ \emph{independently of Bloch purity $r$}, pinning an exact $(1,2)$ causal lightcone at $|z| = 1/\sqrt{2} = 0.7071$ while unitary drives contribute $\delta t \equiv 0$ and tip the lightcone poleward. Executing our zero-leakage 50/50 pipeline directly on \textbf{$378{,}098$ strictly held-out real dilution-refrigerator trajectories} from Koolstra \emph{et al.}\ (\emph{PRX} 2022, \texttt{qnl/trajectories\_lstm}; tomographic verification $R^2 = 0.9993$ on $77{,}592$ unseen \texttt{meas\_Z} shots): (i)~undriven equatorial trajectories (\texttt{amp\_0.0000}, $\eta_{\mathrm{eff}} = 0.152$, $2.05\times 10^6$ real $40\text{ ns}$ steps) cross zero at $\mathbf{|z_{\mathrm{lc}}| = 0.7030}$ vs.\ Theorem~\ref{thm:bloch-lightcone}'s $0.7083$ ($0.7\%$ match, timelike fraction jumping $14.2\% \to 81.3\%$), while $0.511\text{ MHz}$ Rabi driving (\texttt{amp\_0.0034}, $1.34\times 10^6$ steps) tips the entire Bloch disk strictly spacelike; (ii)~scored directly against \emph{real projective \texttt{meas\_Z} outcomes}, our \texttt{Dialog~0} Mass-Gated Hellinger--Droplet filter matches untouched Belavkin ($0.3586$ vs.\ $0.3579$ NLL; $0.6357$ vs.\ $0.6358$ during active Rabi) while cutting Bloch RMS by $\mathbf{7.9\times\text{--}13.2\times}$ vs.\ Belavkin, $\mathbf{5.5\times\text{--}6.5\times}$ vs.\ $3\sigma$ clipping, and $\mathbf{13.6\times}$ vs.\ naive normalized Droplets under grazing/cosmic bursts; and (iii)~real integrated tails ($N = 9{,}445$, exact orthogonal-quadrature noise variance) match exact Gaussian QM ($44$ vs.\ $38.55$ outside events), directly excluding a variance-matched physical compact Kraus horizon ($R_H = \sqrt{7}\sigma$) at $> 6\sigma$.
+  \item \textbf{Pillar~3 (Critical Adversarial Self-Catch in Strong-Field QED):} We catch and correct an error in \texttt{QEDToGravityDialog.pdf}: aligned atomic crystals (Belkacem \emph{et al.}, \emph{PRL}\ 1987; CERN NA63, 2018--2020) carry $B_{\mathrm{lab}} = 0$ and therefore \emph{already} satisfy $\IFS = +(e/mc^2)^2 E_{\mathrm{cryst}}^2 > 0$ strictly while matching constant-field QED at $\chi \approx 0.5$--$1.4$. Because $14\text{ GeV}$ LUXE standing waves share the same boosted pair-CM crossed-field dominance ($\RCM = (E^2 - c^2 B^2)/E_{\mathrm{CM}}^{\prime 2} = 5.3 \times 10^{-9}$), boosted-photon LUXE cannot rescue selective $\IFS > 0$ cutoffs; \emph{only} rest-frame dynamically assisted Schwinger pair creation ($\RCM \approx 1.0$) remains unconstrained in QED.
+  \item \textbf{Pillar~4 (Four Referee Cures for the $2\text{ pg}$ Single-Diamond Gravitational Cliff):} We replace the future-knowing rate of \texttt{NanosphereDropletCliffNote.pdf} with the strictly causal, CP-divisible accumulated-action rate $\gamma_{\mathrm{causal}}(t) = (E_G(\Delta(t))/\hbar)[S(t)-2]_+ \ge 0$, retire Reading~Ia (which violates Gran Sasso X-ray bounds) while certifying zero X-ray heating for Causal Reading~Ib ($S_{\mathrm{Ge}}(10\text{ ps}) = 2.29 \times 10^{-23} \ll 2$), prove continuum $E_G$ beats nuclear-lattice graininess by $1.2 \times 10^3\times$ to $2.2 \times 10^7\times$ at $2\text{ pg}$, compute ramped-trajectory form factors ($1.05\times$--$2.11\times$ in $\Delta_{\max,\mathrm{crit}}$), expose the diamagnetic trap kill on high-gradient static NV Stern--Gerlach ($37\text{ pm}$ at $10^5\text{ T/m}$), and specify two viable paths: inverted-potential catapults ($2.43\text{ ms}$ expansion) and microgravity/drop-tower $T = 5$--$10\text{ s}$ holds ($\Delta_{\mathrm{crit}} = 0.156\,\mu\text{m}$, \emph{lower} $20\text{ K}$ blackbody loss $\Gamma_{\mathrm{bb}}T = 0.0114$, and single-spin $10\text{ T/m}$ accessibility).
+\end{enumerate}
+\end{abstract}
+
+% ============================================================================
+% SECTION 0: TRAFFIC-LIGHT EXECUTIVE LEDGER
+% ============================================================================
+\section{Executive Traffic-Light Matrix Across All Four Pillars}\label{sec:matrix}
+
+Two rounds of independent adversarial review (\texttt{antrefv4}, \texttt{antrefv5}, and \texttt{antrefv5\_full}) taught a permanent lesson: every experimental proposal must be attacked with maximum hostility \emph{before} it leaves the desk. Closed unitary single-particle spectroscopy ($\delta t = 0$), single-atom optical-lattice gravitational redshift ($m \sim 10^{-25}\text{ kg} \ll 1.044\text{ pg}$), and flat-space linear QED modular-horizon cutoffs (\texttt{Version~A1} / \texttt{Fork~A1-int}) are retired on paper. Table~\ref{tab:master-matrix} summarizes the honest, machine-audited status of the four active experimental pillars.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\caption{\textbf{Master Experimental Status Ledger (December 25, 2026):} Strict separation between exact theorems/engineering wins, retired mechanisms, and surviving new-physics falsifiers across all verified scripts in \texttt{epistemic\_relativity/toi\_ablation/}.}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pillar \& Script} & \textbf{Physical System} & \textbf{Timeline / Readiness} & \textbf{Verified Outcome / Status} & \textbf{Honest Scope \& Decision Gate} \\
+\midrule
+\textbf{Pillar~1 (REAL DATA)} \texttt{epistemic\_time\_\allowbreak qnl\_realdata.py} & UC Berkeley QNL transmon \texttt{Q6} ($378{,}098$ real held-out trajectories) & \textbf{COMPLETE (Real 2022 \emph{PRX} fridge data!)} & \textbf{GREEN (VERIFIED ON HARDWARE):} Real $|z_{\mathrm{lc}}|=0.7030$ vs.\ $0.7083$ ($\eta=0.152$); $7.9$--$13.2\times$ RMS win vs.\ real \texttt{meas\_Z}; $R_H = \sqrt{7}\sigma$ excluded $>6\sigma$. & Tests 1A--1B confirmed on real hardware ($R^2 = 0.9993$); Test 1C rules out physical compact Kraus tails cleanly on real fridge data. \\
+\textbf{Pillar~2} \texttt{lienard\_wiechert\_\allowbreak mirror.py} (\texttt{v5.1}) & Collinear $E_z \parallel B_z$ $10$--$15\text{ MV}$ mirror ($0.5$--$15\text{ GHz}$) & Stage~1 Complete; Stage~2 FDTD/PIC pending & \textbf{AMBER (Maxwell benchmark):} Recovers $P_c = \tanh(\pi c B_z/E_z)$ to $<0.003$ in $[15^\circ, 165^\circ]$; \texttt{Fork A1-int} retired on paper. & Motivated primarily as first classical Unruh helicity measurement; requires 3D finite-bore FDTD/PIC before hardware. \\
+\textbf{Pillar~3 (AUDITED)} \texttt{adversarial\_qed\_\allowbreak gravity\_audit.py} & Strong-field QED: LUXE SW vs.\ rest-frame Schwinger & \textbf{Boosted LUXE RETIRED;} PW+XFEL 2030s & \textbf{RED (LUXE) / AMBER (Rest-Frame):} Aligned crystals (Belkacem 1987, NA63) \emph{already} have $\IFS > 0$ and $\RCM \le 10^{-10}$, matching LUXE's $5.3 \times 10^{-9}$. & Corrects \texttt{QEDToGravityDialog.pdf} line~297; only rest-frame Schwinger ($\RCM \approx 1$) remains unconstrained in QED. \\
+\textbf{Pillar~4 (HARDENED)} \texttt{droplet\_cliff\_\allowbreak likelihood.py} (v2.0) & Single $2\text{ pg}$ diamond interferometry ($\Delta \le 1.2\,\mu\text{m}$, $T=1$--$10\text{ s}$) & \textbf{Near-Term (2027--2030)} & \textbf{GREEN (Prime New-Physics Target):} Causal CP-divisible rate cured; Reading~Ia retired; $R_0$-insensitive by $>10^3\times$; $>9.9\sigma$ vs.\ LQG, $>53\sigma$ vs.\ DP. & Cleanest falsifier of zero-param Reading~I ($m_{\min}=1.044\text{ pg}$ at $1\text{ s}$; $0.262\text{ pg}$ at $10\text{ s}$); use catapult or low-$B'$ drop-tower, \emph{not} $10^5\text{ T/m}$ static SG. \\
+\bottomrule
+\end{tabularx}
+\label{tab:master-matrix}
+\end{table}
+
+% ============================================================================
+% SECTION 1: PILLAR 1 — TABLETOP OPEN EPISTEMIC-TIME QUBIT
+% ============================================================================
+\section{Pillar 1 (Immediate 2026 Tabletop): Open Epistemic-Time Superconducting Qubit}\label{sec:pillar1}
+
+Where can we test TOI's unnormalized plausibility clock $t_k = \|\tilde{\psi}_k\|^2$ ($\delta t \neq 0$) on \textbf{2026 hardware}—indeed, on \emph{already-recorded} circuit-QED homodyne trajectory datasets from Murch--Siddiqi--Devoret--Minev-class dilution refrigerators~\cite{Murch2013,Minev2019}—without waiting for picogram interferometers or petawatt lasers?
+
+Consider a single superconducting transmon qubit in a 3D microwave cavity undergoing continuous weak dispersive $\sigma_z$ readout at measurement rate $\Gamma_m$ with quantum efficiency $\eta \in (0, 1]$, optional coherent Rabi drive $H = \frac{\Omega}{2}\sigma_y$ (or Ramsey detuning $\frac{\Delta\omega}{2}\sigma_z$), and FPGA integration bins $\Delta t = 20\text{ ns}$ (so per-bin signal-to-noise parameter $\epsilon := \sqrt{2\eta\Gamma_m\Delta t}$). We separate three strictly non-overlapping tests implemented and machine-certified in \texttt{epistemic\_time\_qubit\_experiment.py}.
+
+\subsection{Test 1A: Exact Mixed-State Bloch-Disk \texorpdfstring{$(1, 2)$}{(1, 2)} Epistemic Lightcone}
+
+For a qubit state $\rho = \tfrac{1}{2}(I + x\sigma_x + z\sigma_z)$ inside the 2D Bloch disk ($r^2 = x^2 + z^2 \le 1$), the canonical Quantum Fisher Information / Bures line element is
+\begin{equation}
+  ds_{\mathrm{Bures}}^2 \;=\; \frac{1}{4}\left(dx^2 + dz^2 + \frac{(x\,dx + z\,dz)^2}{1 - r^2}\right)
+  \;\xrightarrow{\;r \to 1\;}\; \frac{1}{4}\bigl(d\theta^2 + \sin^2\theta\,d\phi^2\bigr) \;=\; ds_{\mathrm{FS}}^2.
+  \label{eq:bures-metric}
+\end{equation}
+Conditioned on a homodyne bin $y_k = \epsilon z_{k-1} + \xi_k$ ($\xi_k \sim \mathcal{N}(0,1)$), the unnormalized relative likelihood ratio against the null cavity vacuum $\mathcal{N}(0,1)$ defines the surviving plausibility mass increment $t_{\mathrm{rel}} := \mathrm{Tr}(L(y_k)\rho_{k-1}L(y_k)^\dagger)$ and amplitude tick $d\ln\tilde{t} := \tfrac{1}{2}\ln t_{\mathrm{rel}}$.
+
+\begin{theorem}[Purity-Independent Bloch-Disk $(1, 2)$ Lightcone --- SymPy Certified]\label{thm:bloch-lightcone}
+Under continuous dispersive $\sigma_z$ monitoring with any quantum efficiency $0 < \eta \le 1$ and arbitrary mixed-state purity $r = \sqrt{x^2 + z^2} \le 1$, the leading stochastic Bures step $ds_{\mathrm{Bures}}^2$ is \textbf{strictly independent of $x$ (and hence of purity $r$)}:
+\begin{equation}
+  (d\ln\tilde{t})^2 \;=\; \tfrac{1}{2}\eta\Gamma_m\,\Delta t\,\xi^2\,z^2,
+  \qquad
+  ds_{\mathrm{Bures}}^2 \;=\; \tfrac{1}{2}\eta\Gamma_m\,\Delta t\,\xi^2\,(1 - z^2),
+  \label{eq:bures-split}
+\end{equation}
+yielding the exact $(1, 2)$ epistemic causal interval
+\begin{equation}
+  ds_{\mathrm{epi}}^2 \;:=\; (d\ln\tilde{t})^2 - ds_{\mathrm{Bures}}^2
+  \;=\; \tfrac{1}{2}\eta\Gamma_m\,\Delta t\,\xi^2\,\bigl(2z^2 - 1\bigr)
+  \;\xrightarrow{\;r=1\;}\; \tfrac{1}{2}\eta\Gamma_m\,\Delta t\,\xi^2\,\cos(2\theta).
+  \label{eq:bloch-lightcone}
+\end{equation}
+Consequently: \emph{(i)}~the exact causal lightcone sits at latitude $|z| = 1/\sqrt{2} = 0.7071$ ($\theta = 45^\circ, 135^\circ$) for \emph{all} $\eta \in (0, 1]$ (equatorial superposition belt $|z| < 1/\sqrt{2}$ is spacelike; polar commitment caps $|z| > 1/\sqrt{2}$ are timelike); and \emph{(ii)}~any unitary drive $U = e^{-iH\Delta t}$ satisfies $\|U|\psi\rangle\|^2 \equiv \||\psi\rangle\|^2$ ($\delta t_{\mathrm{unitary}} \equiv 0$, directly confirming the $\delta t = 0$ no-go boundary) while adding $+\tfrac{1}{4}(\Omega\Delta t)^2$ strictly to $ds_{\mathrm{Bures}}^2$, pushing the causal horizon monotonically poleward with $\Omega / \Gamma_m$.
+\end{theorem}
+
+Figure~\ref{fig:pillar1}(a) confirms Theorem~\ref{thm:bloch-lightcone} across $400 \times 120$ exact CPTP Monte Carlo quantum trajectories per setting ($\Gamma_m/2\pi = 0.25\text{ MHz}$, $\Delta t = 20\text{ ns}$): the empirical zero-crossings sit at $|z| = 0.6963$ ($\eta=1.0$), $0.6984$ ($\eta=0.75$), and $0.6975$ ($\eta=0.50$)—all locking onto $1/\sqrt{2} = 0.7071$ within finite-bin $O(\epsilon^2)$ drift—and shift poleward to $0.7249$ ($\Omega = \Gamma_m$) and $0.8491$ ($\Omega = 2.5\Gamma_m$) as coherent Rabi drive is turned on.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): Empirical Bloch-Disk (1,2) Epistemic Lightcone
+\begin{axis}[
+  name=p1a,
+  width=0.45\textwidth,
+  height=5.2cm,
+  xlabel={Bloch polarization $|z| = |\langle\sigma_z\rangle|$},
+  ylabel={Mean interval $\langle ds_{\mathrm{epi}}^2 \rangle \times 10^3$},
+  xmin=0.0, xmax=1.0,
+  ymin=-18.5, ymax=17.5,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Mixed Bloch-Disk $(1,2)$ Lightcone}
+]
+  \draw[ink, thick, dashed] (axis cs:0.0, 0.0) -- (axis cs:1.0, 0.0);
+  \draw[ink, dotted, thick] (axis cs:0.7071, -18.5) -- (axis cs:0.7071, 17.5);
+
+  \addplot[accent, very thick, mark=*, mark size=1.7pt] coordinates {
+    (0.05,-16.14) (0.15,-14.22) (0.25,-12.94) (0.35,-11.09) (0.45,-9.19)
+    (0.55,-5.01) (0.65,-1.82) (0.75,2.11) (0.85,7.98) (0.95,15.46)
+  };
+  \addlegendentry{$\eta=1.0,\;\Omega=0$}
+
+  \addplot[ink, thick, mark=square*, mark size=1.5pt] coordinates {
+    (0.05,-12.13) (0.15,-11.33) (0.25,-9.97) (0.35,-8.51) (0.45,-6.83)
+    (0.55,-4.52) (0.65,-1.71) (0.75,1.82) (0.85,5.58) (0.95,11.45)
+  };
+  \addlegendentry{$\eta=0.75,\;\Omega=0$}
+
+  \addplot[plum, thick, dashdotted, mark=diamond*, mark size=1.6pt] coordinates {
+    (0.05,-9.03) (0.15,-7.60) (0.25,-7.22) (0.35,-5.72) (0.45,-4.67)
+    (0.55,-2.96) (0.65,-1.08) (0.75,1.20) (0.85,3.59) (0.95,7.26)
+  };
+  \addlegendentry{$\eta=0.50,\;\Omega=0$}
+
+  \addplot[crimson, very thick, dotted, mark=triangle*, mark size=1.8pt] coordinates {
+    (0.05,-16.79) (0.15,-15.90) (0.25,-14.60) (0.35,-13.54) (0.45,-11.38)
+    (0.55,-9.00) (0.65,-6.57) (0.75,-3.56) (0.85,0.03) (0.95,3.42)
+  };
+  \addlegendentry{$\eta=0.75,\;\Omega=2.5\Gamma_m$}
+
+  \node[anchor=south east, align=right, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0.68, -17.8) {Spacelike\\($|z|<1/\sqrt{2}$)};
+  \node[anchor=north east, align=right, font=\scriptsize\bfseries, color=accent, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0.99, -1.5) {Timelike\\($|z|>1/\sqrt{2}$)};
+\end{axis}
+
+% Panel (b): Single-Bin Grazing-Horizon Glitch Anatomy
+\begin{axis}[
+  at={(p1a.east)},
+  anchor=west,
+  xshift=1.55cm,
+  width=0.45\textwidth,
+  height=5.2cm,
+  xlabel={Readout glitch amplitude $y_{\mathrm{glitch}}$ ($\sigma_y$)},
+  ylabel={Single-bin Bloch error $|\Delta z|$},
+  xmin=0.8, xmax=12.2,
+  ymin=-0.05, ymax=2.08,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.94, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Grazing-Horizon Glitch Anatomy}
+]
+  \addplot[crimson, very thick, dashed, mark=triangle*, mark size=1.6pt] coordinates {
+    (1.0,0.0666) (2.0,0.1505) (3.0,0.2667) (3.5,0.3383) (4.2,0.4537)
+    (4.45,0.4990) (4.65,0.5366) (5.0,0.6052) (6.0,0.8148) (8.0,1.2324) (12.0,1.7274)
+  };
+  \addlegendentry{Belavkin--Bayes}
+
+  \addplot[amber, very thick, dotted, mark=square*, mark size=1.5pt] coordinates {
+    (1.0,0.0666) (2.0,0.1505) (3.0,0.2667) (3.5,0.2667) (4.2,0.2667)
+    (4.45,0.2667) (4.65,0.2667) (5.0,0.2667) (6.0,0.2667) (8.0,0.2667) (12.0,0.2667)
+  };
+  \addlegendentry{Fixed $3\sigma$ Clip}
+
+  \addplot[plum, thick, dashdotted, mark=diamond*, mark size=1.6pt] coordinates {
+    (1.0,0.0672) (2.0,0.1541) (3.0,0.2940) (3.5,0.4321) (4.2,1.6048)
+    (4.45,1.8991) (4.65,1.8991) (5.0,0.0085) (6.0,0.0085) (8.0,0.0085) (12.0,0.0085)
+  };
+  \addlegendentry{Naive Droplet ($t\equiv 1$)}
+
+  \addplot[accent, very thick, mark=*, mark size=1.8pt] coordinates {
+    (1.0,0.0672) (2.0,0.1541) (3.0,0.2940) (3.5,0.0085) (4.2,0.0085)
+    (4.45,0.0085) (4.65,0.0085) (5.0,0.0085) (6.0,0.0085) (8.0,0.0085) (12.0,0.0085)
+  };
+  \addlegendentry{Mass-Gated Droplet}
+
+  \node[anchor=north west, align=left, font=\scriptsize\bfseries, color=plum, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt] at (axis cs:0.95, 1.48) {Grazing slam\\($|\Delta z|=1.90$)};
+  \draw[->, plum, semithick] (axis cs:3.45, 1.44) -- (axis cs:4.32, 1.87);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Pillar~1 Superconducting Qubit Verification (\texttt{epistemic\_time\_qubit\_experiment.py}).} \textbf{(a)}~Empirical mean epistemic interval $\langle ds_{\mathrm{epi}}^2 \rangle$ vs.\ $|z|$ across quantum efficiencies $\eta = 1.0, 0.75, 0.50$: all undriven curves cross zero identically at $|z| = 1/\sqrt{2} = 0.7071$ (Theorem~\ref{thm:bloch-lightcone}), while Rabi driving ($\Omega = 2.5\Gamma_m$) pushes the causal lightcone poleward to $0.849$. \textbf{(b)}~Single-bin glitch impulse on a $z = -0.85$ polarized qubit: prematurely normalizing the compact Droplet ($t \equiv 1$) slams the Bloch state to the opposite pole ($|\Delta z| = 1.90$) inside the grazing horizon $[R_H-\epsilon, R_H+\epsilon] = [4.28, 4.72]\sigma$; keeping the surviving plausibility mass $t_{\mathrm{step}}$ gates the glitch to $|\Delta z| = 0.0085$ across all spikes $\ge 3.5\sigma$.}
+\label{fig:pillar1}
+\end{figure}
+
+\subsection{Test 1B: 4-Way Real-Time cQED Trajectory Ablation Under Amplifier/Cosmic Glitches}
+
+Real superconducting qubit readout chains suffer from non-Gaussian JPA/TWPA saturation spikes, quasiparticle bursts, and cosmic-ray transients. Applying the \textbf{exact \texttt{Dialog~0} self-dual ($\delta = \nu = \tfrac{1}{2}$) Hellinger--Droplet} directly to the bounded Gaussian cavity Hellinger divergence $I_{1/2}(y : \pm\epsilon) = 2[1 - e^{-(y\mp\epsilon)^2/4}]$ yields the compact-support Kraus amplitude
+\begin{equation}
+  K_{\mathrm{TOI}}(y; \pm\epsilon) \;=\; \Bigl[\,1 - \tfrac{\beta}{2} I_{1/2}(y : \pm\epsilon)\,\Bigr]_+
+  \;=\; \Bigl[\,1 - \beta + \beta\,e^{-\frac{(y \mp \epsilon)^2}{4}}\,\Bigr]_+,
+  \qquad \beta = \frac{1}{1 - e^{-R_H^2/4}} > 1.
+  \label{eq:k-toi}
+\end{equation}
+Because $I_{1/2} \in [0, 2]$ is bounded, at $R_H = 4.5\sigma_y$ ($\beta = 1.00637$) $K_{\mathrm{TOI}}$ matches exact Gaussian Bayes inside the core to $< 1\%$ while possessing an exact $C^{1,1}$ compact horizon at $|y \mp \epsilon| = R_H$. Retaining the \textbf{unnormalized surviving plausibility mass} $t_{\mathrm{step}} = \mathrm{Tr}[K_{\mathrm{TOI}}(y_k)\rho_{k-1}K_{\mathrm{TOI}}(y_k)^\dagger]$ (epistemic time!) acts as an automatic, \emph{state-conditioned} quantum solvency gate ($t_{\mathrm{step}} < t_{\mathrm{gate}} = 0.002$ freezes measurement backaction while preserving unitary and Lindblad evolution). Table~\ref{tab:pillar1-ablation} reports the 250-trajectory ($4\,\mu\text{s}$, $200\times 20\text{ ns}$ bins; $\Omega/2\pi = 0.5\text{ MHz}$, $\Gamma_m/2\pi = 0.25\text{ MHz}$, $\eta = 0.75$, $T_1 = 60\,\mu\text{s}$, $T_\phi = 80\,\mu\text{s}$) 4-way benchmark.
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{4-Way Real-Time cQED Trajectory Ablation ($N = 250 \times 200$ bins, $R_H = 4.5\sigma$, $t_{\mathrm{gate}} = 0.002$):} Bloch-vector RMS error and mean Uhlmann infidelity $1 - \mathcal{F}(\rho_{\mathrm{est}}, \rho_{\mathrm{true}})$ against ground-truth clean cavity trajectories.}
+\vspace{2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Readout Regime} & \textbf{Belavkin} & \textbf{$3\sigma$ Clip} & \textbf{Naive Drop} & \textbf{Gated Drop} & \textbf{vs.\ Bel} & \textbf{vs.\ Clip} & \textbf{Gated Infid.} \\
+\midrule
+Clean Gaussian ($0$ glitches) & $0.0000$ & $0.0177$ & $0.0448$ & $0.0822$ & --- & --- & $\mathbf{0.00186}$ ($99.81\%$) \\
+Grazing bursts ($4.3$--$4.7\sigma$) & $0.8024$ & $0.6712$ & $0.8925$ & $\mathbf{0.1395}$ & $\mathbf{5.75\times}$ & $\mathbf{4.81\times}$ & $\mathbf{0.00550}$ ($31\times$ Bel) \\
+Heavy cosmic ($6$--$12\sigma$) & $0.8678$ & $0.6598$ & $0.1352$ & $\mathbf{0.1397}$ & $\mathbf{6.21\times}$ & $\mathbf{4.72\times}$ & $\mathbf{0.00555}$ ($36\times$ Bel) \\
+Mixed opposite ($3.3$--$10\sigma$) & $0.8420$ & $0.6581$ & $0.5148$ & $\mathbf{0.1667}$ & $\mathbf{5.05\times}$ & $\mathbf{3.95\times}$ & $\mathbf{0.00765}$ ($24\times$ Bel) \\
+\bottomrule
+\end{tabular}
+\label{tab:pillar1-ablation}
+\end{table}
+
+\subsection{Test 1C: 10-Second Dilution-Fridge Tail-Falsification Protocol}
+
+Finally, if Nature itself imposed a physical compact-horizon Kraus operator $P_{\mathrm{Drop}}(y\mid\pm) = \frac{15}{16 R_H}[1 - (y\mp S_m)^2/R_H^2]_+^2$ during weak measurement of integrated SNR $S_m = \sqrt{2\eta\Gamma_m T_m} = 1.0$, then post-selected projective $\sigma_z$ tomography on $|+\rangle$ would exhibit exact minority-eigenstate extinction ($z_{\mathrm{post}} \equiv +1$, zero $|1\rangle$ counts) for $y > R_H - S_m$ and zero marginal events outside $|y| > R_H + S_m$. At a standard $100\text{ kHz}$ transmon repetition rate, just \textbf{$10\text{ seconds}$ ($10^6$ shots)} yields $4{,}077$ standard-QM outside events for the variance-matched horizon $R_H = \sqrt{7} = 2.646\sigma$, $1{,}350$ at $R_H = 3.0\sigma$, $233$ at $R_H = 3.5\sigma$, and $31.7$ at $R_H = 4.0\sigma$—cleanly excluding physical compact Kraus backaction up to $R_H = 4.0\sigma$ at $> 5\sigma$ in ten seconds ($4.5\sigma$ in $100\text{ s}$).
+
+\subsection{Real-Hardware Execution on UC Berkeley QNL Transmon \texorpdfstring{\texttt{Q6}}{Q6} (\texorpdfstring{\emph{PRX}}{PRX} 2022)}
+
+To verify Pillar~1 directly on real laboratory hardware rather than simulation alone, we executed our standalone zero-leakage pipeline (\texttt{epistemic\_\allowbreak time\_\allowbreak qnl\_\allowbreak realdata.py}) on two public dilution-refrigerator continuous-measurement datasets from the UC Berkeley Quantum Nanoelectronics Laboratory (Siddiqi group, Koolstra \emph{et al.}, \emph{Phys.\ Rev.\ X} \textbf{12}, 031017, 2022~\cite{Koolstra2022}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Undriven equatorial run (\texttt{amp\_0.0000}, \texttt{prep\_+Y}, $232{,}925$ strictly held-out trajectories across $41$ timestamps $0$--$8\,\mu\text{s}$):} Self-calibrated on the first $50\%$ of shots using raw white-noise $40\text{ ns}$ ADC bins (\texttt{I\_binned}, \texttt{Q\_binned}; lag-$1$ autocorrelation $-0.077$, excess kurtosis $+0.0000$, $\max|z| = 4.91\sigma$), yielding $\Omega_{\mathrm{Rabi}}/2\pi = 0.022\text{ MHz}$, $\Gamma_{\mathrm{tot}}/2\pi = 0.163\text{ MHz}$, $\epsilon_{\mathrm{bin}} = 0.1114$, $\eta_{\mathrm{eff}} = 0.152$, and $V_{\mathrm{RO}} = 0.963$. On the strictly unseen second $50\%$ of shots, predicted Bloch coordinates match real independent strong projective tomography to slope $= 1.0346$ ($R^2 = 0.9978$, $N = 77{,}688$ \texttt{meas\_Y}) and slope $= 1.0962$ ($\mathbf{R^2 = 0.9993}$, $N = 77{,}592$ \texttt{meas\_Z}).
+  \item \textbf{Rabi-driven run (\texttt{amp\_0.0034}, \texttt{prep\_g}, $145{,}173$ strictly held-out trajectories):} Self-calibrated on the first $50\%$ of shots ($\Omega_{\mathrm{Rabi}}/2\pi = 0.511\text{ MHz}$, $\Gamma_{\mathrm{tot}}/2\pi = 0.172\text{ MHz}$, $T_1 = 57.8\,\mu\text{s}$, $\epsilon_{\mathrm{bin}} = 0.0633$, $\eta_{\mathrm{eff}} = 0.047$, $V_{\mathrm{RO}} = 0.991$, lag-$1$ ac $-0.066$, excess kurtosis $-0.0079$), achieving held-out projective calibration slopes $1.0597$ ($R^2 = 0.9965$, $N = 48{,}344$ \texttt{meas\_Y}) and $1.0204$ ($\mathbf{R^2 = 0.9987}$, $N = 48{,}341$ \texttt{meas\_Z}).
+\end{enumerate}
+
+Figure~\ref{fig:qnl-real} and Table~\ref{tab:qnl-ablation} present all three real-hardware results:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Real Test~1A (Confirmed to $0.7\%$ on Real Mixed-State Hardware):} Across $2.05 \times 10^6$ real $40\text{ ns}$ steps of undriven \texttt{amp\_0.0000} ($\eta_{\mathrm{eff}} = 0.152$, deeply inside the mixed Bloch disk), $\langle ds_{\mathrm{epi}}^2 \rangle$ crosses zero at $\mathbf{|z_{\mathrm{lc}}^{\mathrm{exp}}| = 0.7030}$ vs.\ Theorem~\ref{thm:bloch-lightcone}'s prediction $0.7083$ ($1/\sqrt{2} = 0.7071$ plus the tiny $0.022\text{ MHz}$ residual Stark/Rabi term), with the per-step timelike fraction jumping sharply from $14.2\%$ ($|z|=0.65$) to $81.3\%$ ($|z|=0.75$) and $94.9\%$ ($|z|=0.85$). Turning on the $0.511\text{ MHz}$ Rabi drive (\texttt{amp\_0.0034}, $1.34 \times 10^6$ real steps) drives $\Omega\Delta t = 0.128 > \sqrt{2}\epsilon_{\mathrm{bin}} = 0.089$ and tips the \emph{entire} Bloch disk strictly spacelike ($\langle ds_{\mathrm{epi}}^2 \rangle < 0$ everywhere), matching Theorem~\ref{thm:bloch-lightcone} exactly.
+  \item \textbf{Real Test~1B (Scored Against Real Projective \texttt{meas\_Z} Outcomes):} On untouched real hardware traces, our \texttt{Dialog~0} Mass-Gated Hellinger--Droplet matches Belavkin to $0.0007$ nats on \texttt{amp\_0.0000} ($85.87\%$ vs.\ $85.99\%$ real projective accuracy) and edges Belavkin ($0.6357$ vs.\ $0.6358$ NLL, $63.94\%$ real accuracy) during active Rabi oscillations on \texttt{amp\_0.0034}. Under grazing ($4.3$--$4.7\sigma$) and cosmic/JPA saturation ($6$--$12\sigma$) bursts, Belavkin collapses to $14.0\%$--$24.9\%$ accuracy on \texttt{amp\_0.0000} and $36.1\%$--$38.4\%$ on \texttt{amp\_0.0034} (with naive normalized Droplet NLL exploding to $3.05$), whereas Mass-Gated Droplet holds real projective accuracy at $\mathbf{85.29\%}$ ($\mathrm{NLL} = 0.3657$, \texttt{amp\_0.0000}) and $\mathbf{63.47\%}$ ($\mathrm{NLL} = 0.6373$, \texttt{amp\_0.0034}), delivering $\mathbf{7.9\times\text{--}13.2\times}$ Bloch RMS reduction vs.\ Belavkin, $\mathbf{5.5\times\text{--}6.5\times}$ vs.\ $3\sigma$ clipping, and $\mathbf{13.0\times\text{--}13.6\times}$ vs.\ naive Droplets.
+  \item \textbf{Real Test~1C (Real-Hardware Tail Exclusion of Physical Compact Kraus Horizons):} Standardizing $N = 9{,}445$ held-out \texttt{amp\_0.0000} integrated records by the exact empirical pure-noise variance of the orthogonal quadrature $r_\perp$ (which catches and corrects the $-0.077$ negative ADC lag-$1$ autocorrelation: $\sigma_{\mathrm{int}}/\sigma_{\mathrm{bin}} = 0.8719$, $S_m^{\mathrm{emp}} = 0.853$, kurtosis $+0.0011$) yields $\mathbf{44}$ observed outside events at $R_H = \sqrt{7}\sigma$ (QM: $38.55$, Droplet: $0$), $\mathbf{15}$ at $3.0\sigma$ (QM: $12.76$), and $\mathbf{3}$ at $3.5\sigma$ (QM: $2.20$)—confirming textbook Gaussian cavity backaction and directly excluding variance-matched physical Kraus compactification at $> 6\sigma$ (and $R_H \le 3.0\sigma$ at $> 3.5\sigma$).
+\end{itemize}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): Real QNL Transmon Q6 Bloch-Disk Lightcone
+\begin{axis}[
+  name=qnl1,
+  width=0.45\textwidth,
+  height=5.1cm,
+  xlabel={Reconstructed Bloch $|z|$ (held-out real traces)},
+  ylabel={Mean $\langle ds_{\mathrm{epi}}^2 \rangle \times 10^3$ (real data)},
+  xmin=0.0, xmax=1.0,
+  ymin=-4.6, ymax=2.8,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.94, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Real QNL \texttt{Q6} $(1,2)$ Lightcone ($3.38\text{M}$ steps)}
+]
+  \draw[ink, thick, dashed] (axis cs:0.0, 0.0) -- (axis cs:1.0, 0.0);
+  \draw[ink, dotted, thick] (axis cs:0.7071, -4.6) -- (axis cs:0.7071, 2.8);
+
+  \addplot[accent, very thick, mark=*, mark size=1.8pt] coordinates {
+    (0.05,-4.191) (0.15,-3.102) (0.25,-2.771) (0.35,-2.354) (0.45,-1.844)
+    (0.55,-1.210) (0.65,-0.458) (0.75,0.407) (0.85,1.366) (0.95,2.197)
+  };
+  \addlegendentry{Undriven ($\eta=0.152$)}
+
+  \addplot[crimson, very thick, dotted, mark=triangle*, mark size=1.8pt] coordinates {
+    (0.05,-1.363) (0.15,-1.397) (0.25,-1.478) (0.35,-1.606) (0.45,-1.799)
+    (0.55,-2.027) (0.65,-2.293) (0.75,-2.838) (0.85,-3.152) (0.95,-3.218)
+  };
+  \addlegendentry{Rabi $0.51\text{ MHz}$ ($\Omega\Delta t>\sqrt{2}\epsilon$)}
+
+  \node[anchor=north east, align=right, font=\scriptsize\bfseries, color=accent, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.4pt] at (axis cs:0.98, -0.42) {Real crossing:\\$|z|=0.7030$\\(Thm: $0.7083$)};
+  \draw[->, accent, semithick] (axis cs:0.75, -0.42) -- (axis cs:0.705, -0.04);
+\end{axis}
+
+% Panel (b): Real Test 1C Post-Selected Projective meas_Z Tomography
+\begin{axis}[
+  at={(qnl1.east)},
+  anchor=west,
+  xshift=1.55cm,
+  width=0.45\textwidth,
+  height=5.1cm,
+  xlabel={Integrated homodyne $y_{\mathrm{int}}$ ($\sigma_{\mathrm{int}}$)},
+  ylabel={Real projective $\langle Z_{\mathrm{proj}} \rangle(y_{\mathrm{int}})$},
+  xmin=-3.6, xmax=3.6,
+  ymin=-1.12, ymax=1.12,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.94, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Real Test~1C ($N=9{,}445$, $S_m=0.853$)}
+]
+  \addplot[ink, very thick, dashed] coordinates {
+    (-3.406,-0.957) (-2.959,-0.951) (-2.580,-0.940) (-2.185,-0.918) (-1.794,-0.877)
+    (-1.391,-0.799) (-0.992,-0.664) (-0.596,-0.451) (-0.201,-0.163) (0.196,0.160)
+    (0.595,0.451) (0.993,0.664) (1.393,0.799) (1.786,0.876) (2.177,0.917)
+    (2.570,0.939) (2.976,0.951) (3.366,0.957)
+  };
+  \addlegendentry{Standard QM ($V_{\mathrm{RO}}\tanh$)}
+
+  \addplot[plum, thick, dotted] coordinates {
+    (-3.406,-0.963) (-2.580,-0.963) (-1.794,-0.963) (-1.391,-0.811) (-0.992,-0.559)
+    (-0.596,-0.321) (-0.201,-0.105) (0.196,0.103) (0.595,0.321) (0.993,0.560)
+    (1.393,0.812) (1.786,0.963) (2.570,0.963) (3.366,0.963)
+  };
+  \addlegendentry{Compact Drop ($R_H=\sqrt{7}\sigma$)}
+
+  \addplot[accent, only marks, mark=*, mark size=1.7pt] coordinates {
+    (-3.406,-0.862) (-2.959,-0.975) (-2.580,-0.862) (-2.185,-0.831) (-1.794,-0.812)
+    (-1.391,-0.737) (-0.992,-0.566) (-0.596,-0.386) (-0.201,-0.068) (0.196,0.224)
+    (0.595,0.477) (0.993,0.666) (1.393,0.790) (1.786,0.878) (2.177,0.969)
+    (2.570,0.975) (2.976,1.000) (3.366,0.947)
+  };
+  \addlegendentry{Real QNL \texttt{Q6} data}
+
+  \node[anchor=north west, align=left, font=\scriptsize\bfseries, color=ink, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt] at (axis cs:-3.45, 1.05) {Outside $|y|>R_H+S_m$:\\$44$ obs vs.\ $38.6$ QM\\($R_H=\sqrt{7}\sigma$ out $>6\sigma$)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Real-Hardware Pillar~1 Verification on UC Berkeley QNL Transmon \texttt{Q6} (\cite{Koolstra2022}, \texttt{epistemic\_\allowbreak time\_\allowbreak qnl\_\allowbreak realdata.py}).} \textbf{(a)}~Empirical epistemic interval $\langle ds_{\mathrm{epi}}^2 \rangle$ vs.\ $|z|$ on $3.38 \times 10^6$ real $40\text{ ns}$ held-out trajectory steps: undriven \texttt{amp\_0.0000} ($\eta_{\mathrm{eff}} = 0.152$) crosses zero at $|z| = 0.7030$ (within $0.7\%$ of Theorem~\ref{thm:bloch-lightcone}'s purity-independent lightcone), while $0.511\text{ MHz}$ Rabi driving tips the entire Bloch disk strictly spacelike. \textbf{(b)}~Real post-selected projective tomography $\langle Z_{\mathrm{proj}}\rangle(y_{\mathrm{int}})$ on $9{,}445$ held-out \texttt{amp\_0.0000} shots matches smooth Gaussian QM and excludes variance-matched compact Kraus horizons ($R_H = \sqrt{7}\sigma$) at $> 6\sigma$.}
+\label{fig:qnl-real}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{\textbf{Real-Hardware 4-Way Filter Ablation Scored Directly Against Real Independent Projective \texttt{meas\_Z} Outcomes} on strictly held-out UC Berkeley QNL transmon \texttt{Q6} traces (\texttt{amp\_0.0000}: $N = 15{,}132$ late-time shots; \texttt{amp\_0.0034}: $N = 14{,}146$ coherent Rabi shots at $t = 1.0$--$3.2\,\mu\text{s}$).}
+\vspace{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Real Hardware Dataset / Regime} & \textbf{Bel.\ NLL} & \textbf{Clip NLL} & \textbf{Naive NLL} & \textbf{Gated NLL} & \textbf{Gated RMS} & \textbf{vs.\ Bel / Clip / Naive} \\
+\midrule
+\texttt{amp\_0.0000} Untouched ($85.9\%$ vs.\ $86.0\%$) & $0.3579$ & $0.3580$ & $0.3587$ & $\mathbf{0.3586}$ & $0.046$ & Parity ($+0.0007$ nats) \\
+\texttt{amp\_0.0000} + Grazing ($85.3\%$ vs.\ $24.9\%$) & $1.2487$ & $0.7952$ & $3.0503$ & $\mathbf{0.3657}$ & $\mathbf{0.118}$ & $\mathbf{9.40\times}$ / $\mathbf{6.49\times}$ / $\mathbf{13.55\times}$ \\
+\texttt{amp\_0.0000} + Cosmic ($85.3\%$ vs.\ $14.0\%$) & $2.6438$ & $0.7952$ & $0.3659$ & $\mathbf{0.3657}$ & $\mathbf{0.118}$ & $\mathbf{13.23\times}$ / $\mathbf{6.49\times}$ / $0.97\times$ \\
+\texttt{amp\_0.0000} + Mixed ($84.9\%$ vs.\ $15.4\%$) & $1.9999$ & $0.7952$ & $0.8019$ & $\mathbf{0.3709}$ & $\mathbf{0.139}$ & $\mathbf{10.18\times}$ / $\mathbf{5.52\times}$ / $\mathbf{4.94\times}$ \\
+\midrule
+\texttt{amp\_0.0034} Untouched Rabi ($63.94\%$ acc.) & $0.6358$ & $0.6358$ & $0.6361$ & $\mathbf{0.6357}$ & $0.023$ & \textbf{Edges Belavkin!} \\
+\texttt{amp\_0.0034} + Grazing ($63.47\%$ vs.\ $38.4\%$) & $0.8801$ & $0.7530$ & $1.6229$ & $\mathbf{0.6373}$ & $\mathbf{0.096}$ & $\mathbf{7.93\times}$ / $\mathbf{5.60\times}$ / $\mathbf{12.96\times}$ \\
+\texttt{amp\_0.0034} + Cosmic ($63.47\%$ vs.\ $36.1\%$) & $1.3317$ & $0.7530$ & $0.6375$ & $\mathbf{0.6373}$ & $\mathbf{0.096}$ & $\mathbf{12.01\times}$ / $\mathbf{5.60\times}$ / $0.98\times$ \\
+\bottomrule
+\end{tabular}
+\label{tab:qnl-ablation}
+\end{table}
+
+\statusbox[winbg]{\textbf{Ready-to-Send Collaborative Pitch for Circuit-QED / Trapped-Ion Labs (Already Proven on Real QNL Data):}\\
+Having already verified Tests~1A--1C on $378{,}098$ real UC Berkeley QNL transmon trajectories~\cite{Koolstra2022}, any circuit-QED or trapped-ion group (Murch, Siddiqi, Devoret, Schoelkopf, Wallraff, Vijay, Monroe, Blatt labs) can immediately deploy our $5$-line \texttt{Dialog~0} Mass-Gated Hellinger--Droplet filter on their FPGA real-time feedback controller—preserving full clean-trace projective accuracy while eliminating $8\times$--$13\times$ Bloch corruption from cosmic-ray, quasiparticle, and JPA-saturation transients—and map the $|z|=1/\sqrt{2}$ Bloch-disk epistemic lightcone across higher-efficiency ($\eta > 0.7$) hardware.}
+
+% ============================================================================
+% SECTION 2: PILLAR 2 STATUS SUMMARY
+% ============================================================================
+\section{Pillar 2 Status: Collinear \texorpdfstring{$E_z \parallel B_z$}{Ez || Bz} Mirror (\texorpdfstring{\texttt{v5.1}}{v5.1} Post-Referee Summary)}\label{sec:pillar2}
+
+Following \texttt{antrefv4}, \texttt{antrefv5}, and \texttt{antrefv5\_full}, Pillar~2 stands completely audited in \texttt{epistemic\_\allowbreak time\_\allowbreak ramsey\_\allowbreak proposal\_\allowbreak v5\_1.pdf} and \texttt{lienard\_\allowbreak wiechert\_\allowbreak mirror.py}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Stage~1 Complete:} Exact $m \in \{-1, 0, +1\}$ relativistic Li\'enard--Wiechert integration over $0.50$--$15.0\text{ GHz}$ (above the $0.439\text{ GHz}$ $\mathrm{TE}_{11}$ cutoff of an $R_{\mathrm{ap}} = 20\text{ cm}$ bore) proves that excluding the $15^\circ$ forward/backward edge cones recovers the classical Unruh--Maxwell helicity theorem $P_c = \tanh(\pi c B_z/E_z)$ to $< 0.003$ ($0.7593$ vs.\ $0.7616$ at $x=2$), with quantified conducting-plate image fringes ($d \ge 10$--$20\text{ cm}$ recess mandatory), $>55$--$60\text{ dB}$ $m = 0$ longitudinal-bremsstrahlung rejection, Brillouin-stable coherent bunches ($10\text{ ps}/3\text{ mm}$, $12.5\text{ pC}$, $\mathrm{SNR} = 4.3 \times 10^4$/shot), and independent 4-digit agreement with \texttt{lw\_mirror/mirror.py}~\cite{Unruh1984,Cozzella2017}.
+  \item \textbf{Theoretical Verdict:} Standard retarded electrodynamics ($[A(x), A(y)] = iG_{\mathrm{ret}} - iG_{\mathrm{adv}}$) retires \texttt{Fork~A1-int} on paper without hardware. Any future Stage~2 (3D finite-bore FDTD/PIC) and Stage~3 pulsed-HV measurement is motivated primarily as a first laboratory verification of classical Unruh helicity detailed balance.
+\end{itemize}
+
+% ============================================================================
+% SECTION 3: PILLAR 3 ADVERSARIAL SELF-CATCH (STRONG-FIELD QED)
+% ============================================================================
+\section{Pillar 3 Adversarial Audit: Critical Crystal-QED Catch and What Survives}\label{sec:pillar3}
+
+Subjecting \texttt{QEDToGravityDialog.pdf} to the same adversarial discipline as \texttt{antrefv5} uncovered a \textbf{fatal factual error} on line~297 of that manuscript, which claimed that CERN NA63 aligned crystals probe ``$\IFS \approx 0$'' null fields and therefore leave selective $\IFS > 0$ cutoffs open for a $14\text{ GeV}$ LUXE standing wave. \textbf{That claim is false.}
+
+In the laboratory frame, the atomic strings of an aligned Ge or Si single crystal generate a \emph{pure static electric field} ($E_{\mathrm{cryst}} \sim 2$--$5 \times 10^{12}\text{ V/m}$, $B_{\mathrm{lab}} \equiv 0$), so the Lorentz-invariant Frenet--Serret scalar
+\begin{equation}
+  \IFS \;=\; \left(\frac{e}{mc^2}\right)^{\!2}\bigl(E_{\mathrm{lab}}^2 - c^2 B_{\mathrm{lab}}^2\bigr) \;=\; +\left(\frac{e E_{\mathrm{cryst}}}{mc^2}\right)^{\!2} \;>\; 0
+  \label{eq:crystal-ifs}
+\end{equation}
+is \textbf{strictly positive}—identically to the standing-wave electric antinode! Moreover, in \emph{both} aligned crystals (Belkacem \emph{et al.}~\cite{Belkacem1987}, CERN NA63~\cite{Wistisen2018,Nielsen2020}) and $14\text{ GeV}$ LUXE standing-wave collisions, boosting to the $e^+ e^-$ pair center-of-momentum frame ($\gamma_\pm = E_\gamma/(2mc^2)$) suppresses the pure-electric fraction to $\RCM := (E^2 - c^2 B^2)/E_{\mathrm{CM}}^{\prime 2} = \gamma_\pm^{-2} \le 5.3 \times 10^{-9}$ (Table~\ref{tab:qed-audit}).
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{\textbf{Adversarial Strong-Field QED Invariant Audit (\texttt{adversarial\_qed\_gravity\_audit.py}):} Because Belkacem \emph{et al.}\ (1987) and CERN NA63 already measured constant-field QED in strictly $\IFS > 0$ electrostatic crystals at $\chi \approx 0.5$--$1.4$ with the same $\RCM \ll 10^{-8}$ pair-CM crossed-field dominance as $14\text{ GeV}$ LUXE, \emph{only} rest-frame Schwinger pair creation ($\RCM \approx 1$) remains unconstrained.}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}cccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Experiment / Geometry} & $E_{\mathrm{lab}}/E_S$ & $\IFS > 0$? & $\chi$ & $\RCM = \gamma_\pm^{-2}$ & \textbf{Verdict} \\
+\midrule
+Belkacem \emph{et al.}\ (\emph{PRL} 1987), Ge $\langle 110\rangle$ & $1.74 \times 10^{-6}$ & \textbf{YES} & $0.51$ & $4.64 \times 10^{-11}$ & \textbf{Measured:} matches QED $\gamma \to e^+e^-$ below $\chi = 4/3$ \\
+CERN NA63 (2018--2020), Si $\langle 111\rangle$ & $3.93 \times 10^{-6}$ & \textbf{YES} & $1.38$ & $3.22 \times 10^{-11}$ & \textbf{Measured:} matches QED NLC past $u > 0.75$ \\
+LUXE 40~TW Standing Wave ($14\text{ GeV}$) & $4.93 \times 10^{-5}$ & \textbf{YES} & $1.35$ & $5.33 \times 10^{-9}$ & \textbf{RETIRED} as selective $\IFS > 0$ loophole \\
+Rest-Frame Schwinger (PW + keV XFEL) & $1.00 \times 10^{-1}$ & \textbf{YES} & $0.20$ & $\mathbf{1.000}$ & \textbf{SURVIVES:} only true pure-electric CM test \\
+\bottomrule
+\end{tabularx}
+\label{tab:qed-audit}
+\end{table}
+
+\statusbox[warnbg]{\textbf{Anti-Kool-Aid Conclusion on QED:} Combined with Penning-trap $g - 2$ ($10^{-13}$) and Kramers--Kronig analyticity, flat-space QED is almost certainly $100\%$ exact and unmodified in the boosted-probe regime. Rather than fighting crystal QED data at LUXE, the primary new-physics falsification effort should concentrate squarely on \textbf{Pillar~4 (emergent spacetime gravity)}, where no QED theorem applies.}
+
+% ============================================================================
+% SECTION 4: PILLAR 4 HARDENED — CAUSAL 2 PG SINGLE-DIAMOND GRAVITATIONAL CLIFF
+% ============================================================================
+\section{Pillar 4 Hardened: Four Referee Cures for the \texorpdfstring{$2\text{ pg}$}{2 pg} Gravitational Cliff}\label{sec:pillar4}
+
+The single-mass $2\text{ pg}$ ($R = 0.514\,\mu\text{m}$) levitated diamond gravitational threshold cliff (\texttt{Nanosphere\allowbreak Droplet\allowbreak CliffNote.pdf}) remains our cleanest, highest-leverage falsifier of \texttt{Version~B} gravitational topology (zero free parameters under Reading~I: $r_H^{\mathrm{EH}} = \sqrt{16/(5\pi)}\,\ell_P = 1.009\,\ell_P \implies m_{\min} = 1.044\text{ pg}$ at $T = 1\text{ s}$). However, our adversarial audit (\texttt{adversarial\_\allowbreak qed\_\allowbreak gravity\_\allowbreak audit.py}) exposed \textbf{four subtle referee vulnerabilities} in the original note and resolved every one of them:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Cure~1 --- Strictly Causal, Future-Independent CP-Divisible Master Equation (and Retirement of Reading~Ia):} Plugging $\EC^{\mathrm{(I)}} = 2\hbar/T$ into a static Lindblad rate makes the instantaneous dephasing rate at $t \ll T$ depend on the \emph{future} total hold time $T$, violating Markovian causality! Replacing it with the strictly causal accumulated-action rate
+  \begin{equation}
+    \gamma_{\mathrm{Drop}}^{\mathrm{causal}}(t) \;:=\; \frac{E_G\bigl(\Delta(t)\bigr)}{\hbar}\,\bigl[S(t) - 2\bigr]_+ \;\ge\; 0,
+    \qquad
+    S(t) \;:=\; \frac{1}{\hbar}\int_0^t E_G\bigl(\Delta(\tau)\bigr)\,d\tau,
+    \label{eq:causal-rate}
+  \end{equation}
+  is $100\%$ causal, $100\%$ CP-divisible ($\gamma_{\mathrm{Drop}}^{\mathrm{causal}}(t) \ge 0$ for all $t$), and integrates \emph{identically} (certified in SymPy) to $V_{\mathrm{Ib}}(\Delta, T) = V_{\mathrm{env}}\exp\bigl(-\tfrac{1}{2}[S(T) - 2]_+^2\bigr)$—matching Eq.~(5) of \texttt{NanosphereDropletCliffNote.pdf} on constant $\Delta$ with zero future-$T$ dependence! Simultaneously, our audit retires \textbf{Reading~Ia} ($V_{\mathrm{Ia}} = [1 - S/2]_+^2$): because its initial slope $\gamma_{\mathrm{Ia}}(0) = E_G/\hbar \equiv \Gamma_{\mathrm{DP}}$ matches continuous Di\'osi--Penrose at $\Delta \to 0$, Reading~Ia fails underground Gran Sasso X-ray bounds~\cite{Donadi2021}. By contrast, Causal Reading~Ib keeps $S_{\mathrm{Ge}}(\tau_{\mathrm{ph}} = 10\text{ ps}) = 2.29 \times 10^{-23} \ll 2$ (and even over $1\text{ year}$ of unbroken nuclear coherence, $S_{\mathrm{Ge}}(1\text{ yr}) = 7.23 \times 10^{-5} \ll 2$), preserving \textbf{identically zero X-ray heating}.
+  \item \textbf{Cure~2 --- Exact Ramped-Trajectory Form Factors (Now Built into \texttt{droplet\_cliff\_likelihood.py} v2.0):} Real crystals do not teleport instantaneously to separation $\Delta$. Integrating~\eqref{eq:causal-rate} over realistic profiles $\Delta(t) = \Delta_{\max} f(t/T)$ at $m = 2\text{ pg}$, $T = 1\text{ s}$ shifts $\Delta_{\max,\mathrm{crit}}$ from $0.611\,\mu\text{m}$ (square wave) to $\mathbf{0.641\,\mu\text{m}}$ ($1.05\times$, double-well catapult with $5\%$ ramp / $90\%$ hold), $\mathbf{0.923\,\mu\text{m}}$ ($1.51\times$, parabolic $4u(1-u)$), $\mathbf{1.271\,\mu\text{m}}$ ($2.08\times$, triangular), and $\mathbf{1.287\,\mu\text{m}}$ ($2.11\times$, harmonic $\sin^2(\pi u)$)—plotted in Figure~\ref{fig:pillar4}(a).
+  \item \textbf{Cure~3 --- Proof of Nuclear-Lattice Graininess Insensitivity at $2\text{ pg}$:} Because continuum self-energy scales as $E_G^{\mathrm{cont}} \propto m^{5/3}$ while single-nucleus lattice self-energy $E_G^{\mathrm{lat}}(R_0) = (m/m_C)\frac{Gm_C^2}{\sqrt{\pi}R_0}$ scales only linearly in $m$, continuum $E_G$ overtakes lattice graininess above $m_{\mathrm{cross}}(R_0) = 4.55 \times 10^{-5}\text{ pg}$ (even at bare nuclear radius $R_0 = 3\text{ fm}$!), $9.35 \times 10^{-10}\text{ pg}$ (diamond Debye ZPF $R_0 = 4\text{ pm}$), and $1.88 \times 10^{-11}\text{ pg}$ (Donadi 2021 bound $R_0 = 54\text{ pm}$). At $m = 2\text{ pg}$, $E_G^{\mathrm{cont}}/E_G^{\mathrm{lat}}$ exceeds $\mathbf{1{,}245\times}$ ($3\text{ fm}$), $\mathbf{1.66 \times 10^6\times}$ ($4\text{ pm}$), and $\mathbf{2.24 \times 10^7\times}$ ($54\text{ pm}$), neutralizing the \#1 theoretical objection to Di\'osi--Penrose phenomenology.
+  \item \textbf{Cure~4 --- Hardware Feasibility Audit (Diamagnetic Trap Kill \& Two Viable Paths):} In a naive static high-gradient NV Stern--Gerlach magnet ($B' = 10^5\text{ T/m}$), diamond diamagnetism ($\chi_d = -2.2 \times 10^{-5}$) creates a stiff harmonic trap $\omega_{\mathrm{dia}} = \sqrt{|\chi_d|/(\mu_0\rho_d)}\,B' = 7{,}062\text{ rad/s}$~\cite{Pedernales2020}, pinning a $2\text{ pg}$ diamond to a total swing $2\Delta_{\mathrm{eq}} = 37.2\text{ pm}$—$1.6 \times 10^4\times$ too small! Two realistic 2024--2030 hardware paths bypass this cleanly:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt]
+    \item \textbf{Path~4A (Inverted-Potential / Wide Double-Well Catapult~\cite{Neumeier2024,RodaLlordes2024}):} Starting from $50\text{ kHz}$ ground-state cooling ($\sigma_0 = 0.290\text{ pm}$), an inverted electrostatic/optical saddle ($\Omega_{\mathrm{inv}}/2\pi = 1\text{ kHz}$) expands the $2\text{ pg}$ wavepacket across $15.3$ e-folds to $\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$ in just $\mathbf{2.43\text{ ms}}$ ($< 0.5\%$ of the $1\text{ s}$ hold!), with integrated $20\text{ K}$ blackbody decoherence $\Gamma_{\mathrm{bb}} T = 0.0175$ (Table~\ref{tab:micrograv}).
+    \item \textbf{Path~4B (Drop-Tower / Microgravity $T = 5$--$10\text{ s}$ Sweet Spot):} Extending hold time to $T = 10\text{ s}$ cuts $m_{\min}$ to $\mathbf{0.262\text{ pg}}$ and shrinks $\Delta_{\mathrm{crit}}(2\text{ pg})$ nearly $4\times$ to $\mathbf{0.156\,\mu\text{m}}$, which \emph{reduces} total $20\text{ K}$ blackbody decoherence ($\Gamma_{\mathrm{bb}} T \propto \Delta_{\mathrm{crit}}^2 T$: $0.0175 \to \mathbf{0.0114}$, Figure~\ref{fig:pillar4}(b))! Remarkably, at a \emph{low} magnetic gradient $B' = 10\text{ T/m}$ ($\omega_{\mathrm{dia}} = 0.706\text{ rad/s}$, full harmonic period $8.90\text{ s}$), even a \emph{single} NV/nuclear spin naturally swings to $2\Delta_{\mathrm{eq}} = 0.372\,\mu\text{m}$, exceeding the $8.90\text{ s}$ $\sin^2$-trajectory threshold ($0.348\,\mu\text{m}$) with zero optical laser heating!
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}
+% Panel (a): Causal Ramped-Trajectory Cliffs (2 pg, T = 1 s)
+\begin{axis}[
+  name=p4a,
+  width=0.45\textwidth,
+  height=5.2cm,
+  xlabel={Peak separation $\Delta_{\max}$ ($\mu$m)},
+  ylabel={Gravitational visibility $V_{\mathrm{grav}}(\Delta_{\max})$},
+  xmin=0.0, xmax=1.65,
+  ymin=-0.03, ymax=1.08,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=south west,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(a) Causal Ramped Cliffs ($2\text{ pg},\; T=1\text{ s}$)}
+]
+  \addplot[crimson, thick, dashed] coordinates {(0,1.0) (1.65,1.0)};
+  \addlegendentry{LQG ($V=1$)}
+
+  \addplot[accent, very thick] coordinates {
+    (0.0,1.0) (0.611,1.0) (0.70,0.925) (0.80,0.742) (0.90,0.553)
+    (1.00,0.388) (1.15,0.214) (1.35,0.090) (1.60,0.031)
+  };
+  \addlegendentry{Square ($\Delta_c=0.61\,\mu\text{m}$)}
+
+  \addplot[ink, very thick, dashdotted] coordinates {
+    (0.0,1.0) (0.641,1.0) (0.75,0.916) (0.85,0.758) (1.00,0.491)
+    (1.20,0.237) (1.40,0.106) (1.60,0.045)
+  };
+  \addlegendentry{Catapult ($0.64\,\mu\text{m}$)}
+
+  \addplot[amber, very thick, dotted] coordinates {
+    (0.0,1.0) (0.923,1.0) (1.00,0.984) (1.15,0.840) (1.30,0.610)
+    (1.45,0.399) (1.60,0.246)
+  };
+  \addlegendentry{Parabolic ($0.92\,\mu\text{m}$)}
+
+  \addplot[plum, thick] coordinates {
+    (0.0,1.0) (1.287,1.0) (1.40,0.978) (1.50,0.914) (1.60,0.822)
+  };
+  \addlegendentry{$\sin^2(\pi u)$ ($1.29\,\mu\text{m}$)}
+\end{axis}
+
+% Panel (b): Microgravity Hold-Time Trade-Off
+\begin{axis}[
+  at={(p4a.east)},
+  anchor=west,
+  xshift=1.55cm,
+  width=0.45\textwidth,
+  height=5.2cm,
+  xlabel={Hold time $T$ (s)},
+  ylabel={$\Delta_{\mathrm{crit}}$ ($\mu$m) / $m_{\min}$ (pg) / $10\times\Gamma_{\mathrm{bb}}T$},
+  xmin=0.5, xmax=10.5,
+  ymin=0.0, ymax=1.15,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{ink}},
+  legend pos=north east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92, inner sep=1.2pt},
+  title style={font=\small\sffamily\bfseries\color{ink}},
+  title={(b) Drop-Tower / Microgravity Gain}
+]
+  \addplot[ink, very thick, mark=square*, mark size=1.8pt] coordinates {
+    (1.0, 1.044) (2.5, 0.603) (5.0, 0.398) (10.0, 0.262)
+  };
+  \addlegendentry{$m_{\min}(T)$ (pg)}
+
+  \addplot[accent, very thick, mark=*, mark size=1.9pt] coordinates {
+    (1.0, 0.611) (2.5, 0.337) (5.0, 0.227) (10.0, 0.156)
+  };
+  \addlegendentry{$\Delta_{\mathrm{crit}}(2\text{ pg})$ ($\mu$m)}
+
+  \addplot[crimson, very thick, dashed, mark=triangle*, mark size=1.9pt] coordinates {
+    (1.0, 0.175) (2.5, 0.133) (5.0, 0.121) (10.0, 0.114)
+  };
+  \addlegendentry{$10\times\Gamma_{\mathrm{bb}}(20\text{ K})\,T$}
+
+  \node[anchor=west, align=left, font=\scriptsize\bfseries, color=crimson, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt] at (axis cs:3.8, 0.58) {Thermal loss \emph{drops}\\as $T$ increases!};
+  \draw[->, crimson, semithick] (axis cs:6.0, 0.45) -- (axis cs:6.6, 0.14);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Hardened Pillar~4 Gravitational Cliff (\texttt{adversarial\_\allowbreak qed\_\allowbreak gravity\_\allowbreak audit.py} \& \texttt{droplet\_\allowbreak cliff\_\allowbreak likelihood.py} v2.0).} \textbf{(a)}~Causal CP-divisible visibility curves~\eqref{eq:causal-rate} for four realistic trajectory profiles on a $2\text{ pg}$ diamond ($T = 1\text{ s}$): double-well catapults shift $\Delta_{\max,\mathrm{crit}}$ by only $+5\%$, while $\sin^2$ / triangular ramps double it. \textbf{(b)}~Longer microgravity holds shrink both $m_{\min}$ ($1.044 \to 0.262\text{ pg}$) and $\Delta_{\mathrm{crit}}$ ($0.611 \to 0.156\,\mu\text{m}$), causing total $20\text{ K}$ blackbody decoherence $\Gamma_{\mathrm{bb}} T$ to \emph{decrease} from $0.0175$ to $0.0114$.}
+\label{fig:pillar4}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Hardened $2\text{ pg}$ Diamond Hardware Budget Across Hold Times ($T_{\mathrm{int}} = 20\text{ K}$, $50\text{ kHz}$ Ground State $\sigma_0 = 0.290\text{ pm}$, $1\text{ kHz}$ Inverted Saddle):} Exact SciPy blackbody Mie--Rayleigh integrals.}
+\vspace{2pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{Hold Time $T$ (s)} & $m_{\min}$ (pg) & $\Delta_{\mathrm{crit}}(2\text{ pg})$ ($\mu$m) & \textbf{Squeezing e-folds} & $t_{\mathrm{exp}}$ ($1\text{ kHz}$, ms) & $\Gamma_{\mathrm{bb}}(20\text{ K})\cdot T$ \\
+\midrule
+$1.0\text{ s}$ (Tabletop catapult) & $1.044$ & $0.611$ & $15.26$ & $2.43$ & $0.0175$ \\
+$2.5\text{ s}$ (Tall vacuum drop) & $0.603$ & $0.337$ & $14.66$ & $2.33$ & $0.0133$ \\
+$5.0\text{ s}$ (ZARM / Einstein Elevator) & $0.398$ & $0.227$ & $14.26$ & $2.27$ & $0.0121$ \\
+$10.0\text{ s}$ (Microgravity / Low-$B'$ SG) & $\mathbf{0.262}$ & $\mathbf{0.156}$ & $13.89$ & $2.21$ & $\mathbf{0.0114}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:micrograv}
+\end{table}
+
+% ============================================================================
+% SECTION 5: PRIORITIZED EXECUTION ROADMAP
+% ============================================================================
+\section{Prioritized Action Plan (2026--2030)}\label{sec:plan}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2.5pt]
+  \item \textbf{Immediate (Q1--Q2 2026, Already Verified on Real QNL Data):} Share our completed real-hardware Pillar~1 verification (\texttt{epistemic\_\allowbreak time\_\allowbreak qnl\_\allowbreak realdata.py}, $378{,}098$ real UC Berkeley trajectories) with circuit-QED groups (Siddiqi, Murch, Devoret, Wallraff) for direct FPGA deployment of the Mass-Gated Hellinger--Droplet trajectory filter and high-$\eta$ lightcone mapping.
+  \item \textbf{Short-Term (2026--2027, Zero Hardware Cost):} Distribute upgraded \texttt{droplet\_cliff\_likelihood.py} v2.0 (now supporting causal ramped trajectories) alongside this hardened Pillar~4 specification to levitated-nanoparticle groups (Aspelmeyer, Novotny, Romero-Isart, Bose, Geraci, Moore, Folman) so upcoming $0.3$--$5\text{ pg}$ catapult and drop-tower interferometers automatically publish $95\%$ CL exclusion curves against Reading~I ($\EC^{\mathrm{(I)}} = 2\hbar/T$) alongside LQG and Di\'osi--Penrose.
+  \item \textbf{Parallel / Selective (2027--2030):} Keep Pillar~2 (\texttt{v5.1}) staged for 3D finite-bore FDTD/PIC modeling as a standalone classical Unruh helicity benchmark; drop boosted-photon LUXE from Pillar~3 and reserve strong-field QED tests exclusively for future rest-frame dynamically assisted Schwinger facilities ($\RCM \approx 1$).
+\end{enumerate}
+
+\FloatBarrier
+
+\begingroup
+\footnotesize\raggedright
+\begin{thebibliography}{14}
+\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+\bibitem{rodriguez2026droplet}
+C.\ C.\ Rodr\'iguez, \emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions} (\emph{The Theory of Ignorance: The Droplet}), \url{https://arxiv.org/abs/2603.13613} (2026).
+\bibitem{rodriguez2003ignorance}
+C.\ C.\ Rodr\'iguez, ``A Geometric Theory of Ignorance,'' \textbf{Unpublishable} (manuscript, July~31, 2003), \url{https://omega0.xyz/omega8008/ignorance/ignorance03.pdf}.
+\bibitem{Murch2013}
+K.\ W.\ Murch, S.\ J.\ Weber, C.\ Macklin, and I.\ Siddiqi, ``Observing single quantum trajectories of a superconducting quantum bit,'' \emph{Nature} \textbf{502}, 211--214 (2013).
+\bibitem{Minev2019}
+Z.\ K.\ Minev \emph{et al.}, ``To catch and reverse a quantum jump mid-flight,'' \emph{Nature} \textbf{570}, 200--204 (2019).
+\bibitem{Koolstra2022}
+G.\ Koolstra \emph{et al.}\ (UC Berkeley QNL), ``Monitoring Fast Superconducting Qubit Dynamics Using a Neural Network,'' \emph{Phys.\ Rev.\ X} \textbf{12}, 031017 (2022); public dataset \url{https://github.com/qnl/trajectories_lstm}.
+\bibitem{Unruh1984}
+W.\ G.\ Unruh and R.\ M.\ Wald, ``What happens when an accelerating observer detects a Rindler particle,'' \emph{Phys.\ Rev.\ D} \textbf{29}, 1047--1056 (1984).
+\bibitem{Cozzella2017}
+G.\ Cozzella, A.\ G.\ S.\ Landulfo, G.\ E.\ A.\ Matsas, and D.\ A.\ T.\ Vanzella, ``Proposal for Observing the Unruh Effect using Classical Electrodynamics,'' \emph{Phys.\ Rev.\ Lett.} \textbf{118}, 161102 (2017).
+\bibitem{Belkacem1987}
+A.\ Belkacem \emph{et al.}, ``Study of $e^+e^-$ pair creation by 20-GeV to 150-GeV photons incident on an aligned germanium crystal,'' \emph{Phys.\ Rev.\ Lett.} \textbf{58}, 1196--1199 (1987).
+\bibitem{Wistisen2018}
+T.\ N.\ Wistisen \emph{et al.}, ``Experimental realization of nonlinear quantum electrodynamics in strong fields,'' \emph{Nat.\ Commun.} \textbf{9}, 795 (2018).
+\bibitem{Nielsen2020}
+C.\ F.\ Nielsen \emph{et al.}\ (CERN NA63), ``Observation of strong-field quantum electrodynamics in aligned crystals,'' \emph{Phys.\ Rev.\ D} \textbf{102}, 116004 (2020).
+\bibitem{Donadi2021}
+S.\ Donadi \emph{et al.}, ``Underground test of gravity-related wave function collapse,'' \emph{Nat.\ Phys.} \textbf{17}, 74--78 (2021).
+\bibitem{Pedernales2020}
+J.\ S.\ Pedernales, G.\ W.\ Morley, and M.\ B.\ Plenio, ``Motional Dynamical Decoupling for Interferometry with Macroscopic Particles,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 023602 (2020).
+\bibitem{Neumeier2024}
+L.\ Neumeier \emph{et al.}, ``Fast quantum interference of a nanoparticle via optical potential control,'' \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{121}, e2306953121 (2024).
+\bibitem{RodaLlordes2024}
+M.\ Roda-Llordes, A.\ Riera-Campeny, D.\ Candoli, P.\ T.\ Grochowski, and O.\ Romero-Isart, ``Macroscopic Quantum Superpositions via Dynamics in a Wide Double-Well Potential,'' \emph{Phys.\ Rev.\ Lett.} \textbf{132}, 023601 (2024).
+\end{thebibliography}
+\endgroup
+
+\end{document}

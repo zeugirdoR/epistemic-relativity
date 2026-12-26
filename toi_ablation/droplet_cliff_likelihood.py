@@ -152,13 +152,65 @@ def visibility_Droplet_Ib(
     CPTP Version B C^{1,1} threshold-cliff master equation:
       Gamma_Drop(Delta) = (1 / (hbar * E_crit)) * [E_G(Delta) - E_crit]_+^2
       V_Ib(Delta)       = V_env(Delta) * exp(-Gamma_Drop(Delta) * T).
-    If E_crit_eV is None, defaults to the zero-free-parameter Reading I value 2 * hbar / T.
+    If E_crit_eV is None, defaults to the zero-free-parameter causal Reading I law:
+      gamma_causal(t) = (E_G(Delta(t)) / hbar) * [S(t) - 2]_+ >= 0,
+      S(t) = (1/hbar) * int_0^t E_G(Delta(tau)) dtau,
+    which integrates identically on constant Delta to exp(-(1/2)[E_G*T/hbar - 2]_+^2)
+    with ZERO dependence on future hold time T!
     """
     eg = E_G_uniform_sphere(m_kg, R_m, Delta_m)
     ec_J = (2.0 * HBAR / T_s) if (E_crit_eV is None) else (E_crit_eV * E_CHG)
     excess = np.maximum(0.0, eg - ec_J)
     gamma_T = (T_s / (HBAR * ec_J)) * (excess**2)
     return visibility_env(Delta_m, V0, c2_m_inv2) * np.exp(-gamma_T)
+
+
+def visibility_Droplet_Ib_causal_trajectory(
+    Delta_max_m: np.ndarray,
+    m_kg: float,
+    R_m: float,
+    T_s: float,
+    profile: str = "square",
+    S_crit: float = 2.0,
+    V0: float = 1.0,
+    c2_m_inv2: float = 0.0,
+    n_quad: int = 200,
+) -> np.ndarray:
+    """
+    Strictly causal, future-independent, CP-divisible Version B visibility for ANY
+    ramped interferometer trajectory Delta(t) = Delta_max * f(t / T):
+      gamma_causal(t) = (E_G(Delta(t)) / hbar) * [S(t) - S_crit]_+ >= 0
+      S(T) = (T / hbar) * int_0^1 E_G(Delta_max * f(u)) du
+      V(Delta_max) = V_env(Delta_max) * exp(-0.5 * [S(T) - S_crit]_+^2).
+
+    Supported profiles:
+      - 'square':     f(u) = 1
+      - 'catapult':   5% linear ramp, 90% hold, 5% recompression (Neumeier/Roda-Llordes)
+      - 'parabolic':  f(u) = 4 u (1 - u) (constant-acceleration Stern-Gerlach)
+      - 'sin2':       f(u) = sin^2(pi u) (diamagnetic harmonic swing)
+      - 'triangular': f(u) = 1 - |2 u - 1|
+    """
+    u = np.linspace(0.0, 1.0, n_quad)
+    if profile == "square":
+        f_u = np.ones_like(u)
+    elif profile == "catapult":
+        f_u = np.minimum(1.0, np.minimum(u / 0.05, (1.0 - u) / 0.05))
+    elif profile == "parabolic":
+        f_u = 4.0 * u * (1.0 - u)
+    elif profile == "sin2":
+        f_u = np.sin(math.pi * u) ** 2
+    elif profile == "triangular":
+        f_u = 1.0 - np.abs(2.0 * u - 1.0)
+    else:
+        raise ValueError(f"Unknown trajectory profile: {profile}")
+
+    D_arr = np.asarray(Delta_max_m, dtype=float)
+    S_tot = np.empty_like(D_arr)
+    for idx, dmax in enumerate(D_arr):
+        eg_t = E_G_uniform_sphere(m_kg, R_m, dmax * f_u)
+        S_tot[idx] = float(np.trapezoid(eg_t, u)) * T_s / HBAR if hasattr(np, "trapezoid") else float(np.trapz(eg_t, u)) * T_s / HBAR
+    gamma_int = 0.5 * np.maximum(0.0, S_tot - S_crit) ** 2
+    return visibility_env(D_arr, V0, c2_m_inv2) * np.exp(-gamma_int)
 
 
 # =============================================================================

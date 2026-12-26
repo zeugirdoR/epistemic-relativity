@@ -1,0 +1,1 @@
+free   V=10MV L/zt=1.0 x=2.0: Pc[Doppler band]=0.175  Pc[nu/3..3nu]=0.515  Pc[all computed]=0.047   tanh(x/2)=0.762   N+[band]/(u0/2c)^2=1.069e+00  N0[band]=3.509e+00

@@ -1,0 +1,2 @@
+plates V=10MV L/zt=2.0 x=1.0: Pc[Doppler band]=0.049  Pc[nu/3..3nu]=0.122  Pc[all computed]=0.095   tanh(x/2)=0.462   N+[band]/(u0/2c)^2=3.129e+00  N0[band]=3.863e-01
+plates V=10MV L/zt=2.0 x=2.0: Pc[Doppler band]=0.123  Pc[nu/3..3nu]=0.381  Pc[all computed]=0.073   tanh(x/2)=0.762   N+[band]/(u0/2c)^2=1.507e+00  N0[band]=3.872e-01
