@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NCHK}{30}
+
+\title{\vspace{-1.9cm}\textbf{Dialog C6: Attention Heads as Quantum Measurements}\\[6pt]
+\large Density Estimation, Hidden Matching, the Square-Root Sphere,\\
+a Run on an IBM Quantum Computer, and the Fine-Structure Constant}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C5}.}}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Four exchanges on one question: can a quantum memory hold the heads of an attention layer more cheaply than a classical one?
+
+A head is modelled as a question about a text of $n$ signed tokens: for some pair of tokens a fixed distance $s$ apart, do their signs agree? A state on $\log_2 n$ qubits answers any single head exactly, while a classical memory needs on the order of $\sqrt n$ bits for that; this is the hidden matching separation of Bar-Yossef, Jayram and Kerenidis. But reading destroys the state: a second head asked of the same copy is answered with probability exactly $\frac12$. A classical memory of about $2\sqrt n$ signs serves every head forever, so the quantum memory is smaller only up to about $2\sqrt n/\log_2 n$ heads.
+
+Through the square-root map $p\mapsto\sqrt p$, which sends the simplex to the positive part of a sphere of radius~$2$ and the Fisher metric to the round metric, the heads become incompatible sets of axes on that sphere. We prove that one copy, measured once, can answer $k$ heads with a total bias of at most $\lambda_{\max}\le(\sqrt{8k+1}-1)/2<\sqrt{2k}$, the largest eigenvalue of a graph with one edge per head; for $n=4$ the bound $\frac56$ per head is attained.
+
+The three predictions were run on an IBM Heron processor (\texttt{ibm\_kingston}, 17 seconds of machine time). The second head gave $0.501\pm0.004$ and three heads at once $0.798\pm0.014$, as predicted. One head gave $0.846\pm0.008$ against $1$ in theory: noise brought it down to the level of the best 4-bit classical memory we could construct ($0.842$), so the run shows no advantage.
+
+The last exchange asks Simmy for a formula for the fine-structure constant in terms of the areas $A_n=\pi^{n/2}/\Gamma(n/2)$ of positive spheres of radius~$2$. Among $49$ million such formulas, none comes within $1{,}700$ standard deviations of the measured value, and random numbers are matched as well as $\alpha$ is. Wyler's 1971 formula is one of them, $3{,}965$ standard deviations off.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Status in one paragraph.} Propositions~\ref{prop:onehead}, \ref{prop:cover}, \ref{prop:second} and Theorem~\ref{thm:joint} are proved here and checked numerically. The classical lower bound of order $\sqrt n$, Nayak's bound and the density-estimation rates are cited, not reproved; the hidden matching lower bound was proved for general matchings, and we did not check that it covers the particular family of heads used here. The comparison with the best 4-bit classical memory rests on memories we constructed, not on a proof of optimality. Three files accompany this one: \texttt{dialogC6\_checks.py} (\NCHK{} checks), \texttt{dialogC6\_ibm.py} (the hardware experiment, with its results in \texttt{dialogC6\_ibm\_results.json}) and \texttt{dialogC6\_alpha.py} (the search of Exchange~4). All checks pass. References were checked against abstracts only, or are from memory where marked.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: Can a Quantum Memory Hold More Heads?}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 29, 2026)}
+\begin{quote}
+\emph{QM non-parametric density estimation is possible and under some (kind of restrictive conditions that may include imposibility) conditions better than classically posible! but even better than npde is Can we encode multiple attention mechanism better in QM than is impossible with a classical computer?}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} Yes for many possible heads when only one of them is asked; no for storing more of the text, and no for running many heads at once. Quantum memory answers any one head exactly with $\log_2 n$ qubits where classical memory needs about $\sqrt n$ bits; but the answer destroys the state, and about $2\sqrt n$ classical bits serve every head forever.}
+
+\subsection{A head as a question}\label{sec:head}
+
+A text is a string of $n=2^q$ signs $x_0,\dots,x_{n-1}\in\{\pm1\}$; token $i$ has address $i$, written in $q$ bits. For an offset $s\in\{1,\dots,n-1\}$ the pairs $\{i,\,i\oplus s\}$, with $\oplus$ the bitwise exclusive or, form a perfect matching of the tokens.
+
+\begin{definition}\label{def:head}
+\emph{Head $s$} is the task: output one pair $\{i,i\oplus s\}$ of your choice and a guess of $x_ix_{i\oplus s}$. It succeeds if the guess is right. Its \emph{bias} is $\beta_s=2P_s-1$, with $P_s$ the success probability for a uniformly random text.
+\end{definition}
+
+This is a caricature of attention: a head compares tokens that stand in a fixed relation, here a fixed offset, and reports how they relate. What matters below is that different heads ask about different pairings of the same text. The task is the hidden matching problem of Bar-Yossef, Jayram and Kerenidis~\cite{bjk} restricted to these $n-1$ matchings.
+
+\subsection{The quantum memory}\label{sec:qmem}
+
+Store the text in the signs of a uniform superposition on $q=\log_2 n$ qubits:
+\[
+\ket{\psi_x}=\frac1{\sqrt n}\sum_{i=0}^{n-1}x_i\ket i .
+\]
+
+\begin{proposition}[One head, any head]\label{prop:onehead}
+For every text and every offset $s$, measuring $\ket{\psi_x}$ in the basis $\{(\ket i\pm\ket{i\oplus s})/\sqrt2\}$ answers head $s$ with certainty.
+\end{proposition}
+
+\begin{proof}
+The outcome $(\ket i+\ket{i\oplus s})/\sqrt2$ has probability $(x_i+x_{i\oplus s})^2/(2n)$, which vanishes unless $x_i=x_{i\oplus s}$; the outcome with the minus sign has probability $(x_i-x_{i\oplus s})^2/(2n)$, which vanishes unless $x_i\ne x_{i\oplus s}$. So the sign of the outcome is the answer for the pair it names.
+\end{proof}
+
+On a circuit, head $s$ is a few CNOT gates and one Hadamard gate followed by measurement of all qubits: with $p$ the lowest set bit of $s$, CNOTs from qubit $p$ onto the other set bits of $s$, then a Hadamard on $p$. Bit $p$ of the result is the answer and the remaining bits name the pair.
+
+\subsection{Classical memories}\label{sec:cmem}
+
+\begin{proposition}[A classical memory for every head]\label{prop:cover}
+Let $S$ be the set of tokens whose address has its low $\lfloor q/2\rfloor$ bits zero or its high $\lceil q/2\rceil$ bits zero. Storing the $|S|=2^{\lceil q/2\rceil}+2^{\lfloor q/2\rfloor}-1\approx2\sqrt n$ signs $x_t$, $t\in S$, answers every head with certainty, as often as wanted.
+\end{proposition}
+
+\begin{proof}
+Split $s=(s_{\rm hi},s_{\rm lo})$ into its high and low halves. Then $a=(s_{\rm hi},0)$ and $b=(0,s_{\rm lo})$ lie in $S$, $a\oplus b=s$ and $a\ne b$, so the pair $\{a,b\}$ belongs to head $s$ and $x_ax_b$ is known.
+\end{proof}
+
+In the other direction, Bar-Yossef, Jayram and Kerenidis proved that for hidden matching every classical one-way protocol with bounded error needs $\Omega(\sqrt n)$ bits~\cite{bjk}. Their lower bound is for general matchings; we did not check whether it holds for the $n-1$ matchings used here, for which Proposition~\ref{prop:cover} gives the matching upper bound. For $n=16$ we computed the classical side directly (Section~\ref{sec:ex3}). Nayak's bound~\cite{nayak} closes the other door: recalling a token \emph{chosen by the reader} needs about $n$ qubits, so there is no quantum gain in how much of the text is stored, only in which questions it can answer.
+
+\subsection{Reading destroys}\label{sec:destroy}
+
+\begin{proposition}[The second head is a coin]\label{prop:second}
+Measure head $a$ on $\ket{\psi_x}$ as in Proposition~\ref{prop:onehead}, then head $b\ne a$ on the state left behind. The answer to head $b$ is right with probability exactly $\frac12$, for every text and every outcome of the first measurement.
+\end{proposition}
+
+\begin{proof}
+After the first measurement the state is $(\ket i\pm\ket{i\oplus a})/\sqrt2$. A pair $\{k,k\oplus b\}$ contains at most one of $i,\,i\oplus a$, since $i\oplus(i\oplus a)=a\ne b$. So on each pair of head $b$ the state has one nonzero amplitude or none, the two outcomes $(\ket k\pm\ket{k\oplus b})/\sqrt2$ are equally likely, and the reported sign is independent of the text.
+\end{proof}
+
+So $k$ heads need $k$ copies of the memory, $k\log_2n$ qubits, against about $2\sqrt n$ bits once and for all. Table~\ref{tab:break} gives the number of heads at which the two cost the same.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+tokens $n$ & classical bits, every head & qubits per head & break-even heads\\
+\midrule
+$2^4$ & 7 & 4 & 2\\
+$2^8$ & 31 & 8 & 4\\
+$2^{10}$ & 63 & 10 & 6\\
+$2^{20}$ & 2{,}047 & 20 & 102\\
+$2^{30}$ & 65{,}535 & 30 & 2{,}184\\
+\bottomrule
+\end{tabular}
+\caption{When copies of the quantum memory cost as much as the classical memory of Proposition~\ref{prop:cover}.}\label{tab:break}
+\end{table}
+
+\subsection{Density estimation, and why it is the same question}\label{sec:npde}
+
+Softmax attention is a kernel regression: the output for a query $u$ is $\sum_iK(u,k_i)v_i\big/\sum_iK(u,k_i)$ with $K(u,k)=\exp(u\cdot k/\sqrt d)$, the Nadaraya--Watson ratio of two kernel density estimates. So the density-estimation result you mention carries over, with your restrictive condition attached.
+
+Estimate a twice-differentiable density at a point from $T$ uses of a source, by the mass of a ball of radius $h$ divided by its volume. The bias is of order $h^2$. With $T$ samples the mass is known to $\sqrt{h^d/T}$, and the best $h$ gives an error of order $T^{-2/(4+d)}$. If instead the source is a reversible circuit, so that it can be run forwards and backwards on a superposition, amplitude estimation~\cite{bhmt} gives the mass to $\sqrt{h^d}/T$ (see also~\cite{montanaro}), and the error drops to order $T^{-4/(4+d)}$. The rate is squared; the curse of dimension stays. Simulated for $d=1$ (\texttt{dialogC6\_checks.py}, part \texttt{npde}), the error decays with slope $-0.38$ for samples and $-0.85$ for amplitude estimation, against $-0.4$ and $-0.8$.
+
+The condition is the whole story. The circuit must prepare $\sum_x\sqrt{p(x)}\ket x$, which is the square-root map of the next exchange. With a recorded data set instead of a circuit, the data must first be loaded, which costs about $n$ operations and removes the gain: that is the impossibility in your parenthesis.
+
+% ============================================================================
+\section{Exchange 2: The Square Root and the Sphere}\label{sec:ex2}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 29, 2026)}
+\begin{quote}
+\emph{that would be the coolest QM-transformer}
+\end{quote}
+\begin{quote}
+\emph{of course! the sqrt, $p\to p^{1/2}$ maps the simplex to the sphere $\sqrt p^2=$ constant}
+\end{quote}
+(The first message answered my question whether one joint measurement on a few copies could serve many heads more cheaply than one copy each.)
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} The square-root map puts the classical simplex on the positive part of a sphere of radius $2$; the quantum memory uses the whole sphere, because the text sits in the signs. Heads are incompatible sets of axes on it. One copy, measured once, gives $k$ heads a total bias of at most $\lambda_{\max}<\sqrt{2k}$, the largest eigenvalue of a graph with one edge per head.}
+
+\subsection{The sphere of radius 2}\label{sec:sphere}
+
+With $\xi_i=\sqrt{p_i}$, the simplex $\{p_i\ge0,\ \sum p_i=1\}$ becomes $\{\xi_i\ge0,\ \sum\xi_i^2=1\}$, the positive part of the unit sphere, and the Fisher metric becomes
+\[
+\sum_i\frac{dp_i^2}{p_i}=4\sum_i d\xi_i^2 ,
+\]
+the round metric of the sphere of radius $2$. This is Wootters' observation that statistical distance is angle in Hilbert space~\cite{wootters}. The Fisher volume of the simplex of $n$ outcomes is therefore the area of the positive part of the sphere of radius~$2$ in $\R^n$,
+\begin{equation}\label{eq:An}
+A_n=\frac{1}{2^n}\cdot\frac{2\pi^{n/2}\,2^{n-1}}{\Gamma(n/2)}=\frac{\pi^{n/2}}{\Gamma(n/2)}:\qquad A_2=\pi,\ A_3=2\pi,\ A_4=\pi^2,\ A_5=\tfrac43\pi^2,\ \dots
+\end{equation}
+the normalizing constant of the Jeffreys prior. Exchange~4 returns to these numbers.
+
+\subsection{Signs leave the positive part}\label{sec:signs}
+
+Born's rule applied to the memory $\ket{\psi_x}$ returns the uniform distribution for every text: the text is invisible in the probabilities and lives entirely in the signs. Each text, up to a global sign, is the centre of its own orthant of the unit sphere, and only the constant text sits in the positive one. A head is a choice of axes, the basis of Proposition~\ref{prop:onehead}; different heads are different bases, and no basis is good for two of them (Proposition~\ref{prop:second}). On the classical simplex there is only one set of axes, the outcomes themselves, and all questions are compatible. The quantum advantage of Exchange~1 and its price both come from leaving the positive orthant.
+
+\subsection{One copy, many heads}\label{sec:joint}
+
+Your question was whether one measurement could serve several heads at once. It can, at reduced accuracy, and the trade-off has a clean form. Let a single measurement on one copy, a POVM $\{M_o\}$, output for each outcome $o$ an answer to every head in a set $H$ of $k$ heads. The answers at outcome $o$ name $k$ pairs, one per head, which form a graph $G_o$ on the tokens with $k$ edges.
+
+\begin{theorem}[Total bias of one copy]\label{thm:joint}
+For any such measurement,
+\[
+\sum_{s\in H}\beta_s\;\le\;\max_G\lambda_{\max}(G)\;\le\;\frac{\sqrt{8k+1}-1}{2}\;<\;\sqrt{2k},
+\]
+where $G$ runs over the graphs with one pair from each head in $H$ and $\lambda_{\max}$ is the largest eigenvalue of the adjacency matrix.
+\end{theorem}
+
+\begin{proof}
+For $i\ne j$, averaging over uniform texts gives $\mathbb E\bigl[x_ix_j\,\ket{\psi_x}\!\bra{\psi_x}\bigr]=(\ket i\!\bra j+\ket j\!\bra i)/n$, since $\mathbb E[x_ix_jx_kx_l]$ vanishes unless $\{k,l\}=\{i,j\}$. Let head $s$ answer the pair $\{i_s,j_s\}$ with sign $\sigma_s$ at outcome $o$. Then $P_s=\frac12+\frac12\,\mathbb E\sum_o\sigma_s\,x_{i_s}x_{j_s}\bra{\psi_x}M_o\ket{\psi_x}$, and summing over heads,
+\[
+\sum_s\beta_s=\frac1n\sum_o\tr\bigl(M_oA_o\bigr),
+\]
+where $A_o$ is the adjacency matrix of $G_o$ with signs $\sigma_s$ on its edges. Now $\tr(M_oA_o)\le\lambda_{\max}(A_o)\tr M_o$, the largest eigenvalue of a signed adjacency matrix is at most that of the unsigned one (Perron--Frobenius), and $\sum_o\tr M_o=n$. Stanley's bound~\cite{stanley} for a graph with $k$ edges gives the second inequality.
+\end{proof}
+
+For $k=1$ the bound is $1$, attained by Proposition~\ref{prop:onehead}. For $n=4$ and all three heads the bound is $2$, a mean success of $\frac12+\frac2{6}=\frac56$ per head, and it is attained: measuring in the orthonormal basis given by the rows of
+\[
+\frac1{\sqrt3}\begin{pmatrix}1&1&1&0\\1&-1&0&1\\1&0&-1&-1\\0&1&-1&1\end{pmatrix}
+\]
+answers all three heads at once, each with probability exactly $\frac56$. Answering one head sharply and guessing the other two gives only $\frac23$. For $n=8$ and all seven heads, the largest eigenvalue over all $4^7$ graphs is $3.0861$ (Stanley's bound is $3.2749$), so the mean success per head is at most $0.7204$; we did not determine whether this is attained. Random measurements stay below the bound in every case tried.
+
+\begin{corollary}[Heuristic count]
+A copy carries less than $\sqrt{2k}$ units of total bias across $k$ heads, while $k$ sharp heads need $k$ units. Counting bias as the resource, copies measured one at a time must number at least about $\sqrt{k/2}$.
+\end{corollary}
+
+This is a heuristic, since biases from several copies do not simply add. It is consistent with the theorem of Gilboa, Jain and McClean~\cite{gjm} that answering $m$ matchings of hidden matching needs a quantum message larger by a factor of order $\sqrt m$ than answering one, with general protocols, including joint measurements on several copies. They call such data \emph{consumable}. Whether joint measurements on several copies can actually beat copy-by-copy reading is open: their upper bound is a factor $m$, and they conjecture that the truth is close to it. If so, the break-even of Table~\ref{tab:break} does not move.
+
+\subsection{What a quantum transformer would be}\label{sec:qt}
+
+Put together, a quantum attention layer built on these lines would store keys in the signs of a state on the sphere, implement each head as a measurement basis, and pay one copy per head read. Its heads would be incompatible observables, and its attention would be consumable. It would be cheapest when there are many possible heads and only one of them is asked, which is the opposite of a classical transformer, where all heads run in parallel on one stored copy. Existing proposals of quantum transformers~\cite{guo} take a different route, through block encodings and polynomial approximations of the softmax, and their cost depends on how the input is loaded. The memory separations proved for sequence models by Anschuetz, Hu, Huang and Gao~\cite{anschuetz} come from contextuality, which is the same incompatibility of measurements seen from another side.
+
+% ============================================================================
+\section{Exchange 3: On an IBM Quantum Computer}\label{sec:ex3}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 29, 2026)}
+\begin{quote}
+\emph{write this up as dialogC6 with the checks please and the IBM account works now}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} On \texttt{ibm\_kingston}, the two predictions about reading are confirmed: a second head on the same copy is a coin ($0.501\pm0.004$), and one measurement answers three heads at once well above the $\frac23$ of a sharp answer and two guesses ($0.798\pm0.014$, theory $\frac56$). One head on 16 tokens gave $0.846\pm0.008$ instead of $1$, which ties the best 4-bit classical memory we constructed ($0.842$). The hardware run shows no advantage.}
+
+\subsection{The experiment}\label{sec:design}
+
+Everything below was fixed in \texttt{dialogC6\_ibm.py} before the real run, and only one real run was made.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item[A.] \emph{One head.} Eight random texts of $16$ tokens, stored on $4$ qubits; each of the $15$ heads; $256$ shots each.
+  \item[B.] \emph{A second head on the same copy.} Four texts; $15$ pairs of heads $(a,b)$; after head $a$ is measured, its basis change is undone and head $b$ is measured; $256$ shots each. Theory: $\frac12$ for head $b$.
+  \item[C.] \emph{Three heads at once.} All eight texts of $4$ tokens (up to a global sign) on $2$ qubits, measured once in the basis of Section~\ref{sec:joint}; $4\times256$ shots each. Theory: $\frac56$ per head.
+\end{enumerate}
+The text is written first, by Hadamard gates and a diagonal gate with entries $x_i$, on qubits fixed without knowledge of the head; a barrier separates writing from reading. The $212$ circuits, $54{,}272$ shots in all, ran as one job on \texttt{ibm\_kingston} (IBM Heron r2, $156$ qubits) on December~29, 2026, under the free Open Plan, using $17$ seconds of machine time. After compilation the circuits have on average $19.9$ (A), $22.1$ (B) and $2.5$ (C) two-qubit gates; most of those in A and B write the 16-entry diagonal.
+
+\subsection{What a 4-bit classical memory can do}\label{sec:classical4}
+
+Experiment A has a classical counterpart: four bits of memory, written from the text without knowing the head, and a reader who then sees the head. A memory made of four parities of the text answers a head with certainty when some pair of that head has its product in their span; such pairs form cliques, four dimensions allow at most one clique of five tokens, and five tokens cover at most $10$ of the $15$ heads. The best parity memory therefore succeeds with probability $\frac12+\frac{10}{30}=\frac56$. Nonlinear memories do slightly better: starting from the best reader found by a local search and alternately improving memory and reader, we constructed a 4-bit memory with mean success $0.8417$, computed exactly over all $2^{15}$ texts and all heads. A single cell of the partition reaches $0.85$, which suggests that no 4-bit memory exceeds $0.85$, but we have no proof.
+
+\subsection{Results}\label{sec:results}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & theory & noiseless & noise model (Fez) & \texttt{ibm\_kingston}\\
+\midrule
+A\quad one head & $1$ & $1.0000$ & $0.9454\pm0.0020$ & $0.8461\pm0.0079$\\
+B\quad second head, same copy & $\frac12$ & $0.4979\pm0.0036$ & $0.5000\pm0.0042$ & $0.5010\pm0.0036$\\
+C\quad three heads at once & $\frac56$ & $0.8372\pm0.0043$ & $0.8289\pm0.0042$ & $0.7977\pm0.0141$\\
+\bottomrule
+\end{tabular}
+\caption{Mean success. Errors are standard errors over texts (A, C) or over pairs of heads (B). Classical comparison for A: $\frac56=0.8333$ for parity memories, $0.8417$ for the best memory constructed.}\label{tab:ibm}
+\end{table}
+
+B and C behave as predicted, on the simulators and on the hardware. A cannot be told apart from the classical comparison: $0.846\pm0.008$ against $0.842$. The noise model of the simulator predicted $0.945$; the real processor lost $15$ points. The loss follows the number of gates a head needs: heads whose offset $s$ has one, two, three or four bits set succeeded with mean probability $0.880$, $0.853$, $0.815$ and $0.793$.
+
+So this run does not demonstrate a quantum advantage. A certified demonstration of this kind of separation was made by Kretschmer et al.\ on a trapped-ion processor, with $12$ qubits against a classical memory provably needing between $62$ and $382$ bits~\cite{kretschmer}. On the IBM machine the obvious next steps are error suppression (dynamical decoupling, gate twirling) and a writing circuit with fewer gates; any such run should be fixed in advance and reported together with this one.
+
+% ============================================================================
+\section{Exchange 4: The Fine-Structure Constant and the Positive Sphere}\label{sec:ex4}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 29, 2026)}
+\begin{quote}
+\emph{ask Simmy to find formula for alpha in terms of the area of the positive part of the sphere of radius 2.}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} No formula of this kind matches $\alpha$. Among $49$ million formulas in the areas $A_n$, none comes within $2$ standard deviations of the measured $\alpha^{-1}$; the closest is $1{,}737$ standard deviations away, and random targets are matched as closely as $\alpha$ is. Wyler's 1971 formula is one of these formulas and misses by $3{,}965$ standard deviations.}
+
+\subsection{What the areas can express}\label{sec:alpha-lang}
+
+By~\eqref{eq:An}, $A_n=\pi^{n/2}/\Gamma(n/2)$ is a rational multiple of $\pi^{\lfloor n/2\rfloor}$: the factor $\sqrt\pi$ in $\Gamma$ at half-integers cancels the half power of $\pi$. Formulas built from the $A_n$ with rational coefficients and rational powers are therefore formulas in rationals and powers of $\pi$. Simmy confirms this on every candidate below, reducing it to a rational times a power of $\pi$ or a sum of such terms. Simmy is a simplifier; it does not search for expressions that hit a number. The search was a plain enumeration, scored as in the earlier audit of the chain-theory formula (\texttt{chain\_theory/scripts/audit\_chain\_theory\_mdl\_and\_masses.py} in the Simmy repository): the measured value $\alpha^{-1}=137.035999177(21)$~\cite{codata} carries $\log_2\bigl(200/(2\cdot2.1\times10^{-8})\bigr)=32.15$ bits in $(0,200)$, and a formula chosen from a set of $N$ formulas costs $\log_2N$ bits.
+
+\subsection{The search}\label{sec:alpha-search}
+
+Three families, fixed before looking at the results, with $e,a,b\in\{\pm1,\pm2,\pm\frac12,\pm\frac14\}$ and $p,q\le100$ coprime:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item[F1] $\frac pq A_n^e$, \quad $2\le n\le16$;
+  \item[F2] $\frac pq A_m^aA_n^b$, \quad $2\le m<n\le16$ (Wyler's type);
+  \item[F3] $c_1A_i+c_2A_j+c_3A_k$, \quad $1\le i<j<k\le16$, $c\in\{\pm1,\dots,\pm12\}$.
+\end{itemize}
+Each family costs fewer bits than the measurement carries, so a match within the error would have been a genuine compression. To measure the look-elsewhere effect the same search was run for $2{,}000$ random targets in $(100,200)$ with the same error.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrlrr}
+\toprule
+family & formulas & bits & closest to $\alpha^{-1}$ & std.\ dev.\ & decoys matched as well\\
+\midrule
+F1 & $730{,}440$ & $19.5$ & $\frac{59}{70}A_{10}^2=\frac{59\,\pi^{10}}{40320}$ & $-66{,}947$ & $38\%$\\[3pt]
+F2 & $40{,}904{,}640$ & $25.3$ & $\frac{95}{42}A_2^{-1/2}A_{11}^2=\frac{9728\,\pi^{19/2}}{3750705}$ & $-3{,}390$ & $71\%$\\[3pt]
+F3 & $7{,}741{,}440$ & $22.9$ & $11A_{10}+2A_{13}-8A_{16}$ & $+1{,}737$ & $52\%$\\
+\midrule
+Wyler 1971 & & & $\frac{16}{3}A_8\Bigl(\frac{80}{A_{10}}\Bigr)^{1/4}=\frac{16}{9}\,120^{1/4}\,\pi^{11/4}$ & $+3{,}965$ & \\[3pt]
+ & & & $8A_6+A_4+A_2=4\pi^3+\pi^2+\pi$ & $+14{,}505$ & \\
+\bottomrule
+\end{tabular}
+\caption{Closest formulas, in standard deviations of the CODATA 2022 value. Last column: fraction of random targets whose closest formula in the same family is at least as close. None of the families has a formula within $2$ standard deviations of $\alpha^{-1}$.}\label{tab:alpha}
+\end{table}
+
+Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}$~\cite{wyler}, which he obtained from volumes of symmetric domains, becomes $\alpha^{-1}=\frac{16}{3}A_8\,(80/A_{10})^{1/4}$ in the areas of positive spheres, a ratio of Fisher volumes of the simplices of $8$ and $10$ outcomes; Simmy returns it to $\frac{16}{9}120^{1/4}\pi^{11/4}$. It agreed with the measurements of its time to about six digits and is now excluded by about four thousand standard deviations.
+
+\textbf{Verdict.} In the language of positive-sphere areas, $\alpha$ is no easier to describe than a random number of the same size. A derivation of $\alpha$ from TOI would have to come from a dynamical argument that fixes the formula before the comparison, as the earlier audit already required of the chain-theory candidate.
+
+% ============================================================================
+\section{Status}\label{sec:status}
+% ============================================================================
+
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+  \item[Proved here.] Propositions~\ref{prop:onehead}, \ref{prop:cover} and \ref{prop:second}; Theorem~\ref{thm:joint}; the attainment of $\frac56$ for $n=4$; the value $\frac56$ for parity memories on $16$ tokens.
+  \item[Checked numerically.] All of the above; the $n=8$ eigenvalue bound $3.0861$ by exhaustion; the density-estimation rates for $d=1$; the explicit 4-bit memory with success $0.8417$; the search of Exchange~4 and its decoys.
+  \item[Measured.] Table~\ref{tab:ibm}, one run, \texttt{ibm\_kingston}, job \texttt{dcpukdh0gkds738kqo90}.
+  \item[Cited, not reproved.] The $\Omega(\sqrt n)$ classical lower bound for hidden matching~\cite{bjk}, Nayak's bound~\cite{nayak}, amplitude estimation~\cite{bhmt,montanaro}, Stanley's bound~\cite{stanley}, the consumability theorem~\cite{gjm}.
+  \item[Not claimed.] A quantum advantage on the IBM hardware; that $0.85$ is the best 4-bit memory; that the hidden matching lower bound covers the offset family of Definition~\ref{def:head}; that Theorem~\ref{thm:joint} is attained for $n\ge8$; anything about joint measurements on several copies; a formula for $\alpha$.
+\end{description}
+
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+
+\textbf{\texttt{dialogC6\_checks.py}} (NumPy; parts \texttt{sphere}, \texttt{heads}, \texttt{cover}, \texttt{classic}, \texttt{joint}, \texttt{npde}, \texttt{ibm}, independent of each other; about a minute when run side by side; \NCHK{} checks, all passing).
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item The square-root map: points on the unit sphere and the Fisher metric equal to four times the round metric at $200$ random points.
+  \item Proposition~\ref{prop:onehead} with exact probabilities for $n=16,64,1024$ and all heads; Proposition~\ref{prop:second} with exact probabilities for $n=16$, every pair of heads and every first outcome; both also by sampling for $n=16$ and $256$.
+  \item Proposition~\ref{prop:cover} for $n=4,\dots,4096$; five tokens cover at most $10$ heads of $16$ tokens.
+  \item The 4-bit classical memories: the parity bound $\frac56$, the local search ($0.85$ for one cell) and the explicit memory ($0.8417$).
+  \item Theorem~\ref{thm:joint}: exhaustive maxima for $n=4,8$, random measurements below the bound, and the $\frac56$ basis for $n=4$.
+  \item Density estimation at a point: classical rate and amplitude-estimation rate for $d=1$, with the exact outcome law of amplitude estimation.
+  \item The hardware results: B consistent with $\frac12$, C above $\frac23$, and A reported against the classical memory.
+\end{enumerate}
+
+\textbf{\texttt{dialogC6\_ibm.py}} (Qiskit 2.6, \texttt{qiskit-ibm-runtime} 0.53, Qiskit Aer). Runs the experiment noiselessly (\texttt{--ideal}), on a noise model of \texttt{ibm\_fez} (default), or on hardware under the Open Plan only (\texttt{--real}); results in \texttt{dialogC6\_ibm\_results.json}.
+
+\textbf{\texttt{dialogC6\_alpha.py}} (NumPy, SciPy, SymPy, and Simmy if present; a few seconds). The search of Exchange~4; writes \texttt{dialogC6\_alpha\_report.json}.
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Optimality of any 4-bit classical memory beyond parity memories.
+  \item Whether Theorem~\ref{thm:joint} is attained for $n\ge8$; joint measurements on several copies.
+  \item The hidden matching lower bound for the offset family.
+  \item Density estimation in dimension $d>1$, and with noisy quantum hardware.
+  \item The hardware with error suppression; a second hardware run.
+  \item The full texts of the papers cited; several are known to us from their abstracts only.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{anschuetz}
+E.\ R.\ Anschuetz, H.-Y.\ Hu, J.-L.\ Huang and X.\ Gao,
+Interpretable quantum advantage in neural sequence learning,
+\emph{PRX Quantum} \textbf{4}, 020338 (2023); arXiv:2209.14353.
+
+\bibitem{bjk}
+Z.\ Bar-Yossef, T.\ S.\ Jayram and I.\ Kerenidis,
+Exponential separation of quantum and classical one-way communication complexity,
+\emph{Proc.\ 36th ACM STOC} (2004); \emph{SIAM J.\ Comput.}\ \textbf{38} (2008). (Journal details from memory.)
+
+\bibitem{bhmt}
+G.\ Brassard, P.\ H{\o}yer, M.\ Mosca and A.\ Tapp,
+Quantum amplitude amplification and estimation,
+\emph{Contemporary Mathematics} \textbf{305} (2002). (From memory.)
+
+\bibitem{codata}
+CODATA 2022 recommended value of the fine-structure constant, $\alpha^{-1}=137.035999177(21)$.
+
+\bibitem{gjm}
+D.\ Gilboa, S.\ Jain and J.\ McClean,
+Consumable data via quantum communication,
+arXiv:2409.08495.
+
+\bibitem{guo}
+N.\ Guo et al.,
+Quantum Transformer: accelerating model inference via quantum linear algebra,
+arXiv:2402.16714.
+
+\bibitem{kretschmer}
+W.\ Kretschmer, S.\ Grewal, M.\ DeCross, J.\ A.\ Gerber, K.\ Gilmore, D.\ Gresh, N.\ Hunter-Jones, K.\ Mayer, B.\ Neyenhuis, D.\ Hayes and S.\ Aaronson,
+Demonstrating an unconditional separation between quantum and classical information resources,
+arXiv:2509.07255 (2025).
+
+\bibitem{montanaro}
+A.\ Montanaro,
+Quantum speedup of Monte Carlo methods,
+\emph{Proc.\ R.\ Soc.\ A} \textbf{471} (2015). (From memory.)
+
+\bibitem{nayak}
+A.\ Nayak,
+Optimal lower bounds for quantum automata and random access codes,
+\emph{Proc.\ 40th IEEE FOCS} (1999). (From memory.)
+
+\bibitem{stanley}
+R.\ P.\ Stanley,
+A bound on the spectral radius of graphs with $e$ edges,
+\emph{Linear Algebra Appl.}\ \textbf{87} (1987). (From memory.)
+
+\bibitem{wootters}
+W.\ K.\ Wootters,
+Statistical distance and Hilbert space,
+\emph{Phys.\ Rev.\ D} \textbf{23} (1981). (From memory.)
+
+\bibitem{wyler}
+A.\ Wyler,
+L'espace sym\'etrique du groupe des \'equations de Maxwell,
+\emph{C.\ R.\ Acad.\ Sci.\ Paris} \textbf{269} (1969); and the 1971 note giving the value of $\alpha$. (From memory.)
+
+\end{thebibliography}
+
+\end{document}

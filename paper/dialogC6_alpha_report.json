@@ -1,0 +1,77 @@
+{
+ "data_bits": 32.148891620982226,
+ "families": {
+  "F1 one area": {
+   "box": 730440,
+   "box_bits": 19.478406246086333,
+   "net_margin_bits_if_hit": 12.670485374895893,
+   "best": "(59/70) A10^2",
+   "best_value": 137.03459328097455,
+   "best_z": -66947.42978381674,
+   "hits_within_2sigma": 0,
+   "decoys_with_hit_within_2sigma": 0.0,
+   "fraction_of_decoys_matched_at_least_as_well": 0.3845,
+   "decoy_median_best_z": 95766.67139367061
+  },
+  "F2 two areas": {
+   "box": 40904640,
+   "box_bits": 25.28576116814394,
+   "net_margin_bits_if_hit": 6.863130452838288,
+   "best": "(95/42) A2^(-1/2) A11^2",
+   "best_value": 137.03592798303168,
+   "best_z": -3390.1889678201683,
+   "hits_within_2sigma": 0,
+   "decoys_with_hit_within_2sigma": 0.0,
+   "fraction_of_decoys_matched_at_least_as_well": 0.7145,
+   "decoy_median_best_z": 1915.3496180836426
+  },
+  "F3 three-area sums": {
+   "box": 7741440,
+   "box_bits": 22.884170519108434,
+   "net_margin_bits_if_hit": 9.264721101873793,
+   "best": "11 A10 + 2 A13 + -8 A16",
+   "best_value": 137.03603566246747,
+   "best_z": 1737.4032124518549,
+   "hits_within_2sigma": 0,
+   "decoys_with_hit_within_2sigma": 0.0005,
+   "fraction_of_decoys_matched_at_least_as_well": 0.5245,
+   "decoy_median_best_z": 1627.4084806528185
+  }
+ },
+ "wyler": {
+  "form": "(16/3) A8 (80/A10)^(1/4)",
+  "value": 137.03608244816436,
+  "z": 3965.2935408000867
+ },
+ "pi_sum": {
+  "form": "8 A6 + A4 + A2 = 4 pi^3 + pi^2 + pi",
+  "value": 137.03630377587842,
+  "z": 14504.708495960153
+ },
+ "simmy": [
+  {
+   "formula": "11 A10 + 2 A13 + -8 A16",
+   "input": "-pi^8/630 + 128*pi^6/10395 + 11*pi^5/24",
+   "simmy": "pi^8*(-1/630) + pi^6*(128/10395) + pi^5*(11/24)",
+   "size": 29.0
+  },
+  {
+   "formula": "(95/42) A2^(-1/2) A11^2",
+   "input": "9728*pi^(19/2)/3750705",
+   "simmy": "pi^(19/2)*(9728/3750705)",
+   "size": 18.0
+  },
+  {
+   "formula": "(59/70) A10^2",
+   "input": "59*pi^10/40320",
+   "simmy": "pi^10*(59/40320)",
+   "size": 12.0
+  },
+  {
+   "formula": "(16/3) A8 (80/A10)^(1/4)",
+   "input": "16*120^(1/4)*pi^(11/4)/9",
+   "simmy": "120^(1/4)*pi^(11/4)*(16/9)",
+   "size": 17.0
+  }
+ ]
+}
