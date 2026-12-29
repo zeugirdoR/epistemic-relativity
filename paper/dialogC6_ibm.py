@@ -8,6 +8,8 @@
                                      the second real run (results under "real_suppressed")
   python dialogC6_ibm.py --graph [--ideal | --real --backend ibm_kingston]
                                      the third experiment, graph-state texts (results under "..._graph")
+  python dialogC6_ibm.py --more [--ideal | --real --backend ibm_kingston]
+                                     the fourth experiment, more tokens (results under "..._more")
 
 Second run, fixed before it was made: the same circuits, compiled the same way (same transpiler seed; the layout
 can differ if the calibration changed), on the same machine as the first run, ibm_kingston, with dynamical decoupling (XY4) and Pauli twirling of gates and measurements switched on.
@@ -24,6 +26,19 @@ part a (the best memory constructed) and 0.85 for the best single cell (a sugges
 An advantage for this family is claimed only if the mean success exceeds 0.85 by more than 3 standard errors over
 texts. Graph-state texts carry 10 bits, not 16: for large n a classical memory of about (log2 n)^2 / 2 bits holds a
 whole quadratic text, so for this family the separation is at most polynomial, unlike hidden matching.
+
+Fourth run, fixed before it was made (more tokens), one job on ibm_kingston, no error suppression, 256 shots:
+  R5  random texts of 32 tokens on 5 qubits, 6 texts (seed 20261229), all 31 heads; writer = the best of
+      transpiler seeds 0-3 by (two-qubit gates of writing) + (estimated mean cost of reading over heads).
+      Expected to fail: writing needs about 38 two-qubit gates (most random texts need about n of them).
+  G5  graph-state texts of 32 tokens on 5 qubits, 6 texts, all 31 heads; layout as in G.
+  G6  graph-state texts of 64 tokens on 6 qubits, 4 texts, all 63 heads; layout as in G.
+Classical bars (best values found by the searches of this dialog, q-bit memories, q = number of qubits):
+  R5 0.805  (parity memory 15/31 heads = 0.742 exactly; best memory found 0.768; best single cell 0.805, sampled)
+  G5 0.802  (linear-part memory 0.742 exactly, also the best memory found; best single cell 0.802, all texts)
+  G6 0.78   (linear-part memory 21/63 heads = 0.667 exactly; best memory found 0.711; best single cell 0.763 after
+             a short search, rounded up to 0.78)
+An advantage for a family is claimed only if its mean success exceeds its bar by more than 3 standard errors over texts.
 
 Fixed before the first real run:
   A  one head.    8 random texts of 16 tokens, 4 qubits, all 15 heads, 256 shots each. Compare the mean success
@@ -60,6 +75,25 @@ def graph_bits(a, b):
 
 
 TEXTS_G = [graph_bits(a, b) for a, b in GRAPHS]
+rm = np.random.default_rng(20261229)
+MORE = {"R5": (5, [np.concatenate([[0], rm.integers(0, 2, 31)]) for _ in range(6)])}
+for fam, q_, T_ in (("G5", 5, 6), ("G6", 6, 4)):
+    gp = list(itertools.combinations(range(q_), 2)); gl = []
+    for _ in range(T_):
+        ga, gb = rm.integers(0, 2, q_), rm.integers(0, 2, len(gp))
+        gl.append(((ga, gb), np.array([(sum(int(ga[j]) * (i >> j & 1) for j in range(q_)) + sum(int(e) * (i >> u & 1) * (i >> v & 1) for (u, v), e in zip(gp, gb))) % 2 for i in range(2 ** q_)])))
+    MORE[fam] = (q_, gl)
+BARS = {"R5": 0.805, "G5": 0.802, "G6": 0.78}
+
+
+def read_q(q_, s):
+    qr = QuantumRegister(q_); cr = ClassicalRegister(q_, "head0"); c = QuantumCircuit(qr, cr); b = [k for k in range(q_) if s >> k & 1]
+    for k in b[1:]: c.cx(qr[b[0]], qr[k])
+    c.h(qr[b[0]]); c.measure(qr, cr); return c
+
+
+def more_text(fam, t):
+    q_, L = MORE[fam]; return L[t] if fam == "R5" else L[t][1]
 
 
 def write_graph(a, b):
@@ -105,6 +139,28 @@ def jobs(backend, graph=False):
         layout = w.layout.final_index_layout(); rd = pm(layout).run(reader); full = rd.copy_empty_like()
         full.compose(w, qubits=range(w.num_qubits), inplace=True); full.barrier(layout)
         full.compose(rd, qubits=range(rd.num_qubits), clbits=range(rd.num_clbits), inplace=True); return full
+    if graph == "more":
+        dist = np.asarray(backend.coupling_map.distance_matrix); c2 = lambda u, v: 1 + 3 * (dist[u, v] - 1); out = []
+        for fam in ("R5", "G5", "G6"):
+            q_, L = MORE[fam]; n_ = 2 ** q_; gp = list(itertools.combinations(range(q_), 2))
+            rd = lambda pr: np.mean([sum(c2(pr[(s & -s).bit_length() - 1], pr[k]) for k in range(q_) if s >> k & 1 and k != (s & -s).bit_length() - 1) for s in range(1, n_)])
+            if fam != "R5":
+                probe = QuantumCircuit(q_)
+                for u, v in gp: probe.cz(u, v)
+                phys = pm().run(probe).layout.initial_index_layout(filter_ancillas=True)
+            for t in range(len(L)):
+                if fam == "R5":
+                    w = min((pm(seed=sd).run(write(L[t])) for sd in range(4)), key=lambda c: twoq(c) + rd(c.layout.final_index_layout()))
+                else:
+                    (ga, gb), _ = L[t]; c = QuantumCircuit(q_); c.h(range(q_))
+                    for j in range(q_):
+                        if ga[j]: c.z(j)
+                    for (u, v), e in zip(gp, gb):
+                        if e: c.cz(u, v)
+                    perm = min(itertools.permutations(phys), key=lambda pr: sum(c2(pr[u], pr[v]) for (u, v), e in zip(gp, gb) if e) + rd(pr))
+                    w = pm(list(perm)).run(c)
+                for s in range(1, n_): out.append(((fam, t, s), join(w, read_q(q_, s)), 256))
+        return out
     if graph:
         dist = np.asarray(backend.coupling_map.distance_matrix)
         probe = QuantumCircuit(4)
@@ -131,10 +187,12 @@ def jobs(backend, graph=False):
 
 
 def score(tags, result):
-    A = np.zeros((8, 16)); B1 = []; B2 = []; C = np.zeros((8, 4)); G = np.zeros((16, 16)); seen = set()
+    A = np.zeros((8, 16)); B1 = []; B2 = []; C = np.zeros((8, 4)); G = np.zeros((16, 16)); seen = set(); MR = {}
     for tag, pub in zip(tags, result):
         regs = [getattr(pub.data, n) for n in pub.data]; tag = list(tag); seen.add(tag[0])
-        if tag[0] == "G":
+        if tag[0] in MORE:
+            c = regs[0].get_int_counts(); x = more_text(tag[0], tag[1]); MR.setdefault(tag[0], {}).setdefault(tag[1], {})[tag[2]] = sum(v for o, v in c.items() if right(x, tag[2], o)) / sum(c.values())
+        elif tag[0] == "G":
             c = regs[0].get_int_counts(); x = TEXTS_G[tag[1]]; G[tag[1], tag[2]] = sum(v for o, v in c.items() if right(x, tag[2], o)) / sum(c.values())
         elif tag[0] == "A":
             c = regs[0].get_int_counts(); x = TEXTS[tag[1]]; A[tag[1], tag[2]] = sum(v for o, v in c.items() if right(x, tag[2], o)) / sum(c.values())
@@ -148,6 +206,14 @@ def score(tags, result):
                 sup = [i for i in range(4) if C4[o, i] != 0]
                 for i, j in itertools.combinations(sup, 2): C[tag[1], i ^ j] += v / n / 4 * ((C4[o, i] * C4[o, j] < 0) == (x[i] != x[j]))
     A = A[:, 1:]; C = C[:, 1:]; G = G[:, 1:]; se = lambda v: float(np.std(v, ddof=1) / np.sqrt(len(v)))
+    if seen and seen <= set(MORE):
+        out = {}
+        for fam, D_ in MR.items():
+            M_ = np.array([[D_[t][s] for s in sorted(D_[t])] for t in sorted(D_)]); q_ = MORE[fam][0]
+            w_ = [bin(s).count("1") for s in range(1, 2 ** q_)]
+            out[fam] = {"mean": float(M_.mean()), "se_over_texts": se(M_.mean(1)), "by_text": M_.mean(1).round(4).tolist(), "bar": BARS[fam],
+                        "by_bits_of_s": [round(float(np.mean([M_.mean(0)[s - 1] for s in range(1, 2 ** q_) if w_[s - 1] == k])), 4) for k in range(1, q_ + 1)]}
+        return out
     if seen == {"G"}:
         return {"G_mean": float(G.mean()), "G_se_over_texts": se(G.mean(1)), "G_by_text": G.mean(1).round(4).tolist(), "G_by_head": G.mean(0).round(4).tolist(),
                 "G_worst_cell": float(G.min())}
@@ -159,8 +225,8 @@ def score(tags, result):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(); g.add_argument("--real", action="store_true"); g.add_argument("--job"); g.add_argument("--ideal", action="store_true")
-    ap.add_argument("--suppress", action="store_true"); ap.add_argument("--backend"); ap.add_argument("--graph", action="store_true"); a = ap.parse_args()
-    RK = "real_graph" if a.graph else ("real_suppressed" if a.suppress else "real"); SUF = "_graph" if a.graph else ""
+    ap.add_argument("--suppress", action="store_true"); ap.add_argument("--backend"); ap.add_argument("--graph", action="store_true"); ap.add_argument("--more", action="store_true"); a = ap.parse_args()
+    RK = "real_more" if a.more else ("real_graph" if a.graph else ("real_suppressed" if a.suppress else "real")); SUF = "_more" if a.more else ("_graph" if a.graph else "")
     if a.real or a.job:
         service = QiskitRuntimeService(name=ACCOUNT); act = service.active_instance()
         if [i["plan"] for i in service.instances() if i["crn"] == act] != ["open"]: sys.exit("Not on the free Open Plan. Stopping.")
@@ -171,9 +237,9 @@ def main():
         else:
             from qiskit_ibm_runtime.fake_provider import FakeFez
             backend = FakeFez()
-        J = jobs(backend, graph=a.graph)
+        J = jobs(backend, graph="more" if a.more else a.graph)
         tags = [list(j[0]) for j in J]; two = [twoq(j[1]) for j in J]
-        gates = {"G": float(np.mean(two))} if a.graph else {"A": float(np.mean(two[:120])), "B": float(np.mean(two[120:180])), "C": float(np.mean(two[180:]))}
+        gates = {f: float(np.mean([t_ for (tg, _, _), t_ in zip(J, two) if tg[0] == f])) for f in ("R5", "G5", "G6")} if a.more else {"G": float(np.mean(two))} if a.graph else {"A": float(np.mean(two[:120])), "B": float(np.mean(two[120:180])), "C": float(np.mean(two[180:]))}
         print(f"{backend.name}: {len(J)} circuits, {sum(j[2] for j in J)} shots; mean two-qubit gates per circuit {gates}", flush=True)
         if a.real:
             sampler = SamplerV2(mode=backend); sampler.options.max_execution_time = 120

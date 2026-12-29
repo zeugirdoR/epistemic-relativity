@@ -8,6 +8,7 @@ Parts (independent; run several at once to save time):
   joint    one copy, k heads at once: the eigenvalue bound, its value for n = 4 and 8, attained for n = 4
   npde     density at a point: classical samples against amplitude estimation (slopes -2/5 and -4/5 for d = 1)
   graph    4-bit classical memories when texts are graph states (the third hardware experiment)
+  more     classical facts behind the bars of the fourth hardware experiment (32 and 64 tokens)
   ibm      reads dialogC6_ibm_results.json, if present, and compares with theory
 """
 import itertools, json, math, sys, time
@@ -234,11 +235,45 @@ def part_graph():
     chk(f"graph-state texts: best single cell of 64 texts ({runs} searches) {0.5 + bc / 30:.4f}", abs(0.5 + bc / 30 - 0.85) < 1e-9, "the suggested ceiling, not a proof")
 
 
+def part_more():
+    S = [0, 1, 2, 4, 8, 16]; d = {a ^ b for a, b in itertools.combinations(S, 2)}
+    chk("32 tokens, 5 parity bits: at most one 6-clique, and {0,1,2,4,8,16} gives 15 distinct heads of 31", len(d) == 15, f"parity memory 1/2 + 15/62 = {0.5 + 15 / 62:.4f}")
+    for q, full in ((5, True), (6, False)):
+        n = 2 ** q; pairs = list(itertools.combinations(range(q), 2)); nb = q + len(pairs); r = np.random.default_rng(q)
+        codes = np.arange(2 ** nb) if full else r.choice(2 ** nb, 4096, replace=False)
+        C = (codes[:, None] >> np.arange(nb)) & 1; bits = np.array([[(i >> j) & 1 for j in range(q)] for i in range(n)])
+        F = (C[:, :q] @ bits.T + sum(C[:, [q + k]] * (bits[:, u] * bits[:, v])[None, :] for k, (u, v) in enumerate(pairs))) % 2; X = 1 - 2 * F
+        sure = 0; zero = 0
+        for s in range(1, n):
+            w = [k for k in range(q) if s >> k & 1]
+            if len(w) <= 2:   # pair {0, e_j} or {e_j, e_k}: product (-1)^(a_j (+ a_k)), known from the linear part
+                i, j = (0, s) if len(w) == 1 else (1 << w[0], 1 << w[1])
+                pred = np.prod([1 - 2 * C[:, k] for k in w], axis=0); sure += bool(np.all(X[:, i] * X[:, j] == pred))
+            else:             # given the linear part, no pair of this head has a determined product
+                ok = True
+                for i in range(n):
+                    j = i ^ s
+                    if i < j:
+                        cells = {}
+                        for a_code, val in zip((codes & (2 ** q - 1)), X[:, i] * X[:, j]): cells.setdefault(int(a_code), []).append(val)
+                        if full and any(abs(np.mean(v)) > 1e-12 for v in cells.values()): ok = False; break
+                zero += ok
+        heads_sure = q + len(pairs)
+        chk(f"graph-state texts on {2 ** q} tokens: the linear part answers exactly the {heads_sure} heads with 1 or 2 bits" + (", and gives no bias on the others (all texts)" if full else " (4096 sampled texts)"),
+            sure == heads_sure and (zero == n - 1 - heads_sure or not full), f"memory value 1/2 + {heads_sure}/{2 * (n - 1)} = {0.5 + heads_sure / (2 * (n - 1)):.4f}")
+
+
 def part_ibm():
     p = Path(__file__).with_name("dialogC6_ibm_results.json")
     if not p.exists(): print(" (no IBM results file)"); return
     d = json.loads(p.read_text()); q = Path(__file__).with_name("dialogC6_classical.json")
     cl = json.loads(q.read_text())["best_explicit_memory"] if q.exists() else None
+    for key in ("ideal_more", "simulated_noise_more", "real_more"):
+        if key in d and "R5" in d[key]:
+            for fam, label in (("R5", "random, 32 tokens"), ("G5", "graph states, 32 tokens"), ("G6", "graph states, 64 tokens")):
+                v = d[key][fam]; gap = (v["mean"] - v["bar"]) / max(v["se_over_texts"], 1e-12)
+                print(f" [RESULT] {key} {fam} ({label}): {v['mean']:.4f} +- {v['se_over_texts']:.4f}, bar {v['bar']}: "
+                      + ("above (no sampling error)" if v["se_over_texts"] == 0 else f"{gap:+.1f} se; criterion (> 3 se) {'met' if gap > 3 else 'not met'}"))
     for key in ("ideal_graph", "simulated_noise_graph", "real_graph"):
         if key in d and "G_mean" in d[key]:
             v = d[key]; gap = (v["G_mean"] - 0.85) / max(v["G_se_over_texts"], 1e-12)
@@ -255,7 +290,7 @@ def part_ibm():
                   + ("above (no sampling error)" if v["A_se_over_texts"] == 0 else f"above by {gap:.1f} se" if gap > 3 else f"not clearly above ({gap:+.1f} se)"))
 
 
-PARTS = dict(sphere=part_sphere, heads=part_heads, cover=part_cover, classic=part_classic, graph=part_graph, joint=part_joint, npde=part_npde, ibm=part_ibm)
+PARTS = dict(sphere=part_sphere, heads=part_heads, cover=part_cover, classic=part_classic, graph=part_graph, more=part_more, joint=part_joint, npde=part_npde, ibm=part_ibm)
 if __name__ == "__main__":
     for name in (sys.argv[1:] or PARTS):
         print(f"== {name}", flush=True); PARTS[name]()
