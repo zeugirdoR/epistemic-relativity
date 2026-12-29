@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Betafn}{B}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\pa}{pa}
+\newcommand{\avR}{\langle R\rangle}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Quantization of Ricci Curvature in Information Geometry\\[2pt]
+\large (version 2, corrected)}
+
+\author{Carlos C. Rodr\'iguez\\
+Department of Mathematics and Statistics\\
+University at Albany, SUNY\\
+\texttt{carlos@albany.edu}}
+
+\date{DRAFT, December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In 2004 the author conjectured that the volume-averaged Ricci scalar $\avR$ of a binary Bayesian 
+network (a \emph{bitnet}) with its Fisher metric is always a positive half-integer. Version~1 of this 
+paper claimed to settle the conjecture, but several of its statements were wrong; they are listed and 
+corrected here. The dividing line is not between trees and loops. It is \emph{transitivity}: whether the 
+parents of a node's parents are also its parents. For transitive bitnets we give closed forms for the 
+volume, the Ricci scalar and its average. The average is a half-integer for complete networks and for 
+all networks in which no parent has parents, loops included, but not in general: a transitive network 
+on four nodes has $\avR=1014/25$. For arbitrary bitnets we prove the closed-form lower bound for the 
+volume stated without proof in 2004, with equality exactly in the transitive case; the inequality and 
+the equality for transitive networks are also verified in the proof assistant Lean. The directed line, the simplest non-transitive network, is 
+solved by Markov chain methods: its volume is an explicit spectral series whose first term is the 2004 
+formula. Its average curvature is $0.7460\ldots$ for four nodes and, in simulations, negative for eight. 
+For zero-mean Gaussian networks transitivity plays the same role: transitive networks are solvable 
+Lie groups with left-invariant Fisher metric, hence have constant curvature.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+\subsection{The 2004 conjecture}
+
+In 2004 the author showed~\cite{Rod04} that the parameter manifolds of binary Bayesian networks 
+(``bitnets'') are Riemannian manifolds of finite volume under the Fisher metric, and computed 
+volumes for several topologies: the complete DAG $\tilde K_n$, the directed line $\tilde L_n$, the 
+exploding star $\tilde E_{n+1}$ (na\"ive Bayes, one parent and $n$ children) and the collapsing star 
+$\tilde C_{n+1}$ ($n$ parents and one child). Computer experiments with \texttt{vTool} suggested:
+
+\begin{conjecture}[Rodr\'iguez, 2004]\label{conj:main}
+For any bitnet with the Fisher information metric, $\avR\in\tfrac12\mathbb{Z}^+$.
+\end{conjecture}
+
+\subsection{Corrections to version 1}\label{sec:errata}
+
+The following statements of version~1 (arXiv:2603.10054v1) are wrong.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Volumes of lines and stars.} $\Vol(\tilde L_n)=\Vol(\tilde E_n)=\pi^{1+2n}$ is false. 
+  The volume element carries the factors $\sqrt{\pi_j}<1$ and is not a product of 
+  $\mathrm{Beta}(\tfrac12,\tfrac12)$ densities. The 2004 volume of the star was right 
+  (Corollary~\ref{cor:star}). Line and star have the same volume only up to three nodes, where they 
+  are the same statistical model; for four nodes the volumes are $151.2055$ and $160.2315$.
+\item \textbf{Average curvature of the star.} The value $(2n-1)/2$ is false. The 2004 value, half 
+  the number of children, is right for two or more children (Corollary~\ref{cor:star}).
+\item \textbf{Collapsing star with five parents.} $a_5=1320$, not $1008$, so $\avR=40$, not $-272$. 
+  There is no change of sign, and the remarks on a ``curvature inversion'' and on the privileged 
+  role of $n=4$ are withdrawn. The volume is largest at $n=2$ parents, not near $\log_2\pi^2$.
+\item \textbf{The double collider $D_4$.} Its volume element carries $[r_1(1-r_1)r_2(1-r_2)]^{3/2}$, 
+  not the power $5/2$. Hence $\avR=4$, not $36/5$, and $D_4$ is not a counterexample.
+\item \textbf{Trees.} The ``Beta cancellation'' theorem for trees is false: the line of four nodes 
+  is a tree with $\avR=0.7460\ldots$. The classification by Betti numbers is withdrawn.
+\item \textbf{Gaussian networks.} Not every Gaussian DAG is a Lie group with left-invariant metric; 
+  transitive ones are (Theorem~\ref{thm:gauss_group}). The conjectured formula 
+  $-(d+5)(d-1)/8$ fails for some trees with four nodes.
+\item \textbf{Sign dichotomy.} False on the discrete side: the line of eight nodes has $\avR<0$ (by simulation).
+\item \textbf{Expansion of the evidence.} Two signs were wrong and one term does not belong (Section~\ref{sec:cic}).
+\end{enumerate}
+
+%==============================================================================
+\section{Bitnets and their geometry}
+%==============================================================================
+
+A \emph{bitnet} is a directed acyclic graph with $n$ binary nodes $X_1,\dots,X_n$, numbered so that 
+arrows go from smaller to larger numbers. Node $k$ has parents $\pa(k)$ and one parameter (``coin'') 
+$\theta_{k,s}=P(X_k=1\mid X_{\pa(k)}=s)\in(0,1)$ for each of the $2^{|\pa(k)|}$ states $s$ of its 
+parents. The dimension is $d=\sum_k 2^{|\pa(k)|}$.
+
+The Fisher matrix is diagonal~\cite{Rod04}:
+\begin{equation}\label{eq:metric}
+  g_{(k,s)(k,s)}=\frac{\pi_{k,s}(\theta)}{\theta_{k,s}(1-\theta_{k,s})},\qquad 
+  \pi_{k,s}(\theta)=P_\theta(X_{\pa(k)}=s),
+\end{equation}
+so
+\begin{equation}\label{eq:vol}
+  \Vol=\int_{(0,1)^d}\prod_{k,s}\sqrt{\frac{\pi_{k,s}(\theta)}{\theta_{k,s}(1-\theta_{k,s})}}\;d\theta
+  \;\le\;\pi^d,
+\end{equation}
+with equality only when there are no arrows. Diagonality of the metric does \emph{not} make the 
+volume element a product, because $\pi_{k,s}$ depends on the coins of the ancestors of $k$.
+
+Two DAGs that are Markov equivalent describe the same set of distributions, so they have the same 
+volume and the same curvature.
+
+\begin{definition}
+A bitnet is \emph{transitive} if $i\in\pa(j)$ and $j\in\pa(k)$ imply $i\in\pa(k)$. Equivalently, 
+every parent set contains the parents of its members.
+\end{definition}
+
+Complete networks are transitive, and so is every network in which no parent has parents (stars, 
+collapsing stars, $D_4$). The line $\tilde L_n$ is not, for $n\ge3$; but $\tilde L_3$ is Markov 
+equivalent to the star $1\leftarrow2\rightarrow3$, which is.
+
+For each node let
+\begin{equation}\label{eq:m}
+  m_i=\sum_{k:\,i\in\pa(k)}2^{|\pa(k)|-|\pa(i)|-1},\qquad 
+  \Betafn(r)=\int_0^1[t(1-t)]^{r/2}dt=\frac{\Gamma(\frac r2+1)^2}{\Gamma(r+2)} .
+\end{equation}
+Nodes without children have $m_i=0$, and $\Betafn(-1)=\pi$. (The number $a_i$ of~\cite{Rod04} is $m_i-1$.)
+
+%==============================================================================
+\section{Bounds for the volume of any bitnet}\label{sec:bounds}
+%==============================================================================
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+For every bitnet,
+\begin{equation}\label{eq:lower}
+  \Vol\;\ge\;L:=\prod_{i=1}^n \Betafn(m_i-1)^{2^{|\pa(i)|}},
+\end{equation}
+with equality if and only if the bitnet is transitive.
+\end{theorem}
+
+\begin{proof}
+Write $\rho_{i,s}=\theta_{i,s}(1-\theta_{i,s})$ and $q(\theta)=\prod_{i,s}\rho_{i,s}^{(m_i-1)/2}$, so 
+that $\int q=L$. Under the probability density $q/L$ the coins are independent, each is distributed 
+like its complement, and all coins of node $i$ have the same law. Put 
+$\ell_i=\E\log\theta_{i,s}=\E\log(1-\theta_{i,s})$, which is finite because $m_i\ge0$. The volume 
+element equals $q\,e^{h}$ with
+\[
+  h=\tfrac12\sum_{k,s}\log\pi_{k,s}-\sum_{i,s}\tfrac{m_i}{2}\log\rho_{i,s}.
+\]
+Since $e^h\ge1+h$, it is enough to show $\E h\ge0$.
+
+\emph{Claim: for every set $A$ of nodes and every state $r$ of $A$, 
+$\E\log P_\theta(X_A=r)\ge\sum_{i\in A}\ell_i$.} For a state $x$ of the whole network that agrees with 
+$r$ on $A$, let $w(x)=\prod_{k\notin A}p(x_k|x_{\pa(k)})$. This is the law of the network when the 
+nodes of $A$ are set by hand to $r$ and the others toss their coins, so $\sum_xw(x)=1$, and
+\[
+  P_\theta(X_A=r)=\sum_x w(x)\prod_{i\in A}p(r_i|x_{\pa(i)}) .
+\]
+By concavity of the logarithm, $\log P_\theta(X_A=r)\ge\sum_xw(x)\sum_{i\in A}\log p(r_i|x_{\pa(i)})$. 
+The weight $w(x)$ involves only coins of nodes outside $A$, and the logarithms only coins of nodes 
+in $A$. They are independent, and $\E\log p(r_i|x_{\pa(i)})=\ell_i$ whatever $r_i$ and $x$ are. Taking 
+means gives the claim.
+
+With $A=\pa(k)$, and since $\E\log\rho_{i,s}=2\ell_i$,
+\[
+  \E h\;\ge\;\sum_k2^{|\pa(k)|-1}\sum_{i\in\pa(k)}\ell_i-\sum_i2^{|\pa(i)|}m_i\,\ell_i=0,
+\]
+because $2^{|\pa(i)|}m_i=\sum_{k:\,i\in\pa(k)}2^{|\pa(k)|-1}$.
+
+\emph{Equality.} If the network is transitive, $x_{\pa(i)}$ is determined by $r$ for each 
+$i\in A=\pa(k)$. The product $\prod_{i\in A}p(r_i|x_{\pa(i)})$ then does not depend on $x$, so 
+$\pi_{k,r}=\prod_{i\in A}p(r_i|r_{\pa(i)})$. Each coin of $i$ appears, as itself or as its complement, 
+equally often in $\prod_r\pi_{k,r}$, namely $2^{|\pa(k)|-|\pa(i)|-1}$ times each. Hence $h=0$ 
+everywhere. If the network is not transitive, some $i\in\pa(k)$ has a parent $j\notin\pa(k)$. Then 
+two states $x$ that differ at $j$ give almost surely different values to the product inside the 
+logarithm, both with positive weight, so the concavity inequality is strict almost everywhere and 
+$\E h>0$.
+\end{proof}
+
+\begin{remark}[Machine check]
+The inequality $\Vol\ge L$ for every DAG, and the equality for transitive ones, have been verified in 
+Lean~4 with Mathlib; the file \texttt{BitnetVolume.lean} accompanies this paper. The formal statement 
+starts from the Fisher matrix, defined by derivatives of the log-probability, and includes 
+\eqref{eq:metric} and the Gamma form of $\Betafn$. That the inequality is strict for non-transitive networks is proved here only on paper.
+\end{remark}
+
+\begin{theorem}[Upper bound]\label{thm:upper}
+For every bitnet, $\Vol\le U:=\prod_i\Betafn(m_i'-1)^{2^{|\pa(i)|}}$, where $m_i'$ is the 
+sum~\eqref{eq:m} restricted to the children $k$ of $i$ with $\pa(i)\subset\pa(k)$.
+\end{theorem}
+
+\begin{proof}
+Let $A=\pa(k)$ and $A'=\{i\in A:\pa(i)\subset A\}$. In the formula for $P_\theta(X_A=r)$ above, the 
+factors with $i\in A'$ do not depend on $x$, and the others are at most $1$. Hence 
+$\pi_{k,r}\le\prod_{i\in A'}p(r_i|r_{\pa(i)})$. Multiply over $r$ and integrate.
+\end{proof}
+
+In the 2004 statement of the upper bound the inclusion was printed the other way round.
+
+\begin{remark}[Choosing the arrows]
+$L$ is not the same for Markov equivalent networks while $\Vol$ is, so the best bound is the largest 
+$L$ over the equivalence class. For the line of four nodes $1\to2\to3\to4$ gives $L=81.4$, and the 
+equivalent $1\leftarrow2\to3\to4$ gives $L=109.8$; the volume is $151.2$.
+\end{remark}
+
+%==============================================================================
+\section{Transitive bitnets}\label{sec:transitive}
+%==============================================================================
+
+\begin{theorem}\label{thm:transitive}
+For a transitive bitnet:
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle\Vol=\prod_i\Betafn(m_i-1)^{2^{|\pa(i)|}}$.
+\item $\displaystyle R(\theta)=\sum_{k}\sum_s\frac1{\pi_{k,s}}
+  \Bigl[m_k^2+\frac{m_k}2-\frac{m_k(m_k-1)}{4\,\theta_{k,s}(1-\theta_{k,s})}\Bigr]$.
+\item $\displaystyle\avR=\sum_k c(m_k)\prod_{i\in\pa(k)}\frac{4m_i}{m_i-1}$, with $c(0)=0$, 
+  $c(1)=\tfrac32$ and $c(m)=\tfrac m2$ for $m\ge2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is Theorem~\ref{thm:lower}. For (ii) put $\theta_j=\sin^2\varphi_j$ for each coin $j=(k,s)$. The 
+metric becomes $\sum_j4\pi_j\,d\varphi_j^2$, and by transitivity $\pi_j$ is a product of factors 
+$\sin^2\varphi$ or $\cos^2\varphi$, one for each parent of $k$. For an orthogonal metric 
+$\sum_je^{2u_j}d\varphi_j^2$ in which $u_j$ does not depend on $\varphi_j$,
+\[
+  R=-\sum_je^{-2u_j}\Bigl[2\sum_i\bigl(\partial_j^2u_i+(\partial_ju_i)^2\bigr)
+  +\Bigl(\sum_i\partial_ju_i\Bigr)^2-\sum_i(\partial_ju_i)^2\Bigr].
+\]
+Fix $j=(k,s)$. Exactly $m_k$ of the functions $e^{u_i}$ contain $\sin\varphi_j$ and $m_k$ contain 
+$\cos\varphi_j$, each once. For these $\partial_j^2u_i+(\partial_ju_i)^2=-1$, and 
+$\partial_ju_i$ is $\cot\varphi_j$ or $-\tan\varphi_j$. With $v=\theta_j(1-\theta_j)$ we have 
+$\cot^2+\tan^2=1/v-2$ and $(\cot-\tan)^2=1/v-4$, so the bracket is
+\[
+  -4m_k+m_k^2\Bigl(\frac1v-4\Bigr)-m_k\Bigl(\frac1v-2\Bigr)=-4m_k^2-2m_k+\frac{m_k(m_k-1)}v .
+\]
+Multiplying by $-1/(4\pi_j)$ gives (ii).
+
+(iii) Under the volume element the coins are independent and the coins of node $i$ have density 
+proportional to $[t(1-t)]^{(m_i-1)/2}$. For $m\ge2$ this gives $\langle1/v\rangle=4m/(m-1)$, so the 
+bracket in (ii) has mean $m/2$; for $m=1$ it is the constant $3/2$. The factor $1/\pi_{k,s}$ involves 
+only coins of the parents of $k$. If $k$ has a child and $i\in\pa(k)$, that child is also a child of 
+$i$, so $m_i\ge3$ and $\langle1/t\rangle=2m_i/(m_i-1)$. Summing over the $2^{|\pa(k)|}$ states $s$ 
+gives (iii).
+\end{proof}
+
+\begin{corollary}[No parent has parents]\label{cor:depth1}
+If no parent has parents, then $\avR=\tfrac12\sum_im_i+\#\{i:m_i=1\}$ with 
+$m_i=\sum_{k:\,i\in\pa(k)}2^{|\pa(k)|-1}$. This is always a half-integer, whether or not the skeleton has loops.
+\end{corollary}
+
+\begin{corollary}[Complete networks]
+For $\tilde K_n$, $m_i=2^{n-i}-1$. The space is the positive orthant of a sphere of radius $2$ and 
+dimension $d=2^n-1$~\cite{AS85}, with $\Vol(\tilde K_n)=\pi^{2^{n-1}}/(2^{n-1}-1)!$ and constant $R=d(d-1)/4$.
+\end{corollary}
+
+\begin{corollary}[Exploding star]\label{cor:star}
+With one parent and $n$ children,
+\[
+  \Vol(\tilde E_{n+1})=\pi^{2n}\Betafn(n-1),\quad 
+  R=\frac n2\Bigl(2n+1-\frac{n-1}{2\rho(1-\rho)}\Bigr),\quad 
+  \avR=\frac n2\ (n\ge2),\quad\avR=\frac32\ (n=1),
+\]
+where $\rho$ is the bias of the parent. These are the formulas of~\cite{Rod04}.
+\end{corollary}
+
+\begin{corollary}[Collapsing star]\label{cor:collapse}
+With $n$ independent parents of biases $\rho_i$ and one child,
+\[
+  \Vol(\tilde C_{n+1})=\pi^{2^n}\Betafn(2^{n-1}-1)^n,\qquad 
+  R=a_n-b_n\sum_{i=1}^n\frac1{\rho_i(1-\rho_i)},
+\]
+\[
+  a_n=n\bigl(4^{n-1}+2^{n-2}\bigr),\qquad b_n=\frac{2^{n-1}(2^{n-1}-1)}4,\qquad 
+  \avR=n\,2^{n-2}\quad(n\ge2).
+\]
+\end{corollary}
+
+\begin{table}[h]
+\centering
+\caption{Collapsing stars.}\label{tab:Cn}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ parents & $d$ & $\Vol$ & $a_n$ & $b_n$ & $\avR$\\
+\midrule
+1 &  3 & 9.8696 & $3/2$ & 0 & $3/2$\\
+2 &  6 & 15.0217 & 10 & $1/2$ & 2\\
+3 & 11 & 3.7878 & 54 & 3 & 6\\
+4 & 20 & 0.0114 & 272 & 14 & 16\\
+5 & 37 & $<10^{-6}$ & 1320 & 60 & 40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The curvature itself still tends to $-\infty$ when a parent becomes deterministic, but its 
+average is positive for every $n$ and grows.
+
+\begin{corollary}[Double collider]
+For $D_4$ ($X_1,X_2$ both parents of $X_3$ and of $X_4$), $m_1=m_2=4$,
+\[
+  R=36-3\Bigl(\frac1{r_1(1-r_1)}+\frac1{r_2(1-r_2)}\Bigr),\qquad \avR=4 .
+\]
+\end{corollary}
+
+\begin{corollary}[The conjecture fails]\label{cor:counter}
+The transitive network with arrows $1,2\to3$ and $1,2,3\to4$ has $m=(6,6,1,0)$ and
+\[
+  \avR=3+3+\tfrac32\Bigl(\tfrac{24}5\Bigr)^2=\frac{1014}{25}\notin\tfrac12\mathbb{Z}.
+\]
+\end{corollary}
+
+\noindent With at most three nodes every bitnet is Markov equivalent to a transitive one, and $\avR$ 
+is a half-integer in all cases, so four nodes is the smallest size at which the conjecture fails.
+
+\begin{table}[h]
+\centering
+\caption{Average curvature: closed form against simulation from the metric~\eqref{eq:metric} alone.}\label{tab:check}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Network & $d$ & $\avR$ & simulation\\
+\midrule
+$\tilde K_3$ & 7 & $21/2$ & $10.5000$\\
+$\tilde K_4$ & 15 & $105/2$ & $52.5000$\\
+star, 3 children & 7 & $3/2$ & $1.506\pm0.003$\\
+star, 4 children & 9 & $2$ & $1.998\pm0.004$\\
+4 parents, 1 child & 20 & $16$ & $15.989\pm0.013$\\
+5 parents, 1 child & 37 & $40$ & $39.97\pm0.05$\\
+$D_4$ & 10 & $4$ & $4.005\pm0.006$\\
+$1\to2$; $1,2\to3$; $1\to4$ & 9 & $10$ & $10.001\pm0.003$\\
+$1,2\to3$; $1,2,3\to4$ & 14 & $1014/25=40.56$ & $40.559\pm0.001$\\
+$1\to2$; $1,2\to3$; $1,2\to4$; $1\to5$ & 13 & $39/5=7.8$ & $7.77\pm0.03$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{The directed line}\label{sec:line}
+%==============================================================================
+
+The line $\tilde L_n$ is a Markov chain with a different transition matrix at each step. Its volume 
+follows from the standard spectral analysis of the marginals $q_k=P(X_k=1)$.
+
+Let $f(q)=\sqrt{q(1-q)}$, let $M$ be multiplication by $f$ on $L^2(0,1)$, and let
+\[
+  (Kh)(q)=\int_0^1\!\!\int_0^1 h\bigl((1-q)t+qs\bigr)\frac{dt\,ds}{\sqrt{t(1-t)s(1-s)}} .
+\]
+
+\begin{theorem}\label{thm:line}
+Let $u_j=\binom{2j}j4^{-j}$ and let $P_k$ be the Legendre polynomials.
+\begin{enumerate}[label=(\roman*)]
+\item $K$ is symmetric, $K P_{2j}(2q-1)=\pi^2u_j^2\,P_{2j}(2q-1)$, and $K$ vanishes on the odd $P_k$.
+\item $\Vol(\tilde L_n)=\pi^4\,\langle f,(KM)^{n-3}1\rangle$ for $n\ge3$. In particular 
+  $\Vol(\tilde L_3)=\pi^5/8$ and
+\begin{equation}\label{eq:L4}
+  \Vol(\tilde L_4)=\frac{\pi^8}{64}\sum_{j\ge0}\frac{(4j+1)\,u_j^6}{(2j-1)^2(j+1)^2}=151.20551\ldots
+\end{equation}
+\item $\Vol(\tilde L_n)\ge4(\pi/2)^{3n-4}$, with equality only for $n=2,3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For two nodes the bitnet $\tilde K_2$ is complete, and its volume element in the coordinates 
+$(q_1;t,s)$ is $dq_1\,dt\,ds/\sqrt{t(1-t)s(1-s)}$. Reversing the arrow is an isometry that exchanges 
+$q_1$ and $q_2=(1-q_1)t+q_1s$, so $\langle g,Kh\rangle=\int g(q_1)h(q_2)\,d\Vol=\langle Kg,h\rangle$. 
+$K$ sends a polynomial of degree $k$ to one of degree at most $k$, whose leading coefficient is 
+multiplied by $\pi^2\E(s-t)^k$, with $s$ and $t$ independent and arcsine distributed. A symmetric operator 
+with this property is diagonal in the orthogonal polynomials of $dq$, that is, the Legendre 
+polynomials. Writing $s=\frac{1+\cos a}2$, $t=\frac{1+\cos b}2$ gives $s-t=-\sin\frac{a+b}2\sin\frac{a-b}2$, 
+a product of two independent sines of uniform angles, so $\E(s-t)^{2j}=u_j^2$ and odd moments vanish.
+
+(ii) Node $k\ge2$ contributes $\sqrt{q_{k-1}(1-q_{k-1})}$ to the volume element, which cancels the 
+arcsine density of $\theta_1$ when $k=2$. Integrating the last node gives $\pi^2$, so 
+$\Vol(\tilde L_n)=\pi^2\langle1,(KM)^{n-2}1\rangle$. Use $K1=\pi^2 1$ once. For $n=4$ expand 
+$f$ in Legendre polynomials, with $\int_0^1f\,P_{2j}(2q-1)\,dq=\pi u_j^2/[8(1-2j)(j+1)]$.
+
+(iii) Let $\psi=M^{1/2}1$ and $A=M^{1/2}KM^{1/2}\ge0$. Then $\Vol(\tilde L_n)=\pi^4\langle\psi,A^{n-3}\psi\rangle$ 
+and $\|\psi\|^2=\int f=\pi/8$. By (i), $\langle\psi,A\psi\rangle=\langle f,Kf\rangle\ge\pi^2(\pi/8)^2$, 
+strictly because $f$ has a component on $P_2$. Jensen's inequality for the spectral measure of $A$ gives 
+$\langle\psi,A^{m}\psi\rangle\ge\frac\pi8\bigl(\frac{\pi^3}8\bigr)^m$, and 
+$\pi^4\cdot\frac\pi8\bigl(\frac{\pi^3}8\bigr)^{n-3}=4(\pi/2)^{3n-4}$.
+\end{proof}
+
+The formula $4(\pi/2)^{3n-4}$ is the one conjectured in 2004 from simulations. It is what remains 
+of the spectral series when only the constant eigenfunction is kept, which explains why it is so close.
+
+\begin{table}[h]
+\centering
+\caption{Lines and stars with $n$ nodes. Curvatures: $n\le3$ exact, $n=4$ by quadrature, $n\ge5$ by simulation.}\label{tab:line}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $\Vol(\tilde L_n)$ & 2004 formula & $\Vol(\tilde E_n)$ & $\avR(\tilde L_n)$\\
+\midrule
+2 & 9.8696 & 9.8696 & 9.8696 & $3/2$\\
+3 & 38.2525 & 38.2525 & 38.2525 & $1$\\
+4 & 151.2055 & 148.2583 & 160.2315 & $0.746027$\\
+5 & 599.5131 & 574.6172 & 698.65 & $0.50\pm0.01$\\
+6 & 2378.299 & 2227.093 & 3121.60 & $0.26\pm0.02$\\
+7 & 9435.812 & 8631.731 & 14178.11 & $0.03\pm0.02$\\
+8 & 37436.98 & 33454.73 & 65158.37 & $-0.21\pm0.02$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Each new node multiplies the volume of a long line by $3.96756\ldots$, the largest 
+eigenvalue of $A$, and that of a long star by a factor tending to $\pi^2/2=4.9348\ldots$. The two 
+topologies are therefore not equivalent for model selection. The average curvature of the line falls 
+by about $0.24$ per node and is negative at $n=8$, so $\avR$ is neither quantized nor always positive for trees.
+
+%==============================================================================
+\section{Gaussian DAG networks}\label{sec:gaussian}
+%==============================================================================
+
+Consider zero-mean Gaussian networks $X_k=\sum_{j\in\pa(k)}a_{jk}X_j+\varepsilon_k$ with noise 
+variances $v_k$. The Fisher metric is block diagonal across nodes:
+\begin{equation}\label{eq:gauss_FIM}
+  g_{a_{jk},a_{lk}}=\frac{\mathrm{Cov}(X_j,X_l)}{v_k},\qquad g_{a_{jk},v_k}=0,\qquad g_{v_k,v_k}=\frac1{2v_k^2}.
+\end{equation}
+
+\begin{theorem}[Transitive Gaussian networks]\label{thm:gauss_group}
+If the DAG is transitive, the model is a solvable Lie group with left-invariant Fisher metric. Its 
+Ricci scalar is therefore constant, and it is negative unless the metric is flat.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be the set of real $n\times n$ matrices $T$ with positive diagonal and $T_{kj}\ne0$ for 
+$j\ne k$ only if $j\in\pa(k)$. If $T,S\in G$ and $(TS)_{kj}\neq0$ with $j\ne k$, then for some $i$ both 
+$T_{ki}$ and $S_{ij}$ are nonzero, and transitivity gives $j\in\pa(k)$. $G$ is also closed under 
+inverses, so it is a group of triangular matrices, hence solvable. A covariance belongs to the model 
+if and only if $\Sigma=TT^{\!\top}$ for a $T\in G$, and this $T$ is unique. The map $X\mapsto SX$ with $S\in G$ 
+sends the model to itself, acts on $T$ by left multiplication, and preserves the Fisher metric because 
+it is a bijective transformation of the data. The last statement is Milnor's theorem for solvable 
+groups~\cite{Mil76}.
+\end{proof}
+
+\begin{theorem}[Gaussian stars]\label{thm:gauss_R}
+For $n$ independent roots with one common child, and also for one root with $n$ children, 
+\begin{equation}\label{eq:gauss_R_formula}
+  R=-\frac{n(n+3)}2=-\frac{(d+5)(d-1)}8,\qquad d=2n+1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $u_k=\frac1{\sqrt2}\ln v_k$. For the $n$-root star the metric is 
+$\sum_{k=1}^{n+1}du_k^2+\sum_{i=1}^ne^{\sqrt2(u_i-u_{n+1})}da_i^2$. In the orthonormal frame 
+$U_k=\partial_{u_k}$, $A_i=e^{-(u_i-u_{n+1})/\sqrt2}\partial_{a_i}$ the brackets are $[U_i,A_i]=-\frac1{\sqrt2}A_i$ and 
+$[U_{n+1},A_i]=\frac1{\sqrt2}A_i$. The sectional curvatures of the coordinate planes are $-\frac12$ for 
+$(U_i,A_i)$, $(U_{n+1},A_i)$ and $(A_i,A_j)$ with $i\ne j$, and zero for all other pairs. There are 
+$2n+\binom n2=\frac{n(n+3)}2$ planes of the first kind, and $R$ is twice the sum of the sectional 
+curvatures. For one root with $n$ children the metric is the same with $u_i-u_{n+1}$ replaced by $u_{n+1}-u_i$.
+\end{proof}
+
+For $n=1$ the space is $\mathbb{R}\times H^2$: with $x=\frac{u_1+u_2}{\sqrt2}$ and $z=\frac{u_1-u_2}{\sqrt2}$, 
+$ds^2=dx^2+(dz^2+e^{2z}da^2)$ and $R=-2$.
+
+\begin{remark}[The chain of three nodes]
+Version~1 left open why $X_1\to X_2\to X_3$ has the constant curvature $-5$ although its metric 
+depends on $a_{12}$. The chain is Markov equivalent to $X_1\leftarrow X_2\to X_3$, one root with two 
+children, so it is the same Riemannian manifold in other coordinates.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\caption{Gaussian networks. Curvatures computed in exact rational arithmetic at random parameter points.}\label{tab:gauss}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Network & $d$ & $R$ & equivalent to a transitive one?\\
+\midrule
+single node & 1 & 0 & yes\\
+$X_1\to X_2$ & 3 & $-2$ & yes\\
+$X_1\to X_3\leftarrow X_2$ & 5 & $-5$ & yes\\
+$X_1\to X_2\to X_3$ & 5 & $-5$ & yes\\
+complete, 3 nodes & 6 & $-15/2$ & yes\\
+3 roots, 1 child; 1 root, 3 children & 7 & $-9$ & yes\\
+2 roots, 2 common children & 8 & $-12$ & yes\\
+\midrule
+$X_1\to X_2\to X_3\to X_4$ & 7 & $-9+v_3/\E[X_3^2]$ & no\\
+$X_0\to X_1$, $X_0\to X_2$, $X_1\to X_3$ & 7 & varies in $(-9,-8.4)$ & no\\
+$X_1\to X_3\leftarrow X_2$, $X_3\to X_4$ & 7 & varies in $(-8.7,-8.2)$ & no\\
+diamond $X_0\to X_1,X_2\to X_3$ & 8 & varies in $(-12,-11.6)$ & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The ranges for non-constant cases are those seen at the points tried. In every case computed 
+$R$ is constant exactly when the network is equivalent to a transitive one, and negative when it is not constant.
+
+\subsection{Discrete against continuous}
+
+Version~1 stated a strict sign dichotomy: positive curvature for bitnets, negative for Gaussian 
+networks. What survives is weaker. Transitive Gaussian networks have constant $R\le0$. Transitive 
+bitnets have $\avR\ge0$, positive as soon as there is an arrow, by Theorem~\ref{thm:transitive}(iii). 
+For non-transitive bitnets $\avR$ can be negative (Table~\ref{tab:line}), and whether non-transitive 
+Gaussian networks always have $R\le0$ is open. Pointwise, even the star has points of negative curvature.
+
+\subsection{Ignorance and Ricci flow}\label{sec:ricci_flow}
+
+In~\cite{Rod02} a prior density is written $\pi=e^{-f}$, and the asymptotic expansion of the 
+model-selection partition function under the volume prior produces the functional
+\begin{equation}\label{eq:W_entropy}
+  \mathcal F=\int_{\mathcal M}\Bigl[\tau\bigl(R+|\nabla f|^2\bigr)-\tfrac\kappa2\Bigr](4\pi\tau)^{-\kappa/2}e^{-f}\,dV,
+\end{equation}
+with $\tau=(2\alpha)^{-1}$ and $\kappa=\dim\mathcal M$. It has the curvature and gradient terms of Perelman's 
+$\mathcal W$-functional~\cite{Per02}, which contains in addition the term $f$ and the constant $-\kappa$. 
+The analogy suggests reading $\tau$ as a temperature that falls as evidence accumulates. For the 
+simplest Gaussian network, $\mathbb{R}\times H^2$, the Ricci flow $\partial_\tau g=-2\,\mathrm{Ric}$ 
+expands the hyperbolic factor and leaves the line fixed; for the complete bitnets, which are pieces of spheres, it 
+contracts. Whether Ricci flow describes learning in any precise sense is an open question.
+
+%==============================================================================
+\section{Relation to the Bures metric}\label{sec:quantum}
+%==============================================================================
+
+For diagonal density matrices $\rho=\mathrm{diag}(p_1,\dots,p_N)$ the Bures metric is one quarter of 
+the Fisher metric, $ds^2_{\mathrm{Bures}}=\tfrac14ds^2_{\mathrm{Fisher}}$~\cite{Uhl92}, so 
+$R_{\mathrm{Bures}}=4R_{\mathrm{Fisher}}$. For $\tilde K_n$ this gives $R_{\mathrm{Bures}}=(2^n-1)(2^n-2)$, 
+and for the networks of Corollary~\ref{cor:depth1} $\avR_{\mathrm{Bures}}$ is an even integer. The 
+structural fact behind the closed forms of Section~\ref{sec:transitive} is that the volume form of a transitive 
+bitnet is a product over its coins. The parallel with product states is an analogy only.
+
+%==============================================================================
+\section{Evidence and the curvature information criterion}\label{sec:cic}
+%==============================================================================
+
+For one coin with $N$ tosses, observed frequency $\hat\theta$ and $\hat\rho=\hat\theta(1-\hat\theta)$, the 
+evidence under the unnormalized volume prior has the expansion
+\begin{equation}\label{eq:exact_cic}
+  \log\int_0^1p(x|\theta)\frac{d\theta}{\sqrt{\theta(1-\theta)}}
+  =\log p(x|\hat\theta)-\tfrac12\log\frac N{2\pi}-\frac1{24N\hat\rho}-\frac1{12N}+O(N^{-2}).
+\end{equation}
+Version~1 had the opposite signs for the second and the last term and a spurious $+\log\sqrt{\det g}$, which 
+the volume prior cancels.
+
+For transitive bitnets no expansion is needed. With $\alpha_k=(m_k+1)/2$, and $n^1_{k,s},n^0_{k,s}$ the 
+numbers of heads and tails of coin $(k,s)$, the evidence under the normalized volume prior is
+\begin{equation}\label{eq:evidence}
+  p(x)=\prod_{k,s}\frac{\mathrm B(n^1_{k,s}+\alpha_k,\;n^0_{k,s}+\alpha_k)}{\mathrm B(\alpha_k,\alpha_k)},
+\end{equation}
+where $\mathrm B(\cdot,\cdot)$ is Euler's beta function. For other bitnets the same formula is the evidence under the product 
+density of Theorem~\ref{thm:lower}. In a test with all 64 networks on four ordered nodes and data 
+from a random one of them, with coins drawn from the volume, the true network was found as follows (percent of 1000 trials):
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+sample size & AIC & BIC & formula~\eqref{eq:evidence} & exact volume prior\\
+\midrule
+100 & 37.6 & 35.2 & 41.3 & 42.0\\
+300 & 52.0 & 56.1 & 59.7 & 60.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact evidence is preferable to its expansion. When the dimension is large for the sample, $\log\Vol$ is 
+a large negative number and criteria truncated after it, such as the CIC of~\cite{Rod05} without its 
+curvature term, choose networks that are far too large. Zou and Roos~\cite{ZR15} found likewise that adding this constant to BIC degrades the choice of Bayesian networks, while exact formulas do well.
+
+%==============================================================================
+\section{Conclusions and open questions}\label{sec:conclusion}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=*]
+\item The volume of every bitnet is at least $\prod_i\Betafn(m_i-1)^{2^{|\pa(i)|}}$, with equality 
+  exactly for transitive networks.
+\item Transitive bitnets have closed forms for $\Vol$, $R$, $\avR$ and the evidence.
+\item $\avR$ is a half-integer for complete networks and when no parent has parents. The 2004 
+  conjecture is false in general, with counterexample $\avR=1014/25$ on four nodes.
+\item The line is solved by the spectrum of its Markov chain of marginals.
+\item Transitive Gaussian networks are solvable Lie groups with constant curvature.
+\end{enumerate}
+
+\noindent Open questions:
+\begin{enumerate}[leftmargin=*]
+\item A closed form for $\avR(\tilde L_n)$, and a proof that it tends to $-\infty$ linearly in $n$.
+\item Is $\avR$ rational only for networks equivalent to transitive ones?
+\item Volumes of non-transitive networks beyond the line; trees should yield to the same operator $K$.
+\item Is $R\le0$ for all Gaussian networks, and is $R$ constant only for those equivalent to transitive ones?
+\item Networks with nodes of more than two states.
+\end{enumerate}
+
+\section*{Acknowledgments}
+
+% AUTHOR: please check the next two sentences.
+The author thanks the MaxEnt community for decades of dialogue on the foundations of inference. Around 
+2007 a postdoctoral researcher (background in astrophysics, Brown University) working with Philip Dawid 
+at University College London wrote to the author about the volumes of the line and the star; the author 
+welcomes contact to provide proper attribution. The errors of version~1 were found, and the proofs of 
+this version and their numerical and Lean checks were prepared, with the help of Claude (Anthropic).
+
+\begin{thebibliography}{9}
+
+\bibitem{Rod04} C.\,C.~Rodr\'iguez, ``The Volume of Bitnets,'' \textit{AIP Conf.\ Proc.}\ \textbf{735}, 
+555--564 (2004). \url{https://doi.org/10.1063/1.1835256}
+
+\bibitem{Rod05} C.\,C.~Rodr\'iguez, ``The ABC of Model Selection: AIC, BIC and the New CIC,'' 
+\textit{AIP Conf.\ Proc.}\ \textbf{803}, 80--87 (2005). \url{https://doi.org/10.1063/1.2149782}
+
+\bibitem{Rod02} C.\,C.~Rodr\'iguez, ``A Geometric Theory of Ignorance,'' Tech.\ Rep., University at 
+Albany, 2002. \url{https://omega0.xyz/omega8008/ignorance/}
+
+\bibitem{AS85} S.-i.~Amari, \textit{Differential-Geometrical Methods in Statistics}, Lecture Notes in 
+Statistics \textbf{28}, Springer-Verlag, 1985.
+
+\bibitem{Mil76} J.~Milnor, ``Curvatures of Left-Invariant Metrics on Lie Groups,'' \textit{Adv.\ Math.}\ 
+\textbf{21}, 293--329 (1976).
+
+\bibitem{Per02} G.~Perelman, ``The Entropy Formula for the Ricci Flow and Its Geometric Applications,'' 
+arXiv:math/0211159 (2002).
+
+\bibitem{Uhl92} A.~Uhlmann, ``The Metric of Bures and the Geometric Phase,'' in \textit{Groups and 
+Related Topics}, Springer, 1992.
+
+\bibitem{ZR15} Y.~Zou and T.~Roos, ``On Model Selection, Bayesian Networks, and the Fisher Information 
+Integral,'' in \textit{Advanced Methodologies for Bayesian Networks} (AMBN 2015), Springer, 2015.
+
+\end{thebibliography}
+
+\end{document}
