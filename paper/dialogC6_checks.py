@@ -7,6 +7,7 @@ Parts (independent; run several at once to save time):
   classic  4-bit classical memories for 16 tokens: parity memories (exact, 5/6) and a search (0.85, with an explicit memory)
   joint    one copy, k heads at once: the eigenvalue bound, its value for n = 4 and 8, attained for n = 4
   npde     density at a point: classical samples against amplitude estimation (slopes -2/5 and -4/5 for d = 1)
+  graph    4-bit classical memories when texts are graph states (the third hardware experiment)
   ibm      reads dialogC6_ibm_results.json, if present, and compares with theory
 """
 import itertools, json, math, sys, time
@@ -197,23 +198,64 @@ def part_npde():
     chk("amplitude estimation with coherent access: error ~ T^(-4/5)", abs(sq + 0.8) < 0.08, f"slope {sq:.3f}; rmse " + ", ".join(f"{v:.5f}" for v in Qe))
 
 
+def part_graph():
+    r = np.random.default_rng(0); n = 16; pairs = list(itertools.combinations(range(4), 2))
+    bits = np.array([[(i >> j) & 1 for j in range(4)] for i in range(n)]); X = []
+    for a in itertools.product((0, 1), repeat=4):
+        for b in itertools.product((0, 1), repeat=6):
+            f = (bits @ np.array(a) + sum(bb * bits[:, p] * bits[:, q] for (p, q), bb in zip(pairs, b))) % 2; X.append(1 - 2 * f)
+    X = np.array(X, np.int8); N = len(X); E = [[(i, i ^ s) for i in range(n) if i < i ^ s] for s in range(1, n)]
+    V = np.array([[X[:, i] * X[:, j] for i, j in e] for e in E], np.int8); Vf = V.reshape(120, N).astype(np.float32)
+    def value(cell):
+        H = np.zeros((N, 16), np.float32); H[np.arange(N), cell] = 1; S = (Vf @ H).reshape(15, 8, 16); return 0.5 + np.abs(S).max(1).sum() / (2 * 15 * N), S
+    def lloyd(cell, iters=60):
+        best = 0
+        for _ in range(iters):
+            v, S = value(cell); best = max(best, v); G = np.abs(S).argmax(1).T; SG = np.sign(np.take_along_axis(S, G.T[:, None, :], 1)[:, 0, :]).T; SG[SG == 0] = 1
+            Q = np.stack([sum(SG[m, s] * V[s, G[m, s]].astype(np.int32) for s in range(15)) for m in range(16)]); new = Q.argmax(0)
+            if (new == cell).all(): break
+            cell = new
+        return best
+    lin = (((X[:, [1, 2, 4, 8]] * X[:, [0]]) < 0).astype(int) << np.arange(4)).sum(1)
+    chk("graph-state texts: the memory storing the linear part a answers 10 of 15 heads exactly, 5/6", abs(value(lin)[0] - 5 / 6) < 1e-12 and abs(lloyd(lin) - 5 / 6) < 1e-12)
+    t0 = time.time(); best = 0; k = 0
+    while time.time() - t0 < 12: k += 1; best = max(best, lloyd(r.integers(0, 16, N)))
+    chk(f"graph-state texts: {k} random starts reach at most {best:.4f}", best <= 5 / 6 + 1e-12)
+    def top(Q, m=N // 16): return np.sort(Q)[::-1][:m].mean()
+    t0 = time.time(); bc = -99; runs = 0
+    while time.time() - t0 < 12:
+        runs += 1; g = r.integers(0, 8, 15); sg = 1 - 2 * r.integers(0, 2, 15); Q = sum(sg[s] * V[s, g[s]].astype(np.int64) for s in range(15)); b = top(Q); imp = True
+        while imp:
+            imp = False
+            for s in r.permutation(15):
+                Q0 = Q - sg[s] * V[s, g[s]]; c = max((top(Q0 + q * V[s, kk]), kk, q) for kk in range(8) for q in (1, -1))
+                if c[0] > b + 1e-9: b, g[s], sg[s] = c; Q = Q0 + sg[s] * V[s, g[s]]; imp = True
+        bc = max(bc, b)
+    chk(f"graph-state texts: best single cell of 64 texts ({runs} searches) {0.5 + bc / 30:.4f}", abs(0.5 + bc / 30 - 0.85) < 1e-9, "the suggested ceiling, not a proof")
+
+
 def part_ibm():
     p = Path(__file__).with_name("dialogC6_ibm_results.json")
     if not p.exists(): print(" (no IBM results file)"); return
     d = json.loads(p.read_text()); q = Path(__file__).with_name("dialogC6_classical.json")
     cl = json.loads(q.read_text())["best_explicit_memory"] if q.exists() else None
+    for key in ("ideal_graph", "simulated_noise_graph", "real_graph"):
+        if key in d and "G_mean" in d[key]:
+            v = d[key]; gap = (v["G_mean"] - 0.85) / max(v["G_se_over_texts"], 1e-12)
+            print(f" [RESULT] {key}: graph-state texts, one head {v['G_mean']:.4f} +- {v['G_se_over_texts']:.4f} against 5/6 (best memory built) and 0.85 (suggested ceiling): "
+                  + ("above (no sampling error)" if v["G_se_over_texts"] == 0 else f"{gap:+.1f} se from 0.85; criterion (> 3 se) {'met' if gap > 3 else 'not met'}"))
     for key in ("ideal", "simulated_noise", "real", "real_suppressed"):
         if key not in d or "A_mean" not in d[key]: continue
         v = d[key]; z = (v["B_second"] - 0.5) / v["B_second_se"]
         chk(f"{key} ({v.get('machine')}): second head {v['B_second']:.4f} consistent with 1/2", abs(z) < 3, f"z = {z:.2f}")
         chk(f"{key}: three heads at once {v['C_mean']:.4f} (theory 5/6 = 0.8333) above 2/3", v["C_mean"] > 2 / 3 + 3 * v["C_se_over_texts"], f"se {v['C_se_over_texts']:.4f}")
-        if cl is not None:   # an outcome, not a check of the code
+        if cl is not None and "A_mean" in v:   # an outcome, not a check of the code
             gap = (v["A_mean"] - cl) / max(v["A_se_over_texts"], 1e-12)
             print(f" [RESULT] {key}: one head {v['A_mean']:.4f} +- {v['A_se_over_texts']:.4f} against the best 4-bit memory found {cl:.4f}: "
                   + ("above (no sampling error)" if v["A_se_over_texts"] == 0 else f"above by {gap:.1f} se" if gap > 3 else f"not clearly above ({gap:+.1f} se)"))
 
 
-PARTS = dict(sphere=part_sphere, heads=part_heads, cover=part_cover, classic=part_classic, joint=part_joint, npde=part_npde, ibm=part_ibm)
+PARTS = dict(sphere=part_sphere, heads=part_heads, cover=part_cover, classic=part_classic, graph=part_graph, joint=part_joint, npde=part_npde, ibm=part_ibm)
 if __name__ == "__main__":
     for name in (sys.argv[1:] or PARTS):
         print(f"== {name}", flush=True); PARTS[name]()

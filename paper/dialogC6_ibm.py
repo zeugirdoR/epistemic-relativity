@@ -6,10 +6,24 @@
   python dialogC6_ibm.py --ideal     noiseless simulation (checks the scoring)
   python dialogC6_ibm.py --real --suppress --backend ibm_kingston
                                      the second real run (results under "real_suppressed")
+  python dialogC6_ibm.py --graph [--ideal | --real --backend ibm_kingston]
+                                     the third experiment, graph-state texts (results under "..._graph")
 
 Second run, fixed before it was made: the same circuits, compiled the same way (same transpiler seed; the layout
 can differ if the calibration changed), on the same machine as the first run, ibm_kingston, with dynamical decoupling (XY4) and Pauli twirling of gates and measurements switched on.
 Nothing else changes. Both runs are reported.
+
+Third run, fixed before it was made (G, shallow writing): texts whose signs are a quadratic function of the address,
+x_i = (-1)^(a.i + sum_{j<k} b_jk i_j i_k), i.e. graph states, written by Hadamards, Z gates and at most six CZ gates.
+16 random texts (a, b uniform, seed 29122026). Layout: the 4 physical qubits the transpiler picks for a probe circuit
+with CZ on all six pairs; per text, the order of the qubits on them that minimises (two-qubit cost of writing) +
+(mean over the 15 heads of the cost of reading), estimated from distances on the chip, so the choice does not depend
+on which head is asked. All 15 heads; 256 shots each; no error suppression; ibm_kingston.
+Classical comparison for this family (dialogC6_checks.py, part graph): 5/6 for the memory that stores the linear
+part a (the best memory constructed) and 0.85 for the best single cell (a suggested ceiling, not proved).
+An advantage for this family is claimed only if the mean success exceeds 0.85 by more than 3 standard errors over
+texts. Graph-state texts carry 10 bits, not 16: for large n a classical memory of about (log2 n)^2 / 2 bits holds a
+whole quadratic text, so for this family the separation is at most polynomial, unlike hidden matching.
 
 Fixed before the first real run:
   A  one head.    8 random texts of 16 tokens, 4 qubits, all 15 heads, 256 shots each. Compare the mean success
@@ -36,6 +50,25 @@ r = np.random.default_rng(2026)
 TEXTS = r.integers(0, 2, (8, 16))
 PAIRS = [(a, int(r.choice([b for b in range(1, 16) if b != a]))) for a in range(1, 16)]
 TEXTS4 = [(0,) + t for t in itertools.product((0, 1), repeat=3)]
+GPAIRS = list(itertools.combinations(range(4), 2))
+rg = np.random.default_rng(29122026)
+GRAPHS = [(rg.integers(0, 2, 4), rg.integers(0, 2, 6)) for _ in range(16)]
+
+
+def graph_bits(a, b):
+    return np.array([(sum(int(a[j]) * (i >> j & 1) for j in range(4)) + sum(int(bb) * (i >> p & 1) * (i >> q & 1) for (p, q), bb in zip(GPAIRS, b))) % 2 for i in range(16)])
+
+
+TEXTS_G = [graph_bits(a, b) for a, b in GRAPHS]
+
+
+def write_graph(a, b):
+    c = QuantumCircuit(4); c.h(range(4))
+    for j in range(4):
+        if a[j]: c.z(j)
+    for (p, q), bb in zip(GPAIRS, b):
+        if bb: c.cz(p, q)
+    return c
 
 
 def write(x):
@@ -62,12 +95,31 @@ def right(x, s, out):
     return d == x[i] ^ x[i ^ s]
 
 
-def jobs(backend):
-    pm = lambda layout=None: generate_preset_pass_manager(optimization_level=3, backend=backend, initial_layout=layout, seed_transpiler=7)
+def twoq(c):
+    return sum(1 for i in c.data if i.operation.num_qubits == 2 and i.operation.name != "barrier")
+
+
+def jobs(backend, graph=False):
+    pm = lambda layout=None, seed=7: generate_preset_pass_manager(optimization_level=3, backend=backend, initial_layout=layout, seed_transpiler=seed)
     def join(w, reader):
         layout = w.layout.final_index_layout(); rd = pm(layout).run(reader); full = rd.copy_empty_like()
         full.compose(w, qubits=range(w.num_qubits), inplace=True); full.barrier(layout)
         full.compose(rd, qubits=range(rd.num_qubits), clbits=range(rd.num_clbits), inplace=True); return full
+    if graph:
+        dist = np.asarray(backend.coupling_map.distance_matrix)
+        probe = QuantumCircuit(4)
+        for p_, q_ in GPAIRS: probe.cz(p_, q_)
+        phys = pm().run(probe).layout.initial_index_layout(filter_ancillas=True)
+        cost2 = lambda u, v: 1 + 3 * (dist[u, v] - 1)
+        def cost(perm, gb):
+            wr = sum(cost2(perm[p_], perm[q_]) for (p_, q_), bb in zip(GPAIRS, gb) if bb)
+            rd = np.mean([sum(cost2(perm[(s & -s).bit_length() - 1], perm[k]) for k in range(4) if s >> k & 1 and k != (s & -s).bit_length() - 1) for s in range(1, 16)])
+            return wr + rd
+        out = []
+        for t, (ga, gb) in enumerate(GRAPHS):
+            perm = min(itertools.permutations(phys), key=lambda pr: cost(pr, gb)); w = pm(list(perm)).run(write_graph(ga, gb))
+            for s in range(1, 16): out.append((("G", t, s), join(w, read([s])), 256))
+        return out
     W = [pm().run(write(x)) for x in TEXTS]; out = []
     for t in range(8):
         for s in range(1, 16): out.append((("A", t, s), join(W[t], read([s])), 256))
@@ -79,10 +131,12 @@ def jobs(backend):
 
 
 def score(tags, result):
-    A = np.zeros((8, 16)); B1 = []; B2 = []; C = np.zeros((8, 4))
+    A = np.zeros((8, 16)); B1 = []; B2 = []; C = np.zeros((8, 4)); G = np.zeros((16, 16)); seen = set()
     for tag, pub in zip(tags, result):
-        regs = [getattr(pub.data, n) for n in pub.data]; tag = list(tag)
-        if tag[0] == "A":
+        regs = [getattr(pub.data, n) for n in pub.data]; tag = list(tag); seen.add(tag[0])
+        if tag[0] == "G":
+            c = regs[0].get_int_counts(); x = TEXTS_G[tag[1]]; G[tag[1], tag[2]] = sum(v for o, v in c.items() if right(x, tag[2], o)) / sum(c.values())
+        elif tag[0] == "A":
             c = regs[0].get_int_counts(); x = TEXTS[tag[1]]; A[tag[1], tag[2]] = sum(v for o, v in c.items() if right(x, tag[2], o)) / sum(c.values())
         elif tag[0] == "B":
             x = TEXTS[tag[1]]
@@ -93,7 +147,10 @@ def score(tags, result):
             for o, v in c.items():
                 sup = [i for i in range(4) if C4[o, i] != 0]
                 for i, j in itertools.combinations(sup, 2): C[tag[1], i ^ j] += v / n / 4 * ((C4[o, i] * C4[o, j] < 0) == (x[i] != x[j]))
-    A = A[:, 1:]; C = C[:, 1:]; se = lambda v: float(np.std(v, ddof=1) / np.sqrt(len(v)))
+    A = A[:, 1:]; C = C[:, 1:]; G = G[:, 1:]; se = lambda v: float(np.std(v, ddof=1) / np.sqrt(len(v)))
+    if seen == {"G"}:
+        return {"G_mean": float(G.mean()), "G_se_over_texts": se(G.mean(1)), "G_by_text": G.mean(1).round(4).tolist(), "G_by_head": G.mean(0).round(4).tolist(),
+                "G_worst_cell": float(G.min())}
     return {"A_mean": float(A.mean()), "A_se_over_texts": se(A.mean(1)), "A_by_text": A.mean(1).round(4).tolist(), "A_by_head": A.mean(0).round(4).tolist(),
             "A_worst_cell": float(A.min()), "B_first": float(np.mean(B1)), "B_second": float(np.mean(B2)), "B_second_se": se(B2),
             "C_mean": float(C.mean()), "C_se_over_texts": se(C.mean(1)), "C_by_head": C.mean(0).round(4).tolist()}
@@ -102,8 +159,8 @@ def score(tags, result):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(); g.add_argument("--real", action="store_true"); g.add_argument("--job"); g.add_argument("--ideal", action="store_true")
-    ap.add_argument("--suppress", action="store_true"); ap.add_argument("--backend"); a = ap.parse_args()
-    RK = "real_suppressed" if a.suppress else "real"
+    ap.add_argument("--suppress", action="store_true"); ap.add_argument("--backend"); ap.add_argument("--graph", action="store_true"); a = ap.parse_args()
+    RK = "real_graph" if a.graph else ("real_suppressed" if a.suppress else "real"); SUF = "_graph" if a.graph else ""
     if a.real or a.job:
         service = QiskitRuntimeService(name=ACCOUNT); act = service.active_instance()
         if [i["plan"] for i in service.instances() if i["crn"] == act] != ["open"]: sys.exit("Not on the free Open Plan. Stopping.")
@@ -114,9 +171,10 @@ def main():
         else:
             from qiskit_ibm_runtime.fake_provider import FakeFez
             backend = FakeFez()
-        J = jobs(backend)
-        tags = [list(j[0]) for j in J]; two = [sum(1 for i in j[1].data if i.operation.num_qubits == 2 and i.operation.name != "barrier") for j in J]
-        print(f"{backend.name}: {len(J)} circuits, {sum(j[2] for j in J)} shots; two-qubit gates A {np.mean(two[:120]):.1f}, B {np.mean(two[120:180]):.1f}, C {np.mean(two[180:]):.1f}", flush=True)
+        J = jobs(backend, graph=a.graph)
+        tags = [list(j[0]) for j in J]; two = [twoq(j[1]) for j in J]
+        gates = {"G": float(np.mean(two))} if a.graph else {"A": float(np.mean(two[:120])), "B": float(np.mean(two[120:180])), "C": float(np.mean(two[180:]))}
+        print(f"{backend.name}: {len(J)} circuits, {sum(j[2] for j in J)} shots; mean two-qubit gates per circuit {gates}", flush=True)
         if a.real:
             sampler = SamplerV2(mode=backend); sampler.options.max_execution_time = 120
             if a.suppress:
@@ -127,13 +185,13 @@ def main():
             from qiskit_aer import AerSimulator
             sampler = BackendSamplerV2(backend=AerSimulator() if a.ideal else AerSimulator.from_backend(backend), options={"seed_simulator": 1})
         job = sampler.run([c for _, c, _ in J], shots=256)
-        info = {"machine": "noiseless" if a.ideal else backend.name, "suppression": "DD XY4 + gate and measurement twirling" if a.suppress else "none", "two_qubit_gates_ABC": [float(np.mean(two[:120])), float(np.mean(two[120:180])), float(np.mean(two[180:]))]}
+        info = {"machine": "noiseless" if a.ideal else backend.name, "suppression": "DD XY4 + gate and measurement twirling" if a.suppress else "none", "two_qubit_gates": gates}
         if a.real:
             info.update(job=job.job_id(), tags=tags); d = json.loads(OUT.read_text()) if OUT.exists() else {}; d[RK] = info; OUT.write_text(json.dumps(d, indent=1))
             print("Job sent:", job.job_id(), flush=True)
     res = score(tags, job.result()); d = json.loads(OUT.read_text()) if OUT.exists() else {}
-    key = RK if (a.real or a.job) else ("ideal" if a.ideal else "simulated_noise"); d.setdefault(key, {}); d[key].update(info if not a.job else {}); d[key].update(res)
-    if key in ("real", "real_suppressed"):
+    key = RK if (a.real or a.job) else ("ideal" if a.ideal else "simulated_noise") + SUF; d.setdefault(key, {}); d[key].update(info if not a.job else {}); d[key].update(res)
+    if key.startswith("real"):
         try:
             m = job.metrics(); u = m.get("usage", {}); d[key]["quantum_seconds"] = u.get("quantum_seconds", u.get("qpu_charge_time_seconds")); d[key]["date"] = str(job.creation_date)[:10]
         except Exception as e:
