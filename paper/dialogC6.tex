@@ -34,7 +34,7 @@
 \newcommand{\ket}[1]{|#1\rangle}
 \newcommand{\bra}[1]{\langle #1|}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\NCHK}{30}
+\newcommand{\NCHK}{32}
 
 \title{\vspace{-1.9cm}\textbf{Dialog C6: Attention Heads as Quantum Measurements}\\[6pt]
 \large Density Estimation, Hidden Matching, the Square-Root Sphere,\\
@@ -54,7 +54,7 @@ A head is modelled as a question about a text of $n$ signed tokens: for some pai
 
 Through the square-root map $p\mapsto\sqrt p$, which sends the simplex to the positive part of a sphere of radius~$2$ and the Fisher metric to the round metric, the heads become incompatible sets of axes on that sphere. We prove that one copy, measured once, can answer $k$ heads with a total bias of at most $\lambda_{\max}\le(\sqrt{8k+1}-1)/2<\sqrt{2k}$, the largest eigenvalue of a graph with one edge per head; for $n=4$ the bound $\frac56$ per head is attained.
 
-The three predictions were run on an IBM Heron processor (\texttt{ibm\_kingston}, 17 seconds of machine time). The second head gave $0.501\pm0.004$ and three heads at once $0.798\pm0.014$, as predicted. One head gave $0.846\pm0.008$ against $1$ in theory: noise brought it down to the level of the best 4-bit classical memory we could construct ($0.842$), so the run shows no advantage.
+The three predictions were run twice on an IBM Heron processor (\texttt{ibm\_kingston}, 35 seconds of machine time in all), the second time with error suppression. The second head gave $0.501\pm0.004$ and $0.499\pm0.004$, and three heads at once $0.798\pm0.014$ and $0.802\pm0.014$, as predicted. One head gave $0.846\pm0.008$ and $0.844\pm0.009$ against $1$ in theory: noise brought it down to the level of the best 4-bit classical memory we could construct ($0.842$), error suppression did not help, and neither run shows an advantage.
 
 The last exchange asks Simmy for a formula for the fine-structure constant in terms of the areas $A_n=\pi^{n/2}/\Gamma(n/2)$ of positive spheres of radius~$2$. Among $49$ million such formulas, none comes within $1{,}700$ standard deviations of the measured value, and random numbers are matched as well as $\alpha$ is. Wyler's 1971 formula is one of them, $3{,}965$ standard deviations off.
 \end{abstract}
@@ -237,17 +237,17 @@ Put together, a quantum attention layer built on these lines would store keys in
 
 \subsection*{Claude \normalfont\small(Anthropic)}
 
-\statusbox[warnbg]{\textbf{Result.} On \texttt{ibm\_kingston}, the two predictions about reading are confirmed: a second head on the same copy is a coin ($0.501\pm0.004$), and one measurement answers three heads at once well above the $\frac23$ of a sharp answer and two guesses ($0.798\pm0.014$, theory $\frac56$). One head on 16 tokens gave $0.846\pm0.008$ instead of $1$, which ties the best 4-bit classical memory we constructed ($0.842$). The hardware run shows no advantage.}
+\statusbox[warnbg]{\textbf{Result.} On \texttt{ibm\_kingston}, the two predictions about reading are confirmed: a second head on the same copy is a coin ($0.501\pm0.004$), and one measurement answers three heads at once well above the $\frac23$ of a sharp answer and two guesses ($0.798\pm0.014$, theory $\frac56$). One head on 16 tokens gave $0.846\pm0.008$ instead of $1$, which ties the best 4-bit classical memory we constructed ($0.842$). A second run with error suppression gave the same numbers. Neither run shows an advantage.}
 
 \subsection{The experiment}\label{sec:design}
 
-Everything below was fixed in \texttt{dialogC6\_ibm.py} before the real run, and only one real run was made.
+Everything below was fixed in \texttt{dialogC6\_ibm.py} before the first real run. The second run, with error suppression, was fixed and committed (commit \texttt{cd4b01a} of this repository) before it was made. No other real runs were made.
 \begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
   \item[A.] \emph{One head.} Eight random texts of $16$ tokens, stored on $4$ qubits; each of the $15$ heads; $256$ shots each.
   \item[B.] \emph{A second head on the same copy.} Four texts; $15$ pairs of heads $(a,b)$; after head $a$ is measured, its basis change is undone and head $b$ is measured; $256$ shots each. Theory: $\frac12$ for head $b$.
   \item[C.] \emph{Three heads at once.} All eight texts of $4$ tokens (up to a global sign) on $2$ qubits, measured once in the basis of Section~\ref{sec:joint}; $4\times256$ shots each. Theory: $\frac56$ per head.
 \end{enumerate}
-The text is written first, by Hadamard gates and a diagonal gate with entries $x_i$, on qubits fixed without knowledge of the head; a barrier separates writing from reading. The $212$ circuits, $54{,}272$ shots in all, ran as one job on \texttt{ibm\_kingston} (IBM Heron r2, $156$ qubits) on December~29, 2026, under the free Open Plan, using $17$ seconds of machine time. After compilation the circuits have on average $19.9$ (A), $22.1$ (B) and $2.5$ (C) two-qubit gates; most of those in A and B write the 16-entry diagonal.
+The text is written first, by Hadamard gates and a diagonal gate with entries $x_i$, on qubits fixed without knowledge of the head; a barrier separates writing from reading. The $212$ circuits, $54{,}272$ shots in all, ran as one job on \texttt{ibm\_kingston} (IBM Heron r2, $156$ qubits) on December~29, 2026, under the free Open Plan, using $17$ seconds of machine time; the second run used $18$. After compilation the circuits have on average $19.9$ (A), $22.1$ (B) and $2.5$ (C) two-qubit gates; most of those in A and B write the 16-entry diagonal.
 
 \subsection{What a 4-bit classical memory can do}\label{sec:classical4}
 
@@ -257,13 +257,15 @@ Experiment A has a classical counterpart: four bits of memory, written from the 
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \toprule
- & theory & noiseless & noise model (Fez) & \texttt{ibm\_kingston}\\
+ & A\quad one head & B\quad second head, same copy & C\quad three heads at once\\
 \midrule
-A\quad one head & $1$ & $1.0000$ & $0.9454\pm0.0020$ & $0.8461\pm0.0079$\\
-B\quad second head, same copy & $\frac12$ & $0.4979\pm0.0036$ & $0.5000\pm0.0042$ & $0.5010\pm0.0036$\\
-C\quad three heads at once & $\frac56$ & $0.8372\pm0.0043$ & $0.8289\pm0.0042$ & $0.7977\pm0.0141$\\
+theory & $1$ & $\frac12$ & $\frac56$\\[2pt]
+noiseless simulation & $1.0000$ & $0.4979\pm0.0036$ & $0.8372\pm0.0043$\\
+noise model of \texttt{ibm\_fez} & $0.9454\pm0.0020$ & $0.5000\pm0.0042$ & $0.8289\pm0.0042$\\
+\texttt{ibm\_kingston}, first run & $0.8461\pm0.0079$ & $0.5010\pm0.0036$ & $0.7977\pm0.0141$\\
+\texttt{ibm\_kingston}, error suppression & $0.8435\pm0.0090$ & $0.4990\pm0.0045$ & $0.8017\pm0.0135$\\
 \bottomrule
 \end{tabular}
 \caption{Mean success. Errors are standard errors over texts (A, C) or over pairs of heads (B). Classical comparison for A: $\frac56=0.8333$ for parity memories, $0.8417$ for the best memory constructed.}\label{tab:ibm}
@@ -271,7 +273,9 @@ C\quad three heads at once & $\frac56$ & $0.8372\pm0.0043$ & $0.8289\pm0.0042$ &
 
 B and C behave as predicted, on the simulators and on the hardware. A cannot be told apart from the classical comparison: $0.846\pm0.008$ against $0.842$. The noise model of the simulator predicted $0.945$; the real processor lost $15$ points. The loss follows the number of gates a head needs: heads whose offset $s$ has one, two, three or four bits set succeeded with mean probability $0.880$, $0.853$, $0.815$ and $0.793$.
 
-So this run does not demonstrate a quantum advantage. A certified demonstration of this kind of separation was made by Kretschmer et al.\ on a trapped-ion processor, with $12$ qubits against a classical memory provably needing between $62$ and $382$ bits~\cite{kretschmer}. On the IBM machine the obvious next steps are error suppression (dynamical decoupling, gate twirling) and a writing circuit with fewer gates; any such run should be fixed in advance and reported together with this one.
+The second run (job \texttt{dcpur8pfk25c7381flcg}) used the same circuits with dynamical decoupling (XY4 sequences on idle qubits) and Pauli twirling of gates and measurements. It changed nothing: one head $0.8435\pm0.0090$, a difference per text of $-0.003\pm0.004$ from the first run, and by number of bits of $s$ the means $0.870$, $0.847$, $0.820$ and $0.806$. Dynamical decoupling acts on idle qubits and twirling turns coherent errors into random ones; neither removes incoherent errors in the gates and the readout, and the loss is consistent with those.
+
+So neither run demonstrates a quantum advantage. A certified demonstration of this kind of separation was made by Kretschmer et al.\ on a trapped-ion processor, with $12$ qubits against a classical memory provably needing between $62$ and $382$ bits~\cite{kretschmer}. On the IBM machine what remains is a writing circuit with fewer two-qubit gates; any such run should again be fixed in advance and reported with these two.
 
 % ============================================================================
 \section{Exchange 4: The Fine-Structure Constant and the Positive Sphere}\label{sec:ex4}
@@ -328,7 +332,7 @@ Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}
 \begin{description}[leftmargin=1.2em,itemsep=2pt]
   \item[Proved here.] Propositions~\ref{prop:onehead}, \ref{prop:cover} and \ref{prop:second}; Theorem~\ref{thm:joint}; the attainment of $\frac56$ for $n=4$; the value $\frac56$ for parity memories on $16$ tokens.
   \item[Checked numerically.] All of the above; the $n=8$ eigenvalue bound $3.0861$ by exhaustion; the density-estimation rates for $d=1$; the explicit 4-bit memory with success $0.8417$; the search of Exchange~4 and its decoys.
-  \item[Measured.] Table~\ref{tab:ibm}, one run, \texttt{ibm\_kingston}, job \texttt{dcpukdh0gkds738kqo90}.
+  \item[Measured.] Table~\ref{tab:ibm}: two runs on \texttt{ibm\_kingston}, the first as job \texttt{dcpukdh0gkds738kqo90} and the second, with error suppression, as job \texttt{dcpur8pfk25c7381flcg}.
   \item[Cited, not reproved.] The $\Omega(\sqrt n)$ classical lower bound for hidden matching~\cite{bjk}, Nayak's bound~\cite{nayak}, amplitude estimation~\cite{bhmt,montanaro}, Stanley's bound~\cite{stanley}, the consumability theorem~\cite{gjm}.
   \item[Not claimed.] A quantum advantage on the IBM hardware; that $0.85$ is the best 4-bit memory; that the hidden matching lower bound covers the offset family of Definition~\ref{def:head}; that Theorem~\ref{thm:joint} is attained for $n\ge8$; anything about joint measurements on several copies; a formula for $\alpha$.
 \end{description}
@@ -347,7 +351,7 @@ Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}
   \item The hardware results: B consistent with $\frac12$, C above $\frac23$, and A reported against the classical memory.
 \end{enumerate}
 
-\textbf{\texttt{dialogC6\_ibm.py}} (Qiskit 2.6, \texttt{qiskit-ibm-runtime} 0.53, Qiskit Aer). Runs the experiment noiselessly (\texttt{--ideal}), on a noise model of \texttt{ibm\_fez} (default), or on hardware under the Open Plan only (\texttt{--real}); results in \texttt{dialogC6\_ibm\_results.json}.
+\textbf{\texttt{dialogC6\_ibm.py}} (Qiskit 2.6, \texttt{qiskit-ibm-runtime} 0.53, Qiskit Aer). Runs the experiment noiselessly (\texttt{--ideal}), on a noise model of \texttt{ibm\_fez} (default), or on hardware under the Open Plan only (\texttt{--real}, with \texttt{--suppress} for the second run); results in \texttt{dialogC6\_ibm\_results.json}.
 
 \textbf{\texttt{dialogC6\_alpha.py}} (NumPy, SciPy, SymPy, and Simmy if present; a few seconds). The search of Exchange~4; writes \texttt{dialogC6\_alpha\_report.json}.
 
@@ -357,7 +361,7 @@ Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}
   \item Whether Theorem~\ref{thm:joint} is attained for $n\ge8$; joint measurements on several copies.
   \item The hidden matching lower bound for the offset family.
   \item Density estimation in dimension $d>1$, and with noisy quantum hardware.
-  \item The hardware with error suppression; a second hardware run.
+  \item A writing circuit with fewer gates; other IBM processors.
   \item The full texts of the papers cited; several are known to us from their abstracts only.
 \end{enumerate}
 
