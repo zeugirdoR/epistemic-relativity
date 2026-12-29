@@ -34,11 +34,11 @@
 \newcommand{\ket}[1]{|#1\rangle}
 \newcommand{\bra}[1]{\langle #1|}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\NCHK}{35}
+\newcommand{\NCHK}{38}
 
 \title{\vspace{-1.9cm}\textbf{Dialog C6: Attention Heads as Quantum Measurements}\\[6pt]
 \large Density Estimation, Hidden Matching, the Square-Root Sphere,\\
-a Run on an IBM Quantum Computer, and the Fine-Structure Constant}
+Runs on an IBM Quantum Computer, and the Fine-Structure Constant}
 
 \author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
 \and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C5}.}}
@@ -48,13 +48,13 @@ a Run on an IBM Quantum Computer, and the Fine-Structure Constant}
 \maketitle
 
 \begin{abstract}
-\noindent Four exchanges on one question: can a quantum memory hold the heads of an attention layer more cheaply than a classical one?
+\noindent Five exchanges on one question: can a quantum memory hold the heads of an attention layer more cheaply than a classical one?
 
 A head is modelled as a question about a text of $n$ signed tokens: for some pair of tokens a fixed distance $s$ apart, do their signs agree? A state on $\log_2 n$ qubits answers any single head exactly, while a classical memory needs on the order of $\sqrt n$ bits for that; this is the hidden matching separation of Bar-Yossef, Jayram and Kerenidis. But reading destroys the state: a second head asked of the same copy is answered with probability exactly $\frac12$. A classical memory of about $2\sqrt n$ signs serves every head forever, so the quantum memory is smaller only up to about $2\sqrt n/\log_2 n$ heads.
 
 Through the square-root map $p\mapsto\sqrt p$, which sends the simplex to the positive part of a sphere of radius~$2$ and the Fisher metric to the round metric, the heads become incompatible sets of axes on that sphere. We prove that one copy, measured once, can answer $k$ heads with a total bias of at most $\lambda_{\max}\le(\sqrt{8k+1}-1)/2<\sqrt{2k}$, the largest eigenvalue of a graph with one edge per head; for $n=4$ the bound $\frac56$ per head is attained.
 
-The three predictions were run twice on an IBM Heron processor (\texttt{ibm\_kingston}, 35 seconds of machine time in all), the second time with error suppression. The second head gave $0.501\pm0.004$ and $0.499\pm0.004$, and three heads at once $0.798\pm0.014$ and $0.802\pm0.014$, as predicted. One head gave $0.846\pm0.008$ and $0.844\pm0.009$ against $1$ in theory: noise brought it down to the level of the best 4-bit classical memory we could construct ($0.842$), error suppression did not help, and neither run shows an advantage. A third run used texts whose signs are a quadratic function of the address, graph states that need $5.7$ two-qubit gates per circuit instead of $19.9$. It gave $0.948\pm0.002$, against $\frac56$ for the best 4-bit memory we found for those texts and $52$ standard errors above $0.85$, the threshold fixed before the run. That family of texts is easier: for many tokens its separation is at most polynomial, not exponential.
+The three predictions were run twice on an IBM Heron processor (\texttt{ibm\_kingston}, 35 seconds of machine time in all), the second time with error suppression. The second head gave $0.501\pm0.004$ and $0.499\pm0.004$, and three heads at once $0.798\pm0.014$ and $0.802\pm0.014$, as predicted. One head gave $0.846\pm0.008$ and $0.844\pm0.009$ against $1$ in theory: noise brought it down to the level of the best 4-bit classical memory we could construct ($0.842$), error suppression did not help, and neither run shows an advantage. A third run used texts whose signs are a quadratic function of the address, graph states that need $5.7$ two-qubit gates per circuit instead of $19.9$. It gave $0.948\pm0.002$, against $\frac56$ for the best 4-bit memory we found for those texts and $52$ standard errors above $0.85$, the threshold fixed before the run. That family of texts is easier: for many tokens its separation is at most polynomial, not exponential. A fourth run returned to random texts, on $32$ tokens and $5$ qubits. They need $41$ two-qubit gates per circuit, more rather than fewer, since random texts cannot be written with few gates; yet they gave $0.843\pm0.003$ against $0.805$ for the best $5$-bit classical memory we found, because the classical side weakens faster with the number of tokens than the hardware loses with depth. Graph-state texts gave $0.931$ on $32$ tokens and $0.895$ on $64$, against $0.802$ and $0.78$. None of the classical values is a proven optimum, so none of this is a certified separation.
 
 The last exchange asks Simmy for a formula for the fine-structure constant in terms of the areas $A_n=\pi^{n/2}/\Gamma(n/2)$ of positive spheres of radius~$2$. Among $49$ million such formulas, none comes within $1{,}700$ standard deviations of the measured value, and random numbers are matched as well as $\alpha$ is. Wyler's 1971 formula is one of them, $3{,}965$ standard deviations off.
 \end{abstract}
@@ -65,7 +65,7 @@ The last exchange asks Simmy for a formula for the fine-structure constant in te
 \bigskip
 \hrule
 \medskip
-{\small\raggedright\emph{Status in one paragraph.} Propositions~\ref{prop:onehead}, \ref{prop:cover}, \ref{prop:second} and Theorem~\ref{thm:joint} are proved here and checked numerically. The classical lower bound of order $\sqrt n$, Nayak's bound and the density-estimation rates are cited, not reproved; the hidden matching lower bound was proved for general matchings, and we did not check that it covers the particular family of heads used here. The comparison with the best 4-bit classical memory rests on memories we constructed, not on a proof of optimality. Three files accompany this one: \texttt{dialogC6\_checks.py} (\NCHK{} checks), \texttt{dialogC6\_ibm.py} (the hardware experiment, with its results in \texttt{dialogC6\_ibm\_results.json}) and \texttt{dialogC6\_alpha.py} (the search of Exchange~4). All checks pass. References were checked against abstracts only, or are from memory where marked.\par}
+{\small\raggedright\emph{Status in one paragraph.} Propositions~\ref{prop:onehead}, \ref{prop:cover}, \ref{prop:second} and Theorem~\ref{thm:joint} are proved here and checked numerically. The classical lower bound of order $\sqrt n$, Nayak's bound and the density-estimation rates are cited, not reproved; the hidden matching lower bound was proved for general matchings, and we did not check that it covers the particular family of heads used here. The comparison with the best 4-bit classical memory rests on memories we constructed, not on a proof of optimality. The hardware runs and their classical comparisons were each fixed and committed before the run. Three files accompany this one: \texttt{dialogC6\_checks.py} (\NCHK{} checks), \texttt{dialogC6\_ibm.py} (the hardware experiment, with its results in \texttt{dialogC6\_ibm\_results.json}) and \texttt{dialogC6\_alpha.py} (the search of Exchange~4). All checks pass. References were checked against abstracts only, or are from memory where marked.\par}
 \medskip
 \hrule
 
@@ -273,11 +273,15 @@ noise model of \texttt{ibm\_fez} & $0.9454\pm0.0020$ & $0.5000\pm0.0042$ & $0.82
 
 B and C behave as predicted, on the simulators and on the hardware. A cannot be told apart from the classical comparison: $0.846\pm0.008$ against $0.842$. The noise model of the simulator predicted $0.945$; the real processor lost $15$ points. The loss follows the number of gates a head needs: heads whose offset $s$ has one, two, three or four bits set succeeded with mean probability $0.880$, $0.853$, $0.815$ and $0.793$.
 
+\begin{quote}\small\emph{Carlos C.\ Rodr\'iguez:} yes commit and push C6 and do the rerun\end{quote}
+
 The second run (job \texttt{dcpur8pfk25c7381flcg}) used the same circuits with dynamical decoupling (XY4 sequences on idle qubits) and Pauli twirling of gates and measurements. It changed nothing: one head $0.8435\pm0.0090$, a difference per text of $-0.003\pm0.004$ from the first run, and by number of bits of $s$ the means $0.870$, $0.847$, $0.820$ and $0.806$. Dynamical decoupling acts on idle qubits and twirling turns coherent errors into random ones; neither removes incoherent errors in the gates and the readout, and the loss is consistent with those.
 
 So neither run demonstrates a quantum advantage for random texts. A certified demonstration of this kind of separation was made by Kretschmer et al.\ on a trapped-ion processor, with $12$ qubits against a classical memory provably needing between $62$ and $382$ bits~\cite{kretschmer}.
 
 \subsection{A shallower writing circuit: graph-state texts}\label{sec:graph}
+
+\begin{quote}\small\emph{Carlos C.\ Rodr\'iguez:} try a shallower writing circuit on kingston\end{quote}
 
 For random texts the writing step cannot be made much shallower: compiled for \texttt{ibm\_kingston} it costs $16$ to $18$ two-qubit gates whatever the transpiler seed. The one random text that happened to need $9$ to $11$ was also the best on the hardware, $0.90$. Texts whose signs are a quadratic function of the address,
 \[
@@ -301,7 +305,7 @@ mean success & $1.0000$ & $0.9717\pm0.0015$ & $0.9479\pm0.0019$\\
 
 The criterion is met with room to spare: $0.948\pm0.002$ is $52$ standard errors above $0.85$ and $60$ above $\frac56$, and every one of the $16$ texts scored at least $0.934$. By number of bits of the offset, the heads succeeded with mean probability $0.966$, $0.946$, $0.936$ and $0.934$.
 
-What this does and does not show. On this hardware, four qubits answered any one of $15$ questions about a $16$-token graph-state text in $94.8\%$ of cases, while every 4-bit classical memory we found answers in at most $83.3\%$, and the best single cell of a partition we found reaches $85\%$. It does not show the exponential separation of hidden matching: a quadratic text on $n$ tokens has about $(\log_2n)^2/2$ bits, so for large $n$ a classical memory of that size holds the whole text, and the gap between $\log_2 n$ qubits and $(\log_2 n)^2/2$ bits is only polynomial. Nor is it a computational advantage: writing and reading use only Hadamard, $Z$, CZ and CNOT gates, so the whole experiment is a stabilizer circuit that a classical computer simulates easily. The separation is in how much memory must be carried from the writer to the reader, which is what hidden matching is about. A run with random texts at this depth needs better hardware or larger chips with lower error rates; any further run should again be fixed in advance and reported with these three.
+What this does and does not show. On this hardware, four qubits answered any one of $15$ questions about a $16$-token graph-state text in $94.8\%$ of cases, while every 4-bit classical memory we found answers in at most $83.3\%$, and the best single cell of a partition we found reaches $85\%$. It does not show the exponential separation of hidden matching: a quadratic text on $n$ tokens has about $(\log_2n)^2/2$ bits, so for large $n$ a classical memory of that size holds the whole text, and the gap between $\log_2 n$ qubits and $(\log_2 n)^2/2$ bits is only polynomial. Nor is it a computational advantage: writing and reading use only Hadamard, $Z$, CZ and CNOT gates, so the whole experiment is a stabilizer circuit that a classical computer simulates easily. The separation is in how much memory must be carried from the writer to the reader, which is what hidden matching is about. Exchange~5 returns to random texts, on more tokens.
 
 % ============================================================================
 \section{Exchange 4: The Fine-Structure Constant and the Positive Sphere}\label{sec:ex4}
@@ -352,33 +356,81 @@ Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}
 \textbf{Verdict.} In the language of positive-sphere areas, $\alpha$ is no easier to describe than a random number of the same size. A derivation of $\alpha$ from TOI would have to come from a dynamical argument that fixes the formula before the comparison, as the earlier audit already required of the chain-theory candidate.
 
 % ============================================================================
+\section{Exchange 5: More Tokens}\label{sec:ex5}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 29, 2026)}
+\begin{quote}
+\emph{try random texts on more tokens with fewer gates}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} Random texts cannot be written with fewer gates: on $32$ tokens they need $41$ two-qubit gates per circuit. I expected them to fail; they gave $0.843\pm0.003$, above $0.805$, the best value of any $5$-bit classical memory we found, by $11$ standard errors. Graph-state texts gave $0.931\pm0.004$ on $32$ tokens (bar $0.802$) and $0.895\pm0.003$ on $64$ tokens (bar $0.78$). The bars are the best our searches found, not proven optima.}
+
+\subsection{Why random texts cannot be written with fewer gates}\label{sec:count}
+
+Writing a random text of $n$ signs on $\log_2n$ qubits means applying an arbitrary diagonal of signs. With gates from a finite set there are too few short circuits: on $\log_2n$ qubits, circuits with $g$ two-qubit gates, and one-qubit gates from the set between them, number at most $c^{\,g\log_2 n}$ for some constant $c$, while there are $2^{n-1}$ texts, so most texts need $g$ of order $n/\log n$ at least. In practice the compiler needed $16$ to $18$ two-qubit gates for $16$ tokens and $38$ for $32$. More tokens therefore cost more gates. What can change with $n$ is the classical side: a memory of $\log_2n$ bits answers a smaller and smaller share of the heads. With $5$ parity bits on $32$ tokens, one clique of six tokens covers at most $15$ of the $31$ heads, a success of $\frac12+\frac{15}{62}=0.742$, against $\frac56$ with $4$ bits on $16$ tokens; answering every head with certainty takes the $11$ bits of Proposition~\ref{prop:cover}.
+
+\subsection{The run}\label{sec:more}
+
+Fixed before it was made (commit \texttt{b918165}), one job on \texttt{ibm\_kingston} with $624$ circuits of $256$ shots, no error suppression:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item[R5] random texts of $32$ tokens on $5$ qubits, $6$ texts, all $31$ heads; the writing circuit chosen among four transpiler seeds by its gates plus the estimated mean cost of reading over heads;
+  \item[G5] graph-state texts of $32$ tokens on $5$ qubits, $6$ texts, all $31$ heads, laid out as in Section~\ref{sec:graph};
+  \item[G6] graph-state texts of $64$ tokens on $6$ qubits, $4$ texts, all $63$ heads.
+\end{itemize}
+The bars are the best values found for memories of as many bits as the run has qubits. For R5: the parity memory ($0.742$ exactly), the best complete memory found ($0.768$) and the best single cell found ($0.805$), the last two on $2^{17}$ sampled texts, where tuning the reader to the sample makes them a little too high. For G5, with all $2^{15}$ texts: the memory storing the linear part ($0.742$, also the best memory found) and the best single cell ($0.802$). For G6: the linear part ($\frac12+\frac{21}{126}=0.667$ exactly), the best memory found ($0.711$, sampled) and the best single cell ($0.763$ after a short search, rounded up to $0.78$). The criterion: an advantage for a family only if its mean exceeds its bar by more than three standard errors over texts.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+ & texts & two-qubit gates & noise model of \texttt{ibm\_fez} & \texttt{ibm\_kingston} & bar\\
+\midrule
+R5 & random, $32$ tokens, $5$ qubits & $41.1$ & $0.910\pm0.002$ & $0.843\pm0.003$ & $0.805$\\
+G5 & graph states, $32$ tokens, $5$ qubits & $11.2$ & $0.956\pm0.004$ & $0.931\pm0.004$ & $0.802$\\
+G6 & graph states, $64$ tokens, $6$ qubits & $25.3$ & $0.926\pm0.005$ & $0.895\pm0.003$ & $0.78$\\
+\bottomrule
+\end{tabular}
+\caption{The fourth run, job \texttt{dcpv9bhfk25c7381g4lg}, $46$ seconds of machine time. Mean success over texts and heads, with standard errors over texts; two-qubit gates per circuit, writing and reading together.}\label{tab:more}
+\end{table}
+
+All three families meet the criterion: R5 by $11$ standard errors, G5 by $32$, G6 by $36$; every text of every family is above its bar, the worst being $0.835$, $0.919$ and $0.889$. The heads that need more gates do worse, as before: by number of bits of the offset, from $0.884$ down to $0.795$ for R5, from $0.956$ to $0.889$ for G5, and from $0.927$ to $0.865$ for G6.
+
+I had predicted that R5 would fail, at about $0.73$, by extrapolating the loss per gate of the first two runs. Fitted across the three families of this job, the loss is about $0.6\%$ per two-qubit gate, roughly a third of that; by this fit the $16$-token random texts of the first runs should have reached about $0.91$, not $0.846$. Whether the difference comes from the qubits the compiler chose or from the calibration on the day, these data cannot tell.
+
+What R5 shows: five qubits, written once with a random $32$-token text, answered any one of $31$ heads in $84.3\%$ of cases, while no $5$-bit classical memory we found does better than $76.8\%$ and no single cell better than $80.5\%$. It is the hidden matching separation for random texts at a size where the classical side has begun to fall behind. It is not certified: the classical numbers are the best our searches found, not proven bounds, as they are in the trapped-ion experiment of Kretschmer et al.~\cite{kretschmer}. The caveats of Section~\ref{sec:graph} apply to G5 and G6.
+
+% ============================================================================
 \section{Status}\label{sec:status}
 % ============================================================================
 
 \begin{description}[leftmargin=1.2em,itemsep=2pt]
   \item[Proved here.] Propositions~\ref{prop:onehead}, \ref{prop:cover} and \ref{prop:second}; Theorem~\ref{thm:joint}; the attainment of $\frac56$ for $n=4$; the value $\frac56$ for parity memories on $16$ tokens.
   \item[Checked numerically.] All of the above; the $n=8$ eigenvalue bound $3.0861$ by exhaustion; the density-estimation rates for $d=1$; the explicit 4-bit memory with success $0.8417$; the classical memories for graph-state texts; the search of Exchange~4 and its decoys.
-  \item[Measured.] Tables~\ref{tab:ibm} and~\ref{tab:graph}: three runs on \texttt{ibm\_kingston}, the first as job \texttt{dcpukdh0gkds738kqo90}, the second, with error suppression, as job \texttt{dcpur8pfk25c7381flcg}, and the third, with graph-state texts, as job \texttt{dcpv1d90gkds738kr75g}.
+  \item[Measured.] Tables~\ref{tab:ibm}, \ref{tab:graph} and~\ref{tab:more}: four runs on \texttt{ibm\_kingston}, $100$ seconds of machine time in all. Jobs: random texts on $16$ tokens, \texttt{dcpukdh0gkds738kqo90}; the same with error suppression, \texttt{dcpur8pfk25c7381flcg}; graph-state texts on $16$ tokens, \texttt{dcpv1d90gkds738kr75g}; random texts on $32$ tokens and graph-state texts on $32$ and $64$, \texttt{dcpv9bhfk25c7381g4lg}.
   \item[Cited, not reproved.] The $\Omega(\sqrt n)$ classical lower bound for hidden matching~\cite{bjk}, Nayak's bound~\cite{nayak}, amplitude estimation~\cite{bhmt,montanaro}, Stanley's bound~\cite{stanley}, the consumability theorem~\cite{gjm}.
-  \item[Not claimed.] A quantum advantage on the IBM hardware for random texts; an exponential or a computational advantage from the graph-state run; that $0.85$ bounds every 4-bit memory, for either family of texts; that the hidden matching lower bound covers the offset family of Definition~\ref{def:head}; that Theorem~\ref{thm:joint} is attained for $n\ge8$; anything about joint measurements on several copies; a formula for $\alpha$.
+  \item[Not claimed.] A quantum advantage on the IBM hardware for random texts of $16$ tokens; a certified separation for random texts of $32$ tokens (the classical bars are the best found, not proven); an exponential or a computational advantage from the graph-state runs; that $0.85$ bounds every 4-bit memory, for either family of texts; that the hidden matching lower bound covers the offset family of Definition~\ref{def:head}; that Theorem~\ref{thm:joint} is attained for $n\ge8$; anything about joint measurements on several copies; a formula for $\alpha$.
 \end{description}
 
 \appendix
 \section{What Was and Was Not Checked}\label{app:checks}
 
-\textbf{\texttt{dialogC6\_checks.py}} (NumPy; parts \texttt{sphere}, \texttt{heads}, \texttt{cover}, \texttt{classic}, \texttt{graph}, \texttt{joint}, \texttt{npde}, \texttt{ibm}, independent of each other; about a minute when run side by side; \NCHK{} checks, all passing).
+\textbf{\texttt{dialogC6\_checks.py}} (NumPy; parts \texttt{sphere}, \texttt{heads}, \texttt{cover}, \texttt{classic}, \texttt{graph}, \texttt{more}, \texttt{joint}, \texttt{npde}, \texttt{ibm}, independent of each other; about a minute when run side by side; \NCHK{} checks, all passing).
 \begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
   \item The square-root map: points on the unit sphere and the Fisher metric equal to four times the round metric at $200$ random points.
   \item Proposition~\ref{prop:onehead} with exact probabilities for $n=16,64,1024$ and all heads; Proposition~\ref{prop:second} with exact probabilities for $n=16$, every pair of heads and every first outcome; both also by sampling for $n=16$ and $256$.
   \item Proposition~\ref{prop:cover} for $n=4,\dots,4096$; five tokens cover at most $10$ heads of $16$ tokens.
   \item The 4-bit classical memories: the parity bound $\frac56$, the local search ($0.85$ for one cell) and the explicit memory ($0.8417$).
   \item The same for graph-state texts: the memory storing the linear part ($\frac56$), random starting points (at most $0.819$) and the best single cell ($0.85$).
+  \item The exact classical facts behind the bars of the fourth run: $15$ of $31$ heads for $5$ parity bits; for graph-state texts on $32$ tokens, the linear part answers exactly the $15$ heads with one or two bits and gives no bias on the others (all texts); on $64$ tokens, the $21$ heads with one or two bits (sampled).
   \item Theorem~\ref{thm:joint}: exhaustive maxima for $n=4,8$, random measurements below the bound, and the $\frac56$ basis for $n=4$.
   \item Density estimation at a point: classical rate and amplitude-estimation rate for $d=1$, with the exact outcome law of amplitude estimation.
   \item The hardware results: B consistent with $\frac12$, C above $\frac23$, and A and the graph-state run reported against the classical memories.
 \end{enumerate}
 
-\textbf{\texttt{dialogC6\_ibm.py}} (Qiskit 2.6, \texttt{qiskit-ibm-runtime} 0.53, Qiskit Aer). Runs the experiment noiselessly (\texttt{--ideal}), on a noise model of \texttt{ibm\_fez} (default), or on hardware under the Open Plan only (\texttt{--real}, with \texttt{--suppress} for the second run and \texttt{--graph} for the third); results in \texttt{dialogC6\_ibm\_results.json}.
+\textbf{\texttt{dialogC6\_ibm.py}} (Qiskit 2.6, \texttt{qiskit-ibm-runtime} 0.53, Qiskit Aer). Runs the experiment noiselessly (\texttt{--ideal}), on a noise model of \texttt{ibm\_fez} (default), or on hardware under the Open Plan only (\texttt{--real}, with \texttt{--suppress} for the second run, \texttt{--graph} for the third and \texttt{--more} for the fourth); results in \texttt{dialogC6\_ibm\_results.json}.
 
 \textbf{\texttt{dialogC6\_alpha.py}} (NumPy, SciPy, SymPy, and Simmy if present; a few seconds). The search of Exchange~4; writes \texttt{dialogC6\_alpha\_report.json}.
 
@@ -388,7 +440,7 @@ Wyler's formula, $\alpha=\frac{9}{8\pi^4}\bigl(\frac{\pi^5}{2^4\,5!}\bigr)^{1/4}
   \item Whether Theorem~\ref{thm:joint} is attained for $n\ge8$; joint measurements on several copies.
   \item The hidden matching lower bound for the offset family.
   \item Density estimation in dimension $d>1$, and with noisy quantum hardware.
-  \item Random texts at low depth; other IBM processors; texts of more than $16$ tokens.
+  \item The searches that set the bars of the fourth run, which took several minutes and are not repeated in \texttt{dialogC6\_checks.py}; random texts of $64$ tokens or more; other IBM processors.
   \item Optimality of any 4-bit memory for graph-state texts beyond the searches described.
   \item The full texts of the papers cited; several are known to us from their abstracts only.
 \end{enumerate}
